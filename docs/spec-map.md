@@ -290,6 +290,7 @@ upstream은 지식 계층 옆에 할 일 원장 `pin/`을 운영한다. 이 규�
 | 상위를 해제하는 문장이 "상위 없음"이다 | upstream은 파이썬 `str(None)`이 새어 "상위 None"이라 쓴다 |
 | 상태를 파일로 두지 않는다. 읽을 때마다 원장에서 만든다 | 원장과 상태가 어긋나는 경우를 없앤다 |
 | 쓰기 잠금이 `pin/.lock`이다. 30초가 지난 잠금은 버린다 | 세 요청 경로가 한 프로세스(`serve`)와 CLI로 나뉘어 같은 원장을 쓴다 |
+| Pin 대화 회수 문서의 재추출 거절(`pin_thread_session`, `pin_thread_mixed`, `pin_thread_unknown`)을 옮기지 않는다 | 운영자 기계의 `threads.json`과 Hermes 세션 DB가 있어야 판정할 수 있다. 둘 다 engram에 없다([0110](decisions/0110-pin-follows-upstream-open-todo-and-closed-evidence-checks.md)) |
 
 **코드가 강제하는 것과 사람에게 남긴 것.** 선언이 없으면 쓰지 않고, `pin/`이 없는 위키(아직 갱신하지 않음)에서는 쓰지 않고 `init` 재실행을 안내하며, 선언의 요청이 하나라도 거절되면 문서도 쓰지 않는다. 선언은 수락, 상태 변경, 삭제를 낼 수 없다. 할 일인지의 판단은 에이전트가 하고 확정은 사람이 화면에서 한다. 에이전트가 `pin apply`로 제 제안을 수락하는 것은 코드로 막지 못한다.
 

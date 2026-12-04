@@ -40,7 +40,8 @@ for n in listed:
 broken = 0
 for f in glob.glob(os.path.join(ROOT, "**", "*.md"), recursive=True):
     # private/은 공개 경계 밖이며 gitignore 대상이다 (ADR 0024). 링크 검사에서 뺀다
-    if "/.git/" in f or "/private/" in f:
+    # harness/upstream/은 upstream 사본이라 링크가 upstream 저장소 기준이다 (ADR 0110)
+    if "/.git/" in f or "/private/" in f or "/harness/upstream/" in f:
         continue
     d = os.path.dirname(f)
     for m in re.finditer(r"\]\((?!https?:|mailto:|#)([^)#]+)", open(f, encoding="utf-8").read()):
