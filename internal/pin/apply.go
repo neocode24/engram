@@ -4,6 +4,8 @@ import (
 	"crypto/sha1" //nolint:gosec // 요청 id를 만드는 비암호 해시다. upstream 과 같은 값을 내려고 sha1을 쓴다.
 	"encoding/hex"
 	"fmt"
+	"os"
+	"path/filepath"
 	"regexp"
 	"sort"
 	"strconv"
@@ -603,6 +605,136 @@ func (l *Ledger) addRelation(args obj, by string, confirmed bool) (obj, *Reject)
 	return rel, nil
 }
 
+// closedEvidenceHit은 닫힌 항목(완료이거나 archive로 간 항목)의 근거와 (경로, 공백을 정규화한 인용)이
+// 같은 근거가 있으면 그 항목 id를 돌려준다. 열린 항목과 같은 근거는 보지 않는다(한 문장이 두 일을 받칠 수 있다).
+func (l *Ledger) closedEvidenceHit(evidence []obj) string {
+	quotes := map[string]bool{}
+	for _, e := range evidence {
+		quotes[str(e["path"])+"\x00"+normalizeSpace(str(e["quote"]))] = true
+	}
+	var closed []obj
+	for _, it := range l.items {
+		if str(it["status"]) == "done" {
+			closed = append(closed, it)
+		}
+	}
+	for _, it := range l.archived {
+		closed = append(closed, it)
+	}
+	sort.Slice(closed, func(i, j int) bool { return str(closed[i]["id"]) < str(closed[j]["id"]) })
+	for _, it := range closed {
+		for _, e := range asList(it["evidence"]) {
+			eo := asObj(e)
+			if quotes[str(eo["path"])+"\x00"+normalizeSpace(str(eo["quote"]))] {
+				return str(it["id"])
+			}
+		}
+	}
+	return ""
+}
+
+const (
+	sessionDraftPrefix = "inbox/agent-session/"
+	todoSection        = "남은 일"
+	unansweredMark     = "(사용자 답 없음)"
+)
+
+var (
+	todoHeadingRe = regexp.MustCompile(`^## 남은 일[ \t]*$`)
+	h2Re          = regexp.MustCompile(`^## `)
+	bulletRe      = regexp.MustCompile(`^\s*[-*]\s+(.*\S)\s*$`)
+)
+
+// openTodoLines는 세션 초안의 `## 남은 일` 절에서 새 항목의 근거가 될 수 있는 줄이다.
+// 취소선으로 시작하는 줄, `없음` 한 줄, `(사용자 답 없음)`이 붙은 줄은 뺀다. 절이 없으면 ok가 거짓이다.
+func openTodoLines(text string) (lines []string, ok bool) {
+	all := strings.Split(text, "\n")
+	start := -1
+	for i, ln := range all {
+		if todoHeadingRe.MatchString(strings.TrimRight(ln, "\r")) {
+			start = i
+			break
+		}
+	}
+	if start < 0 {
+		return nil, false
+	}
+	lines = []string{}
+	for _, ln := range all[start+1:] {
+		ln = strings.TrimRight(ln, "\r")
+		if h2Re.MatchString(ln) {
+			break
+		}
+		m := bulletRe.FindStringSubmatch(ln)
+		if m == nil {
+			continue
+		}
+		t := m[1]
+		if strings.HasPrefix(t, "~~") || t == "없음" || strings.Contains(t, unansweredMark) {
+			continue
+		}
+		lines = append(lines, t)
+	}
+	return lines, true
+}
+
+// guardOpenTodo는 `## 남은 일` 절이 있는 세션 초안(inbox/agent-session/)을 근거로 한 새 항목이
+// 그 절의 취소선 없는 줄에서만 나오게 한다. 절이 없는 문서와 다른 경로의 문서는 보지 않는다.
+func (l *Ledger) guardOpenTodo(evidence []obj) *Reject {
+	cache := map[string][]string{}
+	skip := map[string]bool{}
+	for _, ev := range evidence {
+		path := str(ev["path"])
+		if !strings.HasPrefix(path, sessionDraftPrefix) || containsDotDot(path) {
+			continue
+		}
+		if _, seen := cache[path]; !seen && !skip[path] {
+			data, err := os.ReadFile(filepath.Join(l.Wiki, filepath.FromSlash(path)))
+			if err != nil || !utf8.Valid(data) {
+				skip[path] = true
+			} else if lines, ok := openTodoLines(string(data)); ok {
+				cache[path] = lines
+			} else {
+				skip[path] = true
+			}
+		}
+		lines, ok := cache[path]
+		if !ok {
+			continue
+		}
+		quote := normalizeSpace(str(ev["quote"]))
+		found := false
+		for _, ln := range lines {
+			if strings.Contains(normalizeSpace(ln), quote) {
+				found = true
+				break
+			}
+		}
+		if str(ev["section"]) != todoSection || !found {
+			return reject("not_open_todo", "세션 초안은 `## 남은 일`의 취소선 없는 줄에서만 새 항목을 냅니다: %s \"%s\"", path, headRunes(str(ev["quote"]), 40))
+		}
+	}
+	return nil
+}
+
+func containsDotDot(path string) bool {
+	for _, part := range strings.Split(filepath.ToSlash(path), "/") {
+		if part == ".." {
+			return true
+		}
+	}
+	return false
+}
+
+// headRunes는 파이썬 s[:n]처럼 룬 n개까지 자른다.
+func headRunes(s string, n int) string {
+	r := []rune(s)
+	if len(r) > n {
+		r = r[:n]
+	}
+	return string(r)
+}
+
 func (l *Ledger) itemRejectedBefore(title string, evidence []obj) bool {
 	norm := normalizeSpace(title)
 	quotes := map[string]bool{}
@@ -666,6 +798,15 @@ func (l *Ledger) opAdd(req obj) (outcome, *Reject) {
 	}
 	if via == "extract" && l.itemRejectedBefore(str(title), evidence) {
 		return outcome{}, reject("previously_rejected", "사람이 삭제했거나 아님으로 답한 일입니다")
+	}
+	if via == "extract" {
+		if closed := l.closedEvidenceHit(evidence); closed != "" {
+			return outcome{}, reject("closed_evidence", "이미 닫힌 항목 %s의 근거와 같은 인용입니다", closed)
+		}
+		// upstream 의 Pin 대화 스레드 세션 검사(guard_pin_thread)는 옮기지 않는다. 로컬 threads.json 과 Hermes 세션 DB 가 전제다
+		if rj := l.guardOpenTodo(evidence); rj != nil {
+			return outcome{}, rj
+		}
 	}
 	day := dayOf(req)
 	item := newItemShape(l.nextItemID())
@@ -2064,7 +2205,12 @@ func (l *Ledger) opAccept(req obj) (outcome, *Reject) {
 		}
 		return outcome{item: str(prop["item"]), msg: "맞음: 제안 표시를 뗍니다"}, nil
 	case "status":
-		sub["op"], sub["via"] = "set_status", req["via"]
+		// 화면의 맞음은 제안에 답하는 요청이라 base_rev를 싣지 않는다. 안쪽 set_status가 화면 요청의 base_rev 검사에 걸리지 않게 지금 rev를 넘긴다
+		item, rj := l.requireItem(sub)
+		if rj != nil {
+			return outcome{}, rj
+		}
+		sub["op"], sub["via"], sub["base_rev"] = "set_status", req["via"], item["rev"]
 		return l.opSetStatus(sub)
 	case "parent":
 		item, rj := l.requireItem(sub)

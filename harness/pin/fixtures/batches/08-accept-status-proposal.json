@@ -1,0 +1,30 @@
+{
+ "now": "2027-01-03T09:00:00+09:00",
+ "requests": [
+  {
+   "id": "h-001",
+   "at": "2027-01-03T09:00:00+09:00",
+   "via": "extract",
+   "op": "propose",
+   "item": "P0010",
+   "args": {
+    "kind": "status",
+    "question": "P0010이 끝났나요?",
+    "reason": "세션 초안에 완료로 적혀 있다",
+    "args": {
+     "status": "done"
+    }
+   }
+  },
+  {
+   "id": "h-002",
+   "at": "2027-01-03T09:00:00+09:00",
+   "via": "web",
+   "op": "accept",
+   "args": {
+    "proposal": "Q0012"
+   },
+   "client": "abcd1234efgh"
+  }
+ ]
+}

@@ -334,9 +334,11 @@ body.open{overflow:hidden}
 #scrim{display:block;opacity:0;visibility:hidden;background:color-mix(in oklab,var(--color-text) 40%,transparent);transition:opacity .18s,visibility 0s linear .18s}
 html.dark #scrim{background:color-mix(in oklab,var(--color-text) 60%,transparent)}
 body.open #scrim{opacity:1;visibility:visible;transition:opacity .22s,visibility 0s}
-#drawer{top:auto;left:0;right:0;bottom:0;width:auto;height:92vh;height:92dvh;border-left:0;border-top:1px solid var(--bd);border-radius:16px 16px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.18);transform:translateY(102%);transition:transform .18s ease-in,visibility 0s linear .18s;overscroll-behavior:contain;touch-action:pan-y}
+/* 떠 있는 카드(2026-12-03 사용자, 1안): 좌우와 아래를 10px 띄우고 네 모서리 20px, 그림자 두 겹. 닫힌 자리는 띄운 10px과 그림자까지 화면 밖(100%+24px) */
+#drawer{top:auto;left:10px;right:10px;bottom:10px;width:auto;height:calc(92vh - 10px);height:calc(92dvh - 10px);border:1px solid var(--bd);border-radius:20px;box-shadow:0 18px 48px rgba(0,0,0,.30),0 3px 10px rgba(0,0,0,.14);transform:translateY(calc(100% + 24px));transition:transform .18s ease-in,visibility 0s linear .18s;overscroll-behavior:contain;touch-action:pan-y}
+html.dark #drawer{border-color:var(--bd2);box-shadow:0 18px 48px rgba(0,0,0,.6)}
 body.open #drawer{transform:none;transition:transform .22s ease-out,visibility 0s}
-.dhead{border-radius:16px 16px 0 0;touch-action:none}
+.dhead{border-radius:20px 20px 0 0;touch-action:none}
 .dhandle{display:block;width:36px;height:5px;border-radius:9999px;background:color-mix(in oklab,var(--tx2) 40%,transparent);margin:0 auto 8px}
 /* 휴대폰에서는 끌어 내리기와 덮개로 닫으므로 닫기 단추를 감춘다. 열면 포커스는 시트로 간다(키보드는 Esc로 닫는다) */
 .dtop .xbtn{visibility:hidden}
@@ -351,6 +353,18 @@ body.open #drawer{transform:none;transition:transform .22s ease-out,visibility 0
 .orig .olinks a{display:inline-flex;align-items:center;min-height:32px;padding:5px 11px;border:1px solid var(--bd2);border-radius:8px;font-size:.8125rem;font-weight:600;color:var(--tx);text-decoration:none}
 .orig .olinks a:hover{border-color:var(--ac)}
 .orig .olinks a.app{border-color:var(--ac);color:var(--ac-ink)}
+/* Hermes (Slack) 대화 단추(2026-12-04, A안): 상세 머리 칩 줄 오른쪽 끝. 원문의 `Slack에서 열기`와 같은 accent 테두리, 높이 32px. 미생성이면 단추, 요청을 보낸 뒤에는 반영 대기(잠김), 열리면 같은 자리의 링크 */
+.hsl{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:4px 11px;border:1px solid var(--ac);border-radius:6px;background:var(--bg);color:var(--ac-ink);font-size:.8125rem;font-weight:600;white-space:nowrap;text-decoration:none;cursor:pointer}
+.hsl:hover{background:color-mix(in oklab,var(--ac) 8%,var(--bg))}
+.hsl[disabled]{opacity:.6;cursor:default}.hsl[disabled]:hover{background:var(--bg)}
+/* 세 상태(Hermes (Slack), 스레드 만드는 중 N초, Slack 대화 열기)가 같은 폭이라 머리 줄이 흔들리지 않는다. 가장 긴 글자(만드는 중, 초가 네 자리까지)에 맞춘 고정 폭이다(측정: 넓은 화면 최대 149px, 휴대폰 짧은 글자는 두 자리 초까지 136px 안). 640px 미만은 짧은 글자(data-short)로 줄인다 */
+.hsl{box-sizing:border-box;min-width:9.5rem;font-variant-numeric:tabular-nums}
+.hsl .hsl-spin{flex:none;width:12px;height:12px;margin-right:7px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:hslspin .9s linear infinite}
+.hsl .hsl-t::after{content:attr(data-short);display:none}
+@keyframes hslspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.hsl .hsl-spin{animation:none}}
+@media (max-width:639px){.hsl{min-width:8.25rem;padding-left:9px;padding-right:9px}.hsl .hsl-spin{margin-right:5px}.hsl .hsl-t[data-short]{font-size:0}.hsl .hsl-t[data-short]::after{display:inline;font-size:.8125rem}}
+.dhead .meta.hrow .hsl{margin-left:auto}
 .orig .oq{font-size:.8125rem;color:var(--tx2);border-left:3px solid var(--bd);padding-left:9px;overflow-wrap:anywhere}
 .orig .om{font-size:.75rem;color:var(--tx2);overflow-wrap:anywhere}
 .btns.cand button .p{font-size:.6875rem;font-weight:500;margin-left:4px;opacity:.8}
@@ -644,7 +658,7 @@ details.pj-done[open]>summary::after{content:'접기'}
 var API='/pin/api/', SOURCES=['wiki'], AUTH='none';
 // pin:config end
 // 상태의 글은 모두 textContent로만 넣는다. innerHTML, 외부 스크립트, 외부 글꼴, 이미지를 쓰지 않는다.
-var POLL_MS=60000, FAST_MS=10000, FAST_MAX_MS=10*60*1000, STUCK_MS=30*60*1000, GIVE_UP_MS=60*60*1000, MAX_NAME=60, MAX_DESC=200;
+var POLL_MS=60000, FAST_MS=10000, THREAD_MS=2000, WAIT_FAST_MS=30*1000, THREAD_MAX_MS=2*60*1000, FAST_MAX_MS=10*60*1000, STUCK_MS=30*60*1000, GIVE_UP_MS=60*60*1000, MAX_NAME=60, MAX_DESC=200;
 var STATUSES=['todo','doing','waiting','hold','done'];
 var STATUS_CLASS={todo:'s-todo',doing:'s-run',waiting:'s-wait',hold:'s-hold',done:'s-ok'};
 var STATUS_LABEL={todo:'할 일',doing:'진행 중',waiting:'대기',hold:'보류',done:'완료'};
@@ -695,6 +709,8 @@ function isOpen(i){return i.status!=='done'}
 // 할 일과 미리알림 탭에서는 '예정 N건 함께 보기'를 켤 때만 보인다(sessionStorage pin.later, 기본 꺼짐)
 function isLater(i){return !!i.later&&i.status==='todo'}
 function isLive(i){return isOpen(i)&&!isLater(i)}
+// 새 일 제안에 답하기 전인 일(2026-12-02 사용자): 오늘 탭에서는 확인이 필요한 일 카드에만 나온다. 요약 카드, 아래 절, 왼쪽 건수에서 뺀다
+function onTodayList(i){return !i.proposed}
 var LATER_KEY='pin.later', showLater=false;
 function readShowLater(){try{return sessionStorage.getItem(LATER_KEY)==='1'}catch(e){return false}}
 function setShowLater(v){showLater=!!v;try{if(showLater)sessionStorage.setItem(LATER_KEY,'1');else sessionStorage.removeItem(LATER_KEY)}catch(e){/* 못 저장해도 화면은 동작한다 */}render()}
@@ -766,6 +782,7 @@ function opText(c){
   if(c.op==='set_status')return '상태 변경: '+(STATUS_LABEL[a.status]||a.status)+(a.wait&&a.wait.reason?' ('+waitLabel(a.wait.reason)+')':'')+noteText(a);
   if(c.op==='touch')return (typeof a.note==='string'&&a.note.trim()?'메모 남김':'아직 진행 중으로 확인')+noteText(a);
   if((c.op==='accept'||c.op==='reject')&&typeof a.proposal==='string'&&(a.proposal.indexOf('smartlist:')===0||a.proposal.indexOf('tag:')===0||a.choice))return '프로젝트 분류: '+(a.choice==='attach'?'기존 프로젝트에 붙임':a.choice==='new'?'새 프로젝트로 만듦':a.choice==='none'||c.op==='reject'?'프로젝트 아님':'답');
+  if(c.op==='open_thread')return 'Hermes (Slack) 대화 열기';
   if(c.op==='delete')return '삭제 요청';if(c.op==='cancel_delete')return '삭제 취소';
   if(c.op==='accept')return '제안 맞음';if(c.op==='reject')return '제안 아님';
   if(c.op==='set_owner')return '담당자 변경: '+(a.who==='me'?'나':a.who==='unknown'?'모름':a.who||'');
@@ -909,11 +926,12 @@ function getJson(path){return fetch(API+path,{credentials:'same-origin',cache:'n
   if(!r.ok)throw new Error('HTTP '+r.status);return r.json()},function(e){
   if(navigator.onLine===false)throw e;
   throw authError()})}
-function refresh(){
+// stateOnly: 반영 대기 중 확인(2초, 10초)은 상태만 읽는다. 대기열(changes)은 Worker에서 KV list 한 번이고 하루 한도가 1,000회라 늘리지 않는다. 대기가 풀렸는지는 상태의 recent_changes와 항목의 thread로 본다
+function refresh(stateOnly){
   lastPoll=Date.now();
   var expired=false;
   var st=getJson('state').then(function(s){S=s;loadError=null;index();settleLocal();noteDeleted()}).catch(function(e){if(e&&e.auth){expired=true;loadError=null}else loadError='상태를 읽지 못했습니다('+e.message+')'});
-  var ch=getJson('changes').then(function(c){PEND=Array.isArray(c.changes)?c.changes:[]}).catch(function(e){if(e&&e.auth)expired=true;PEND=[]});
+  var ch=stateOnly===true?Promise.resolve():getJson('changes').then(function(c){PEND=Array.isArray(c.changes)?c.changes:[]}).catch(function(e){if(e&&e.auth)expired=true;PEND=[]});
   return Promise.all([st,ch]).then(function(){authExpired=expired;paintHead();if(!typing()&&!drag&&!ordDrag)render();autoReload()})}
 // 만료 뒤 자동 새로 고침: 화면이 보이고, 입력 중이 아니고, 끌기와 확인 창과 보내는 중과 순서 변경이 없을 때, 5분에 한 번까지만 페이지 전체를 다시 불러온다.
 // 마지막 시각은 sessionStorage에 두고(읽거나 쓰지 못하면 하지 않는다) 로그인이 계속 실패해도 무한히 되풀이되지 않게 한다. 반영 대기(pin.local)는 localStorage라 남는다.
@@ -1432,7 +1450,7 @@ function togTodayGrp(g){var m=PICK_GRP[g],full=m.every(function(k){return todayP
 function inWeek(i,today,end){return !!(i.due&&today&&end&&i.due.date>=today&&i.due.date<=end)}
 // 상태 단추로 표현되지 않는 조건 둘(이번 주 해야 할 일, 기한 지난 일). 완료가 아닌 일만 센다
 function condOk(i,c){
-  if(!isLive(i))return false;
+  if(!isLive(i)||!onTodayList(i))return false;
   if(c==='week')return inWeek(i,S.today,weekEndOf(S.today));
   return !!(i.due&&i.due.days_left<0)}
 function toItems(work,owner){goTab('items',function(){setStPick([],true);F.work=work;F.owner=owner})}  // 건수로 데려가는 길이라 상태 거르기는 전체로
@@ -1448,8 +1466,8 @@ function newItems(){
   return S.items.filter(function(i){return i.unseen===true&&isLive(i)&&!onAsk[i.id]&&!seenSent(i.id)}).sort(function(a,b){return a.id<b.id?1:a.id>b.id?-1:0})}  // 예정인 일은 예정 절에만
 function vToday(){
   var cur=todayWorkOk(todayWork)?todayWork:'all', ownerCur=todayOwnerOk(todayOwner)?todayOwner:'all';
-  var live=S.items.filter(function(i){return isLive(i)&&inScope(i,cur,ownerCur)});  // 완료가 아니고 예정도 아닌 일. 요약 카드와 아래 절의 재료다
-  var later=S.items.filter(function(i){return isLater(i)&&inScope(i,cur,ownerCur)}).sort(dueSort);
+  var live=S.items.filter(function(i){return isLive(i)&&onTodayList(i)&&inScope(i,cur,ownerCur)});  // 완료가 아니고 예정도 아닌 일. 요약 카드와 아래 절의 재료다
+  var later=S.items.filter(function(i){return isLater(i)&&onTodayList(i)&&inScope(i,cur,ownerCur)}).sort(dueSort);
   var of=function(st){return live.filter(function(i){return i.status===st})};
   var by={prior:[],reply:[],decision:[]};
   live.forEach(function(i){if(i.status==='waiting'&&i.wait&&by[i.wait.reason])by[i.wait.reason].push(i)});
@@ -1528,7 +1546,7 @@ function navFilter(){
   if(tab==='today'&&todayPick.length)return function(i){return todayPick.some(function(k){return PICK_SOLO.indexOf(k)>=0?condOk(i,k):isOpen(i)&&i.status===k})};
   return null}
 function navDoneOnly(){return (tab==='items'||tab==='rem')&&stPick.length===1&&stPick[0]==='done'}
-function navCounts(f0){var f=navFilter(),c={todo:0,doing:0,waiting:0,hold:0,done:0},lt=(tab==='items'||tab==='rem')?laterOk:function(i){return !isLater(i)};S.items.forEach(function(i){if(f0(i)&&lt(i)&&(!f||f(i)))c[i.status]++});return c}  // 예정인 일은 세지 않는다(할 일, 미리알림 탭에서 예정 보기를 켜면 센다)
+function navCounts(f0){var f=navFilter(),c={todo:0,doing:0,waiting:0,hold:0,done:0},lt=(tab==='items'||tab==='rem')?laterOk:tab==='today'?function(i){return !isLater(i)&&onTodayList(i)}:function(i){return !isLater(i)};S.items.forEach(function(i){if(f0(i)&&lt(i)&&(!f||f(i)))c[i.status]++});return c}  // 예정인 일은 세지 않는다(할 일, 미리알림 탭에서 예정 보기를 켜면 센다)
 // 목록 머리 '(열린 일 / 중단 일)' 옆: 거르는 중이면 '고른 상태 기준', 완료만이면 '(완료)'
 function navHeadNote(){return navDoneOnly()?'(완료)':'(열린 일 / 중단 일)'}
 // 상태를 걸렀을 때 머리 아래 한 줄(2026-11-24: 머리에 붙이면 좁은 왼쪽 열에서 '기준'이 밀려 세로로 꺾였다)
@@ -1843,7 +1861,7 @@ function vWorksOne(w){
   var VIA={web:'Pin',command:'Pin',reminders:'미리알림',extract:'위키',judge:'Hermes',reaction:'Hermes'};
   function actText(r){var i=IT[r.item];
     switch(r.op){case 'add':return '새 일';case 'set_due':return '기한 '+(i&&i.due?dfmt(i.due.date):'변경');case 'set_status':return '상태 '+(i?i.status_label:'변경');
-      case 'set_owner':return '담당자 변경';case 'accept':return '제안 맞음';case 'update_ai':return '위키 근거 갱신';case 'set_title':return '제목 변경';case 'set_work':return '프로젝트 변경';case 'enrich':return '글 정리';case 'delete':return '삭제';case 'confirm_write':return '미리알림 쓰기 확인';case 'confirm_relation':return '관계 확인';case 'add_relation':return '관계 더하기';case 'remove_relation':return '관계 끊기';case 'set_start':return '시작 '+(r.args&&r.args.date?dfmt(r.args.date):'변경');case 'touch':return '기록';default:return '변경'}}  // 화면 글이 없는 동작은 '변경'(내부 이름을 그대로 보이지 않는다, 2026-11-24)
+      case 'set_owner':return '담당자 변경';case 'accept':return '제안 맞음';case 'update_ai':return '위키 근거 갱신';case 'set_title':return '제목 변경';case 'set_work':return '프로젝트 변경';case 'enrich':return '글 정리';case 'delete':return '삭제';case 'confirm_write':return '미리알림 쓰기 확인';case 'confirm_relation':return '관계 확인';case 'add_relation':return '관계 더하기';case 'remove_relation':return '관계 끊기';case 'set_start':return '시작 '+(r.args&&r.args.date?dfmt(r.args.date):'변경');case 'touch':return '기록';case 'open_thread':return 'Hermes 대화 열기';default:return '변경'}}  // 화면 글이 없는 동작은 '변경'(내부 이름을 그대로 보이지 않는다, 2026-11-24)
   var feed=h('div',{class:'cf-card'},h('h3',{class:'cf-card-title'},'최근 변경'),
     acts.length?h('div',{class:'pj-feed'},acts.map(function(r){
       return h('button',{type:'button',class:'pj-act','data-item':r.item,'on:click':function(ev){openItem(r.item,ev)}},
@@ -2635,6 +2653,26 @@ function drawerMeta(i){
     h('div',{class:'dl2'},h('span',{class:'dm',title:dfmt(i.since)+'부터'},STATUS_LABEL[i.status]+' '+i.days_in_status+'일째'),
       h('span',{class:'dm'},'기록 '+(i.days_since_record===0?'오늘':i.days_since_record+'일 전')+' ('+i.last_record_label+')'),
       i.due?h('span',{class:'dm'},'기한 근거: '+i.due.basis):null))}
+// Hermes (Slack) 대화(spec 2026-12-03-pin-card-thread-context 4.3). SOURCES에 hermes가 있을 때만 보인다(위키 전용 화면에는 단추도 요청도 없다).
+// 미생성: 단추 -> open_thread 요청(item과 빈 args만, base_rev 없음) -> 반영 대기(잠김). 생성됨: 같은 자리의 링크(눌러도 요청은 없다). 완료나 제안 항목에서도 보인다
+function threadUrl(i){return i.thread&&typeof i.thread.url==='string'&&/^https:\/\//.test(i.thread.url)?i.thread.url:null}
+// 세 상태가 한눈에 다르다. 없음: `Hermes (Slack)` 단추. 만드는 중(open_thread 반영 대기): 회전 표시와 `스레드 만드는 중 N초`(잠김, N은 요청 시각부터). 있음: `Slack 대화 열기` 링크(새 창)
+function threadWait(i){var c=pendOp(i,['open_thread']);if(!c)return null;var t=Date.parse(c.at);return {c:c,sec:isNaN(t)?0:Math.max(0,Math.floor((Date.now()-t)/1000))}}
+function threadSecText(sec){return '스레드 만드는 중 '+sec+'초'}
+function threadSecShort(sec){return '만드는 중 '+sec+'초'}
+// 열린 상세의 그 단추 글자만 바꾼다(render 전체를 1초마다 돌리지 않는다)
+function tickThreadSecs(){
+  if(document.visibilityState!=='visible')return;
+  var t=document.querySelector('#drawer .dhead .hsl[data-thread="pending"] .hsl-t');if(!t)return;
+  var i=openId&&IT[openId], w=i&&threadWait(i);if(!w)return;
+  t.textContent=threadSecText(w.sec);t.setAttribute('data-short',threadSecShort(w.sec))}
+function hermesButton(i){
+  if(SOURCES.indexOf('hermes')<0)return null;
+  var url=threadUrl(i);
+  if(url)return h('a',{class:'hsl',href:url,target:'_blank',rel:'noopener noreferrer','data-thread':'link','aria-label':'Hermes (Slack)에서 이 일의 대화 열기'},'Slack 대화 열기');
+  var w=threadWait(i);
+  if(w)return h('button',{type:'button',class:'hsl','data-thread':'pending',disabled:true,'aria-label':'Hermes (Slack) 스레드 만드는 중, 반영 대기'},h('span',{class:'hsl-spin','aria-hidden':'true'}),h('span',{class:'hsl-t','data-short':threadSecShort(w.sec)},threadSecText(w.sec)));
+  return h('button',{type:'button',class:'hsl','data-thread':'open',disabled:busy||lockOf(i)||null,'aria-label':'Hermes (Slack)에서 이 일의 대화 열기','on:click':function(){send({op:'open_thread',item:i.id,args:{}},i.title)}},'Hermes (Slack)')}
 function drawerBody(i){
   var c=i.context||{};
   var notes=NOTES.filter(function(n){return n.item===i.id}), memo=memoSection(i);
@@ -2644,7 +2682,7 @@ function drawerBody(i){
       h('div',{class:'dtop'},h('div',{class:'meta'},h('span',{class:'id'},i.id),h('span',null,workName(i.work))),
         h('button',{type:'button',class:'xbtn',id:'cls','aria-label':'닫기','on:click':closeDrawer},'닫기')),
       titleHead(i),
-      h('div',{class:'meta'},statusChip(i),ownerChip(i),srcChip(i))),
+      h('div',{class:'meta'+(SOURCES.indexOf('hermes')>=0?' hrow':'')},statusChip(i),ownerChip(i),srcChip(i),hermesButton(i))),
     h('div',{class:'dbody'},
     drawerMeta(i),
     notes.map(function(n){return h('div',{class:'banner warn mt10',role:'alert'},'반영 안 됨: '+n.message)}),
@@ -2822,17 +2860,31 @@ document.getElementById('theme-toggle').addEventListener('click',function(){
   var dark=document.documentElement.classList.toggle('dark');
   try{localStorage.setItem('theme',dark?'dark':'light')}catch(e){/* 저장 못 해도 이번 화면에는 적용된다 */}});
 new MutationObserver(function(){if(S)render()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-// 새로 고침 간격: 반영 대기가 있으면 10초, 없으면 60초. 10초 확인은 반영 대기가 생긴 뒤 최대 10분까지만 하고 그 뒤에는 60초로 돌아간다(대기가 풀리면 다시 센다). 숨은 탭은 확인하지 않는다.
-var fastSince=null, lastPoll=0;
+// 새로 고침 간격: 반영 대기가 있으면 가장 최근 요청 뒤 30초까지 2초, 그 뒤 10분까지 10초, 이후 60초. 반영 대기가 없으면 60초. 숨은 탭은 확인하지 않는다.
+// 반영 대기 중(2초와 10초 구간) 확인은 모두 상태만 읽는다. 대기열(changes)은 Worker에서 KV list 한 번이고 하루 한도가 1,000회라 늘리지 않는다. 대기가 풀렸는지는 상태의 recent_changes로 본다. changes는 첫 로드, 대기가 없을 때의 60초 확인, 대기 10분 뒤의 60초 확인, 새로 고침 단추, 화면이 다시 보일 때만 읽는다.
+var lastPoll=0;
+// open_thread는 그 요청 뒤 2분까지 2초(THREAD_MAX_MS). 2분이 지나면 다른 요청과 같은 규칙으로 돌아간다
+function threadFast(){
+  var now=Date.now();
+  return pending().some(function(c){var t=Date.parse(c.at);return c.op==='open_thread'&&!isNaN(t)&&now-t<=THREAD_MAX_MS})}
+// 가장 최근 대기 요청이 몇 ms 전에 보내졌는지. 시각을 읽을 수 없는 요청은 건너뛰고, 하나도 없으면 Infinity
+function waitAge(){
+  var now=Date.now(), latest=-Infinity;
+  pending().forEach(function(c){var t=Date.parse(c.at);if(!isNaN(t)&&t>latest)latest=t});
+  return latest===-Infinity?Infinity:now-latest}
 function pollDelay(){
-  if(pending().length===0){fastSince=null;return POLL_MS}
-  if(fastSince===null)fastSince=Date.now();
-  return Date.now()-fastSince<=FAST_MAX_MS?FAST_MS:POLL_MS}
+  if(pending().length===0)return POLL_MS;
+  if(threadFast())return THREAD_MS;
+  var age=waitAge();
+  if(age<=WAIT_FAST_MS)return THREAD_MS;
+  return age<=FAST_MAX_MS?FAST_MS:POLL_MS}
 function pollTick(){
   if(document.visibilityState!=='visible')return;
-  if(Date.now()-lastPoll<pollDelay()-500)return;
-  refresh()}
-setInterval(pollTick,FAST_MS);
+  var d=pollDelay();
+  if(Date.now()-lastPoll<d-500)return;
+  refresh(d<POLL_MS)}
+setInterval(pollTick,THREAD_MS);
+setInterval(tickThreadSecs,1000);
 if(/^#w=/.test(location.hash))tab='works';
 sub=readSub();todayWork=readTodayWork();todayOwner=readTodayOwner();mapWork=readMapWork();mapOwner=readMapOwner();todayPick=readTodayPick();mapKinds=readMapKinds();readRem();stPick=readStPick();showLater=readShowLater();showDoneRel=readShowDoneRel();
 try{history.replaceState(stateNow(),'',location.href)}catch(e){/* 첫 칸에 탭을 적어 둔다. 못 적어도 된다 */}

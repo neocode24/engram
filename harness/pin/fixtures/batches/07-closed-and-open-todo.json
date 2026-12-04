@@ -1,0 +1,149 @@
+{
+ "now": "2027-01-02T09:00:00+09:00",
+ "requests": [
+  {
+   "id": "g-001",
+   "at": "2027-01-02T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "릴리스 노트 초안 작성",
+    "evidence": [
+     {
+      "path": "inbox/agent-session/2026-12-02-session.md",
+      "stage": "inbox",
+      "section": "남은 일",
+      "date": "2026-12-02",
+      "quote": "릴리스 노트 초안을 작성한다."
+     }
+    ]
+   }
+  },
+  {
+   "id": "g-002",
+   "at": "2027-01-02T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "롤백 절차 문서 만들기",
+    "evidence": [
+     {
+      "path": "inbox/agent-session/2026-12-02-session.md",
+      "stage": "inbox",
+      "section": "남은 일",
+      "date": "2026-12-02",
+      "quote": "롤백 절차 문서를 만든다."
+     }
+    ]
+   }
+  },
+  {
+   "id": "g-003",
+   "at": "2027-01-02T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "모니터링 대시보드 만들기",
+    "evidence": [
+     {
+      "path": "inbox/agent-session/2026-12-02-session.md",
+      "stage": "inbox",
+      "section": "남은 일",
+      "date": "2026-12-02",
+      "quote": "모니터링 대시보드를 만들지 물었으나"
+     }
+    ]
+   }
+  },
+  {
+   "id": "g-004",
+   "at": "2027-01-02T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "배포 순서 정하기",
+    "evidence": [
+     {
+      "path": "inbox/agent-session/2026-12-02-session.md",
+      "stage": "inbox",
+      "section": "결정",
+      "date": "2026-12-02",
+      "quote": "배포 순서는 스테이징을 먼저 하기로 정했다."
+     }
+    ]
+   }
+  },
+  {
+   "id": "g-005",
+   "at": "2027-01-02T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "접근 권한 목록 정리",
+    "evidence": [
+     {
+      "path": "inbox/agent-session/2026-12-02-session.md",
+      "stage": "inbox",
+      "section": "참고",
+      "date": "2026-12-02",
+      "quote": "접근 권한 목록을 정리한다."
+     }
+    ]
+   }
+  },
+  {
+   "id": "g-006",
+   "at": "2027-01-02T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "보안 점검 결과 공유",
+    "evidence": [
+     {
+      "path": "inbox/2026-12-03-no-section.md",
+      "stage": "inbox",
+      "section": "",
+      "date": "2026-12-03",
+      "quote": "보안 점검 결과를 공유한다."
+     }
+    ]
+   }
+  },
+  {
+   "id": "g-007",
+   "at": "2027-01-02T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "로그 보관 기간 재확인",
+    "evidence": [
+     {
+      "path": "sources/2026-11-12-notes.md",
+      "stage": "sources",
+      "section": "",
+      "date": "2026-11-12",
+      "quote": "배포 전에 로그 보관 기간을 확인해야 한다."
+     }
+    ]
+   }
+  },
+  {
+   "id": "g-008",
+   "at": "2027-01-02T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "견적서 한 번 더 보내기",
+    "evidence": [
+     {
+      "path": "inbox/2026-11-10-kickoff.md",
+      "stage": "inbox",
+      "section": "",
+      "date": "2026-11-10",
+      "quote": "김대리가 11월 20일까지 견적서를 보내기로 했다."
+     }
+    ]
+   }
+  }
+ ]
+}

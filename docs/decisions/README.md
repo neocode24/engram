@@ -124,6 +124,7 @@
 | [0107](0107-harness-judges-pin-surfaces-and-pulls-only-the-page.md) | harness가 Pin 표면을 견본에 돌려 판정하고 화면만 바뀐 회차에만 화면을 가져온다 | 2026-11-22 | accepted |
 | [0108](0108-pin-is-a-default-feature-created-by-init-and-refilled-by-rerunning-it.md) | Pin은 기본 기능이고 init이 만들며 기존 위키는 init 재실행으로 채운다 | 2026-11-22 | accepted |
 | [0109](0109-pin-follows-upstream-start-date-release-and-single-proposal-card.md) | Pin이 upstream의 시작일, 선행 완료 시 대기 해제, 제안 카드 하나 규칙을 따라간다 | 2026-11-28 | accepted |
+| [0110](0110-pin-follows-upstream-open-todo-and-closed-evidence-checks.md) | Pin이 upstream의 남은 일 절 검사, 닫힌 항목 인용 거절, 맞음 요청의 base_rev 처리를 따라가고 Pin 대화 세션 검사는 옮기지 않는다 | 2026-12-04 | accepted |
 
 ## 공개 범위 밖
 
