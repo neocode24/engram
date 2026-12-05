@@ -1,0 +1,237 @@
+{
+ "now": "2027-01-10T09:00:00+09:00",
+ "requests": [
+  {
+   "id": "i-001",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_importance",
+   "item": "P0004",
+   "args": {
+    "level": "high"
+   }
+  },
+  {
+   "id": "i-002",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_importance",
+   "item": "P0004",
+   "args": {
+    "level": "high"
+   }
+  },
+  {
+   "id": "i-003",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_importance",
+   "item": "P0004",
+   "args": {
+    "level": "low"
+   }
+  },
+  {
+   "id": "i-004",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_importance",
+   "item": "P0004",
+   "args": {
+    "clear": true
+   }
+  },
+  {
+   "id": "i-005",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_importance",
+   "item": "P0004",
+   "args": {
+    "level": "urgent"
+   }
+  },
+  {
+   "id": "i-006",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_importance",
+   "item": "P0004",
+   "args": {
+    "level": "low",
+    "foo": 1
+   }
+  },
+  {
+   "id": "i-007",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_importance",
+   "item": "P0004",
+   "args": {}
+  },
+  {
+   "id": "i-008",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_importance",
+   "args": {
+    "level": "high"
+   }
+  },
+  {
+   "id": "i-009",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_importance",
+   "item": "P0099",
+   "args": {
+    "level": "high"
+   }
+  },
+  {
+   "id": "i-010",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "web",
+   "op": "set_importance",
+   "item": "P0005",
+   "args": {
+    "level": "high"
+   }
+  },
+  {
+   "id": "i-011",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "web",
+   "op": "set_importance",
+   "item": "P0005",
+   "args": {
+    "level": "high"
+   },
+   "base_rev": 1,
+   "client": "abcd1234efgh"
+  },
+  {
+   "id": "i-012",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "web",
+   "op": "set_importance",
+   "item": "P0005",
+   "args": {
+    "clear": true
+   },
+   "base_rev": 99,
+   "client": "abcd1234efgh"
+  },
+  {
+   "id": "i-013",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "extract",
+   "op": "set_importance",
+   "item": "P0005",
+   "args": {
+    "level": "low"
+   }
+  },
+  {
+   "id": "i-014",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_work_importance",
+   "args": {
+    "work": "alpha",
+    "level": "high"
+   }
+  },
+  {
+   "id": "i-015",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_work_importance",
+   "args": {
+    "work": "alpha",
+    "level": "high"
+   }
+  },
+  {
+   "id": "i-016",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_work_importance",
+   "args": {
+    "work": "beta",
+    "level": "low"
+   }
+  },
+  {
+   "id": "i-017",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_work_importance",
+   "args": {
+    "work": "gamma",
+    "level": "low"
+   }
+  },
+  {
+   "id": "i-018",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_work_importance",
+   "args": {
+    "work": "alpha",
+    "level": "urgent"
+   }
+  },
+  {
+   "id": "i-019",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_work_importance",
+   "args": {
+    "work": "beta",
+    "clear": true
+   }
+  },
+  {
+   "id": "i-020",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_work_importance",
+   "args": {
+    "work": "alpha"
+   }
+  },
+  {
+   "id": "i-021",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "web",
+   "op": "set_work_importance",
+   "args": {
+    "work": "alpha",
+    "level": "low"
+   },
+   "client": "abcd1234efgh"
+  },
+  {
+   "id": "i-022",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_importance",
+   "item": "P0003",
+   "args": {
+    "level": "normal"
+   }
+  },
+  {
+   "id": "i-023",
+   "at": "2027-01-10T09:00:00+09:00",
+   "via": "command",
+   "op": "set_importance",
+   "item": "P0003",
+   "args": {
+    "clear": true
+   }
+  }
+ ]
+}

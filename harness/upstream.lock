@@ -1,5 +1,5 @@
 {
-  "commit": "ba90fd02d5399eb1cf3f358a086c862959e034a3",
+  "commit": "49f434cc599846c63fa445476c53c06608896aec",
   "files": [
     "frontmatter-schema.md",
     "ingest-rules.md",
@@ -10,5 +10,5 @@
     "wiki-artifact-schema.md",
     "wiki-graph-policy.md"
   ],
-  "synced_at": "2026-12-05T20:01:07"
+  "synced_at": "2026-12-06T06:52:43"
 }
