@@ -40,6 +40,9 @@ func checkConfig(cfg obj) []string {
 		if d, ok := wo["desc"]; ok && !isStr(d) {
 			errs = append(errs, fmt.Sprintf("config.works %q의 desc가 글이 아닙니다", id))
 		}
+		if v, ok := wo["importance"]; ok && !(isStr(v) && contains(importanceLevels, str(v))) {
+			errs = append(errs, fmt.Sprintf("config.works %q의 importance가 high, normal, low 중 하나가 아닙니다", id))
+		}
 		if id == Unsorted {
 			errs = append(errs, "config.works에 예약어 unsorted를 쓸 수 없습니다")
 		}
@@ -129,6 +132,12 @@ func checkItem(item obj, allIDs, works map[string]bool, filenameID string) []str
 	}
 	if u, ok := item["unseen"]; ok && u != true {
 		errf("unseen은 true만 씁니다(확인되면 칸을 지웁니다)")
+	}
+	if im, ok := item["importance"]; ok {
+		io := asObj(im)
+		if !(io != nil && keysEqual(io, []string{"level", "basis"}) && isStr(io["level"]) && contains(importanceLevels, str(io["level"])) && io["basis"] == "human") {
+			errf("importance 형식 오류")
+		}
 	}
 	if fb, ok := item["freed_by"]; ok {
 		fo := asObj(fb)

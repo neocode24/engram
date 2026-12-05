@@ -31,12 +31,17 @@ var (
 	Vias = []string{"web", "command", "extract"}
 )
 
+// importanceLevels는 중요도 값이다. upstream pinlib 의 IMPORTANCE_LEVELS 와 같다.
+var importanceLevels = []string{"high", "normal", "low"}
+
 var (
 	statusLabels = map[string]string{"todo": "할 일", "doing": "진행 중", "waiting": "대기", "hold": "보류", "done": "완료"}
 	waitLabels   = map[string]string{"prior": "선행", "reply": "회신", "decision": "결정"}
 	sourceLabels = map[string]string{"wiki": "위키", "reminder": "미리알림", "command": "직접 입력", "hermes": "Hermes"}
 	recordLabels = map[string]string{"wiki": "위키", "pin": "Pin", "reminder": "미리알림"}
-	signalLabels = map[string]string{"risk": "위험", "caution": "주의", "normal": "정상", "none": "없음"} // none: 열린 일이 없다
+	// importanceLevels는 중요도 값이다. 순서가 높음, 보통, 낮음이다.
+	importanceLabels = map[string]string{"high": "높음", "normal": "보통", "low": "낮음"}
+	signalLabels     = map[string]string{"risk": "위험", "caution": "주의", "normal": "정상", "none": "없음"} // none: 열린 일이 없다
 )
 
 const (
@@ -71,9 +76,9 @@ var (
 		"id", "rev", "source", "title", "work", "owner", "status", "wait", "since", "due", "parent",
 		"reminder", "evidence", "mentions", "context", "last_record", "locked", "created", "closed_at",
 	}
-	optionalItemKeys = []string{"rev_by", "changes", "origin", "guess", "unseen", "start", "freed_by"}
+	optionalItemKeys = []string{"rev_by", "changes", "origin", "guess", "unseen", "start", "freed_by", "importance"}
 	changeKeys       = []string{"date", "field", "from", "to", "note", "via"}
-	changeFields     = []string{"status", "due", "owner", "work", "title", "start"}
+	changeFields     = []string{"status", "due", "owner", "work", "title", "start", "importance"}
 	evidenceKeys     = []string{"path", "section", "date", "stage", "quote"}
 	mentionKeys      = []string{"date", "path", "quote"}
 	contextKeys      = []string{"why", "now", "next", "written_at", "from_commit"}
@@ -85,18 +90,18 @@ var (
 var (
 	humanOps = []string{
 		"add", "set_status", "touch", "set_owner", "set_work", "set_due", "set_start", "set_parent", "set_title", "accept", "reject",
-		"add_relation", "remove_relation", "confirm_relation", "delete", "cancel_delete", "set_work_order", "mark_seen",
+		"add_relation", "remove_relation", "confirm_relation", "delete", "cancel_delete", "set_work_order", "mark_seen", "set_importance",
 	}
 	// opsByVia는 요청 경로마다 허용된 연산이다. upstream 의 세 경로(web, command,
 	// extract)를 글자 그대로 옮겼다. engram 에서 쓸 일이 없는 연산도 표에 두고
 	// 변화 없음으로 답한다. 표를 줄이면 하네스가 견줄 때마다 예외를 적어야 한다.
 	opsByVia = map[string]map[string]bool{
 		"web":     setOf(humanOps...),
-		"command": setOf(append(append([]string{}, humanOps...), "set_work_desc")...),
+		"command": setOf(append(append([]string{}, humanOps...), "set_work_desc", "set_work_importance")...),
 		"extract": setOf("add", "update_ai", "set_owner", "set_work", "set_due", "add_relation", "propose", "move_path"),
 	}
-	itemRequiredOps = setOf("set_status", "touch", "set_owner", "set_work", "set_due", "set_start", "set_parent", "update_ai", "set_title", "cancel_delete")
-	baseRevOps      = setOf("set_status", "touch", "set_owner", "set_work", "set_due", "set_start", "set_parent", "set_title", "delete")
+	itemRequiredOps = setOf("set_status", "touch", "set_owner", "set_work", "set_due", "set_start", "set_importance", "set_parent", "update_ai", "set_title", "cancel_delete")
+	baseRevOps      = setOf("set_status", "touch", "set_owner", "set_work", "set_due", "set_start", "set_importance", "set_parent", "set_title", "delete")
 )
 
 var (

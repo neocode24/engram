@@ -1531,6 +1531,112 @@ func (l *Ledger) opSetStart(req obj) (outcome, *Reject) {
 	return outcome{item: id, msg: "시작 " + str(start)}, nil
 }
 
+// importanceOf는 항목의 중요도 {level, basis}다. 저장한 값(basis 는 human 하나)이 있으면 그것이고,
+// 없으면 프로젝트 기본값(rule), 그것도 없으면 보통(none)이다.
+func importanceOf(item, cfg obj) obj {
+	if has(item, "importance") {
+		im := asObj(item["importance"])
+		return obj{"level": im["level"], "basis": im["basis"]}
+	}
+	for _, w := range asList(cfg["works"]) {
+		wo := asObj(w)
+		if wo["id"] == item["work"] {
+			if lv, ok := wo["importance"].(string); ok && contains(importanceLevels, lv) {
+				return obj{"level": lv, "basis": "rule"}
+			}
+			break
+		}
+	}
+	return obj{"level": "normal", "basis": "none"}
+}
+
+// importanceWord는 변경 이력과 결과 글에 쓰는 중요도 글이다. 사람이 정한 값이 아니면 (자동)을 붙인다.
+func importanceWord(v obj) string {
+	w := importanceLabels[str(v["level"])]
+	if v["basis"] != "human" {
+		w += " (자동)"
+	}
+	return w
+}
+
+// opSetImportance는 중요도다. args {level: high|normal|low} 또는 {clear: true}(자동으로).
+// 저장하는 basis 는 human 하나이고 마지막 기록은 움직이지 않는다.
+func (l *Ledger) opSetImportance(req obj) (outcome, *Reject) {
+	item, rj := l.requireItem(req)
+	if rj != nil {
+		return outcome{}, rj
+	}
+	if rj := checkRev(item, req); rj != nil {
+		return outcome{}, rj
+	}
+	args := asObj(req["args"])
+	var level any
+	switch {
+	case len(args) == 1 && args["clear"] == true:
+		level = nil
+	case len(args) == 1 && has(args, "level") && isStr(args["level"]) && contains(importanceLevels, str(args["level"])):
+		level = args["level"]
+	default:
+		return outcome{}, reject("bad_args", "set_importance에는 level(high, normal, low) 또는 clear: true 하나만 씁니다")
+	}
+	id := str(item["id"])
+	var cur any
+	if im := asObj(item["importance"]); im != nil {
+		cur = im["level"]
+	}
+	if cur == level {
+		return outcome{item: id, msg: "중요도가 같습니다", noop: true}, nil
+	}
+	before := importanceOf(item, l.config)
+	if level == nil {
+		delete(item, "importance")
+	} else {
+		item["importance"] = obj{"level": level, "basis": "human"}
+	}
+	after := importanceOf(item, l.config)
+	recordChange(item, req, "importance", importanceWord(before), importanceWord(after), nil)
+	l.changed(item)
+	return outcome{item: id, msg: "중요도 " + importanceWord(after)}, nil
+}
+
+// opSetWorkImportance는 프로젝트 기본 중요도다. command 만 낸다.
+// args {work, level} 또는 {work, clear: true}. 중요도를 정하지 않은 일의 기본값이 된다.
+func (l *Ledger) opSetWorkImportance(req obj) (outcome, *Reject) {
+	args := asObj(req["args"])
+	var level any
+	switch {
+	case len(args) == 2 && has(args, "work") && args["clear"] == true:
+		level = nil
+	case len(args) == 2 && has(args, "work") && has(args, "level") && isStr(args["level"]) && contains(importanceLevels, str(args["level"])):
+		level = args["level"]
+	default:
+		return outcome{}, reject("bad_args", "set_work_importance에는 work와 level(high, normal, low) 또는 clear: true 하나만 씁니다")
+	}
+	for _, w := range asList(l.config["works"]) {
+		wo := asObj(w)
+		if wo["id"] != args["work"] {
+			continue
+		}
+		var cur any
+		if has(wo, "importance") {
+			cur = wo["importance"]
+		}
+		if cur == level {
+			return outcome{msg: "프로젝트 기본 중요도가 같습니다", noop: true}, nil
+		}
+		word := "없음"
+		if level == nil {
+			delete(wo, "importance")
+		} else {
+			wo["importance"] = level
+			word = importanceLabels[str(level)]
+		}
+		l.configDirty = true
+		return outcome{msg: "프로젝트 " + str(wo["id"]) + " 기본 중요도 " + word}, nil
+	}
+	return outcome{}, reject("bad_args", "프로젝트 %s가 config에 없습니다", pyRepr(str(args["work"])))
+}
+
 func (l *Ledger) setParent(item obj, parent any, req obj) *Reject {
 	if parent != nil {
 		p := str(parent)
@@ -2272,7 +2378,7 @@ func (l *Ledger) handler(op string) func(obj) (outcome, *Reject) {
 	return map[string]func(obj) (outcome, *Reject){
 		"add": l.opAdd, "set_status": l.opSetStatus, "touch": l.opTouch, "set_title": l.opSetTitle, "set_owner": l.opSetOwner,
 		"set_work": l.opSetWork, "set_work_order": l.opSetWorkOrder, "mark_seen": l.opMarkSeen, "set_work_desc": l.opSetWorkDesc,
-		"set_due": l.opSetDue, "set_start": l.opSetStart, "set_parent": l.opSetParent, "update_ai": l.opUpdateAI,
+		"set_due": l.opSetDue, "set_start": l.opSetStart, "set_importance": l.opSetImportance, "set_work_importance": l.opSetWorkImportance, "set_parent": l.opSetParent, "update_ai": l.opUpdateAI,
 		"add_relation": l.opAddRelation, "remove_relation": l.opRemoveRelation, "confirm_relation": l.opConfirmRelation, "propose": l.opPropose,
 		"accept": l.opAccept, "reject": l.opReject, "move_path": l.opMovePath,
 		"delete": l.opDelete, "cancel_delete": l.opCancelDelete,

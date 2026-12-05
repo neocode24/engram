@@ -612,9 +612,10 @@ func (l *Ledger) buildState(today time.Time, nowISO string) obj {
 			"start":             it["start"],
 			"needs_check":       needs,
 			"proposed":          proposed[iid], "locked": lockedList, "created": it["created"], "closed_at": it["closed_at"],
-			"unseen":    it["unseen"] == true,
-			"freed_by":  it["freed_by"],
-			"relations": l.relationsOf(iid),
+			"unseen":     it["unseen"] == true,
+			"importance": importanceOf(it, cfg),
+			"freed_by":   it["freed_by"],
+			"relations":  l.relationsOf(iid),
 		})
 	}
 
