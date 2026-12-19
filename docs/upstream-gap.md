@@ -816,9 +816,9 @@ upstream 쪽 속도를 실제로 돌려 쟀다. 같은 기계(Apple M4 Pro), ups
 
 ### F26. 단계별 provenance 차이 (해당 없음)
 
-**upstream 규정**: `scripts/lint-frontmatter.sh:284-301`이 단계별 provenance를 규정한다. `context`/`agent-workflow`/`index`는 `source_refs` + `related` 필수, `source`는 `derived_context` 필수다.
+**upstream 규정**: `scripts/lint-frontmatter.sh:284-301`이 단계별 provenance를 규정한다. `context`/`agent-workflow`/`index`는 `source_refs` + `related` 필수, `source`는 2026-12-18까지 `derived_context` 필수였고 지금은 필수가 아니다([0112](decisions/0112-source-derived-context-is-no-longer-required.md)).
 
-**engram 대응**: `internal/lint/lint.go:349-363`. `source`는 `source_refs derived_from derived_context`, `context`는 `source_refs derived_from related`다. upstream보다 `derived_from`만큼 더 요구한다. 둘 다 존재만 보고 값이 비었는지는 안 본다.
+**engram 대응**: `internal/lint/lint.go:349-363`. `source`는 `source_refs derived_from`, `context`는 `source_refs derived_from related`다. upstream보다 `derived_from`만큼 더 요구한다. 둘 다 존재만 보고 값이 비었는지는 안 본다.
 
 **영향**: provenance 요구사항이 다르다. engram이 upstream보다 더 엄하다.
 

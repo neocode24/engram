@@ -13,7 +13,7 @@ Use these axes for LLM Wiki artifacts.
 | --- | --- | --- |
 | `source_channel` | Where the material came from | `voice-memo`, `web`, `slack`, `teams`, `confluence`, `jira`, `mobile`, `manual`, `automation`, `agent-session` |
 | `trigger_mode` | How the work started | `manual-prompt`, `scheduled-automation`, `file-drop`, `mcp-fetch`, `script-import` |
-| `workflow` | What processing flow is being run | `voice-memo-intake`, `tech-news-digest`, `meeting-note`, `issue-decision-extract`, `page-summarize` |
+| `workflow` | 이 문서를 만든 절차서의 이름(`agents/workflows/<name>.md`의 파일명). 절차서 없이 만든 문서는 처리 흐름 이름을 쓴다. 주제는 제목과 태그에 쓴다 | `voice-memo-intake`, `agent-session-capture`, `tech-news-digest`, `page-summarize` |
 | `artifact_stage` | What layer this file belongs to | `inbox`, `source`, `context`, `agent-workflow`, `index` |
 
 `agent-session`은 Hermes 또는 터미널 에이전트와의 대화에서 에이전트가 정리한

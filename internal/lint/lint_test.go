@@ -1137,3 +1137,28 @@ func TestDeprecatedField(t *testing.T) {
 		}
 	})
 }
+
+// source 단계에서 derived_context 는 필수가 아니다(upstream 2026-12-18, ADR 0112).
+// 속성이 켜져 있어도 마찬가지이며, 정방향 두 필드는 그대로 요구한다.
+func TestRequiredFieldsSourceDoesNotRequireDerivedContext(t *testing.T) {
+	cfg, err := config.Load(writeWiki(t, map[string]string{"engram.yaml": "preset: personal\n"}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !cfg.Axes[config.AxisDerivedContext] {
+		t.Fatal("시험 전제: personal 프리셋에서 derived_context 속성이 켜져 있어야 한다")
+	}
+	got := RequiredFields("source", cfg)
+	have := map[string]bool{}
+	for _, f := range got {
+		have[f] = true
+	}
+	if have["derived_context"] {
+		t.Errorf("source 단계 필수 필드에 derived_context 가 있다: %v", got)
+	}
+	for _, f := range []string{"source_refs", "derived_from", "created", "sourced_at"} {
+		if !have[f] {
+			t.Errorf("source 단계 필수 필드에 %s 가 없다: %v", f, got)
+		}
+	}
+}
