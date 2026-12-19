@@ -108,7 +108,7 @@ updated: 2026-01-01
 | `artifact_stage` | yes | `inbox`, `source`, `context`, `agent-workflow`, `index` |
 | `source_refs` | source stage/context stage | Evidence references |
 | `derived_from` | source stage/context stage | Direct upstream artifact |
-| `derived_context` | source stage | Context nodes produced from this source |
+| `derived_context` | 선택(source stage) | Context nodes produced from this source. 2026-12-18부터 필수가 아니며 손으로 채우지 않는다. 역방향은 계산 인덱스에서 얻는다 |
 | `related` | context stage | Meaningful wiki links |
 | `tags` | recommended | Broad Obsidian grouping |
 | `indexable` | yes | Whether 검색 시스템 may index this artifact |
@@ -160,7 +160,6 @@ Obsidian Properties should expose these fields for filtering and review. Tags ar
 Useful Obsidian views later:
 
 - promoted but missing `source_refs`
-- source stage summaries with empty `derived_context`
 - `updated`가 오래된 context stage 문서 (archive 후보)
 - `indexable: true` documents with restricted sensitivity
 - workflow clusters by `workflow`

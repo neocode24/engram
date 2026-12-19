@@ -118,9 +118,9 @@ lint 규칙 20종은 이 절 전체에서 각각 정확히 한 번씩 등장한�
 
 고아 판정은 관계 필드(`derived_from`, `derived_context`, `source_refs`)를 위키링크와 같은 기준으로 센다. `promote`가 `sources/` 문서에서 파생을 만들 때 `derived_from`과 `derived_context`를 양방향으로 기록하므로([ADR 0022](decisions/0022-promote-moves-inbox-derives-sources.md)), 파이프라인의 산출물을 검사기가 못 보면 안 된다. `source_refs`도 같은 자리에서 채운다([0073](decisions/0073-provenance-must-not-be-empty.md)).
 
-**설정으로 열어 둔 것.** `related`, `source_refs`, `derived_from`, `derived_context` 속성의 on/off.
+**설정으로 열어 둔 것.** `related`, `source_refs`, `derived_from`, `derived_context` 속성의 on/off. `derived_context`는 source 단계의 필수 필드가 아니다. upstream이 2026-12-18에 손으로 채우는 규칙을 폐지했고 역방향은 계산해서 얻는다([0112](decisions/0112-source-derived-context-is-no-longer-required.md)). `promote`가 값을 쓰는 동작은 그대로다.
 
-**사람에게 남긴 것.** 링크를 걸 만한 의미가 있는지의 판단, MOC를 만들고 갱신하는 시점, 승급 뒤 원본 문서의 `derived_context`를 갱신하는 운용. `supersedes`와 `superseded_by`는 속성에 없어서 6절의 미이행 항목이다.
+**사람에게 남긴 것.** 링크를 걸 만한 의미가 있는지의 판단, MOC를 만들고 갱신하는 시점, `supersedes`와 `superseded_by`는 속성에 없어서 6절의 미이행 항목이다.
 
 ### 4.5 taxonomy.md
 

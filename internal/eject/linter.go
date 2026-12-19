@@ -300,7 +300,7 @@ def required_fields(stage, axes):
         if f in axes:
             req.append(f)
     if stage == "source":
-        for f in ("source_refs", "derived_from", "derived_context"):
+        for f in ("source_refs", "derived_from"):
             if f in axes:
                 req.append(f)
         req.extend(["created", "sourced_at"])

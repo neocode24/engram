@@ -72,7 +72,7 @@ Required:
 - source manifest links back to raw or stable source reference
 - summary links to its manifest
 - transcript links to its manifest when approved
-- manifest records `derived_context` after promotion happens
+- `derived_context`는 손으로 채우지 않는다. 역방향(이 source에서 나온 context)은 커밋 뒤 계산 인덱스(`.local/graph/`)에서 얻는다. 기존 값은 지우지 않는다
 
 Optional:
 
@@ -132,7 +132,7 @@ Default policy:
 Obsidian should show the working knowledge graph:
 
 - context stage nodes link to each other with wikilinks
-- source stage artifacts link upward to derived context
+- `context/`에서 `sources/`의 근거를 가리킨다. 역방향은 [관계 인덱스](../context/decisions/wiki-workflow-and-relations.md)에서 조회한다.
 - MOC pages provide topic-level entry points
 
 Backlinks are useful only if links are meaningful. Do not add low-signal links just to increase graph density.
@@ -145,7 +145,7 @@ Required:
 
 - source stage and context stage artifacts must carry `artifact_stage`, `source_refs` or `derived_from`, and `indexable`.
 - context stage artifacts must carry `related` when meaningful neighboring context exists.
-- source stage source manifests should be updated with `derived_context` after promotion.
+- 역방향 관계(`derived_context`)는 계산 인덱스가 정방향(`source_refs`, `derived_from`)에서 만든다. 승급 뒤 source 문서를 고쳐 역방향을 채우지 않는다.
 - Templates must include the relevant frontmatter block from `meta/frontmatter-schema.md`.
 
 ## Related

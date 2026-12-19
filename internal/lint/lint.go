@@ -393,7 +393,8 @@ func axisFields() []config.Axis {
 
 // RequiredFields는 단계별 필수 필드를 반환한다. upstream 계약
 // meta/frontmatter-schema.md의 단계별 필수 정의에서 왔고, 꺼진 속성의
-// 필수성은 사라진다.
+// 필수성은 사라진다. source 단계의 derived_context 는 필수가 아니다
+// (upstream 2026-12-18. 역방향은 손으로 채우지 않고 계산해서 얻는다).
 func RequiredFields(stage string, cfg config.Config) []string {
 	req := []string{"type", "artifact_stage", "status", "indexable"}
 	for _, f := range []string{"scope", "sensitivity", "source_channel", "trigger_mode", "workflow"} {
@@ -404,7 +405,7 @@ func RequiredFields(stage string, cfg config.Config) []string {
 	on := func(field string) bool { return cfg.Axes[config.Axis(field)] }
 	switch stage {
 	case "source":
-		for _, f := range []string{"source_refs", "derived_from", "derived_context"} {
+		for _, f := range []string{"source_refs", "derived_from"} {
 			if on(f) {
 				req = append(req, f)
 			}

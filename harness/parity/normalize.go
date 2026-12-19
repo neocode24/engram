@@ -33,7 +33,6 @@ var upstreamConstantRules = []struct{ prefix, rule string }{
 	{"source artifact requires created", "frontmatter.missing-field:created"},
 	{"source artifact requires sourced_at", "frontmatter.missing-field:sourced_at"},
 	{"source artifact must not carry updated", "sources.updated"},
-	{"source artifact missing derived_context", "frontmatter.missing-field:derived_context"},
 	{"context artifact missing title", "frontmatter.missing-field:title"},
 	{"context artifact missing source_refs", "frontmatter.missing-field:source_refs"},
 	{"context artifact missing related", "frontmatter.missing-field:related"},
