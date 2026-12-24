@@ -170,9 +170,9 @@ func sigInt(sig obj, key string) int {
 	return n
 }
 
-// weekEnd는 이번 주의 끝(일요일)이다. 오늘 탭의 '이번 주 해야 할 일'과 같은 범위다.
+// weekEnd는 이번 주의 끝(토요일, 주는 일요일에 시작)이다. 오늘 탭의 '이번 주 해야 할 일'과 같은 범위다.
 func weekEnd(today time.Time) time.Time {
-	return today.AddDate(0, 0, 6-(int(today.Weekday())+6)%7)
+	return today.AddDate(0, 0, 6-int(today.Weekday()))
 }
 
 // laterFrom은 예정(upstream derive.later_from)이다. 할 일의 시작일이 오늘 뒤면 그
@@ -463,7 +463,7 @@ func (l *Ledger) buildAsks(today time.Time, items []obj) []any {
 			"actions":  []any{"seen", "doing"},
 		})
 	}
-	return asks
+	return append(asks, l.closingAsks(today)...)
 }
 
 func (l *Ledger) doneDaily(today time.Time) []any {
@@ -584,6 +584,7 @@ func (l *Ledger) buildState(today time.Time, nowISO string) obj {
 		var reminder any
 		if rem := asObj(it["reminder"]); rem != nil {
 			r := cloneObj(rem)
+			delete(r, "delete_why")
 			r["notes"], r["notes_truncated"], r["due"], r["due_note"], r["subtasks"], r["tags"] = "", false, nil, nil, 0, []any{}
 			reminder = r
 		}
@@ -593,14 +594,19 @@ func (l *Ledger) buildState(today time.Time, nowISO string) obj {
 		if lockedList == nil {
 			lockedList = []any{}
 		}
+		var dueGuess any // 추정 기한(화면의 제안 버튼만 읽는다). 신호, 정렬, 건수에는 쓰지 않는다
+		if status != "done" && it["due"] == nil {
+			dueGuess = it["due_guess"]
+		}
 		itemsOut = append(itemsOut, obj{
 			"id": iid, "url": DefaultPageURL + "#" + iid, "rev": it["rev"], "title": it["title"], "work": it["work"],
 			"source": it["source"], "source_label": sourceLabels[str(it["source"])],
 			"owner":  obj{"who": asObj(it["owner"])["who"], "basis": asObj(it["owner"])["basis"], "label": ownerLabel(asObj(it["owner"]))},
 			"status": status, "status_label": statusLabels[status], "wait": waitOut,
 			"since": it["since"], "days_in_status": daysBetween(today, it["since"]),
-			"due":    dueInfo(it, today, within),
-			"parent": it["parent"], "children": toAnyList(ch),
+			"due":       dueInfo(it, today, within),
+			"due_guess": dueGuess,
+			"parent":    it["parent"], "children": toAnyList(ch),
 			"reminder": reminder,
 			"changes":  changes,
 			"evidence": evOut, "mentions": mnOut,
@@ -617,6 +623,22 @@ func (l *Ledger) buildState(today time.Time, nowISO string) obj {
 			"freed_by":   it["freed_by"],
 			"relations":  l.relationsOf(iid),
 		})
+	}
+
+	shown := map[string]bool{}
+	for _, row := range itemsOut {
+		shown[str(row["id"])] = true
+	}
+	similar := map[string]obj{}
+	for _, p := range l.proposals {
+		if s := asObj(asObj(p["args"])["similar"]); str(p["kind"]) == "new_item" && s != nil {
+			similar[str(p["item"])] = s
+		}
+	}
+	for _, row := range itemsOut { // 비슷한 일이 있는 새 일 제안의 항목에만 칸을 더한다. 상대가 화면에 없으면(보관) 싣지 않는다
+		if s := similar[str(row["id"])]; s != nil && shown[str(s["other"])] {
+			row["similar"] = obj{"kind": s["kind"], "other": s["other"], "reason": s["reason"]}
+		}
 	}
 
 	var worksOut []obj
@@ -712,8 +734,9 @@ func (l *Ledger) buildState(today time.Time, nowISO string) obj {
 			reminderLists = append(reminderLists, n)
 		}
 	}
-	return obj{
-		"schema": StateSchema, "generated_at": nowISO, "today": today.Format("2006-01-02"), "page_url": DefaultPageURL,
+	state := obj{
+		"off_days": []any{}, // 평일 공휴일 원천이 없다. 화면은 주말만 쉬는 날로 본다
+		"schema":   StateSchema, "generated_at": nowISO, "today": today.Format("2006-01-02"), "page_url": DefaultPageURL,
 		"thresholds": thresholds, "signal_rules": signalRules,
 		"labels":         obj{"status": stringMapAny(statusLabels), "wait": stringMapAny(waitLabels), "source": stringMapAny(sourceLabels)},
 		"reminder_lists": reminderLists,
@@ -723,6 +746,11 @@ func (l *Ledger) buildState(today time.Time, nowISO string) obj {
 		"done_daily":     l.doneDaily(today),
 		"counts":         obj{"items": len(itemsOut), "open": open, "asks": len(asks), "proposals": len(l.proposals)},
 	}
+	if st := closeSettings(cfg); st != nil { // 설정이 없으면 두 칸을 싣지 않는다
+		state["close_found"] = l.closeFound(today, st, shown)
+		state["close_weeks"] = l.closeWeeks(today, st)
+	}
+	return state
 }
 
 func stringMapAny(m map[string]string) obj {

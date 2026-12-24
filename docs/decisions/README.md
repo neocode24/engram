@@ -127,6 +127,7 @@
 | [0110](0110-pin-follows-upstream-open-todo-and-closed-evidence-checks.md) | Pin이 upstream의 남은 일 절 검사, 닫힌 항목 인용 거절, 맞음 요청의 base_rev 처리를 따라가고 Pin 대화 세션 검사는 옮기지 않는다 | 2026-12-04 | accepted |
 | [0111](0111-pin-follows-upstream-importance.md) | Pin이 upstream의 항목 중요도(set_importance, set_work_importance)를 따라가고 미리알림 우선순위 연동은 옮기지 않는다 | 2026-12-06 | accepted |
 | [0112](0112-source-derived-context-is-no-longer-required.md) | source 단계의 derived_context를 필수 필드에서 뺀다 | 2026-12-19 | accepted |
+| [0113](0113-pin-follows-upstream-close-check-due-guess-similar-and-delete-reason.md) | Pin이 upstream의 마무리 확인, 추정 기한, 비슷한 일, 삭제 이유를 따라가고 결과 찾기와 위키 표시는 옮기지 않는다 | 2026-12-24 | accepted |
 
 ## 공개 범위 밖
 

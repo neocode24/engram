@@ -199,16 +199,14 @@ button.cf-stat-card.sel .cf-stat-label,button.cf-stat-card.sel .cf-stat-value{co
 .ask .q{font-weight:700;color:var(--tx);font-size:.875rem;margin-top:auto}.ask .q small{font-weight:400;color:var(--tx2);font-size:.75rem;margin-left:4px}
 .newbox{display:flex;flex-direction:column;gap:6px;margin-top:2px}.newbox .hint{font-size:.8125rem}.newbox .nrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.newbox input{border:1px solid var(--bd2);border-radius:6px;padding:4px 9px;background:var(--bg);min-width:0;width:100%;min-height:32px}
 .rels{display:flex;gap:4px 8px;flex-wrap:wrap}
-.rchip{display:inline-flex;align-items:center;gap:5px;border-radius:9999px;padding:1px 9px;font-size:.75rem;line-height:1.5;background:var(--bg2);color:var(--tx2);white-space:nowrap;max-width:100%}
-.rchip .id{font-size:11.5px}.rchip svg{flex:none}.rchip .rn{font-weight:700}
-.rchip .ln{fill:none;stroke-width:2}.rchip .ln.m-pre{stroke:var(--ac)}.rchip .ln.m-rel{stroke:var(--tx2)}.rchip .ln.m-dup{stroke:var(--tx2)}.rchip .ar{fill:var(--ac)}
 /* 답 단추 줄: 단추는 왼쪽, 상태 라벨은 줄의 오른쪽 끝 */
 .askfoot{display:flex;gap:8px;align-items:flex-end}
 /* 새 일 제안 카드의 선택 줄: 라벨 칸(4em)과 단추. 담당자는 84px 셋, 상태는 84px 다섯(좁으면 상자 폭을 다섯으로), 기한은 접힌 줄 */
 .ask .ownrow{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.8125rem}.ask .ownrow .ownlab{flex:none;width:4em;color:var(--tx2)}
 .ask .pickset{margin:2px 0 6px}.ask .ownrow .btns.ownask,.ask .ownrow .btns.st5{flex:1 1 auto;max-width:calc(84px*5 + 24px)}
 .btns.st5{display:grid;grid-template-columns:repeat(5,minmax(0,84px));gap:6px}.btns.st5>button{min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap;text-align:center}
-.ask .ownrow.duer>div{flex:1 1 auto;min-width:0}.ask .ownrow.duer .duetog{margin:0;padding:0;border:0;min-height:32px}
+/* 기한 줄: 라벨 옆은 접힌 줄, 펼친 날짜 버튼 줄은 카드 폭 전체(버튼 크기가 상세 기한 상자와 같게) */
+.ask .ownrow.duer{flex-wrap:wrap}.ask .ownrow.duer>div{display:contents}.ask .ownrow.duer .duetog{flex:1 1 0;width:auto;margin:0;padding:0;border:0;min-height:32px}.ask .ownrow.duer>div>div{flex:1 0 100%;min-width:0}
 .ask .stwait{margin:2px 0 6px 4em;padding-left:8px}
 @media (max-width:639px){.ask .ownrow .btns.st5{grid-template-columns:repeat(5,minmax(0,1fr))}.ask .stwait{margin-left:0;padding-left:0}}
 /* 담당 확인 카드의 나/상대/모름(2026-11-24 사용자): 상세의 담당자 단추와 같은 84px 칸. 좁아 다 안 들어가면 세 칸이 줄을 나눠 쓴다 */
@@ -220,6 +218,36 @@ button.cf-stat-card.sel .cf-stat-label,button.cf-stat-card.sel .cf-stat-value{co
 .btns button.pri:hover:not(:disabled),.inl button.pri:hover:not(:disabled),.newbox button.pri:hover:not(:disabled),.noterow button.pri:hover:not(:disabled){background:var(--ac-h);border-color:var(--ac-h)}
 .btns button.picked{outline:2px solid var(--ac);outline-offset:1px}
 .btns button:disabled,.newbox button:disabled,.noterow button:disabled{opacity:.5;cursor:default}
+/* 오늘 탭 확인이 필요한 일(2026-12-23 사용자): 종류와 문서별 묶음, 질문마다 한 줄, 선택한 뒤 아래 보내기 줄에서 한 번에 보낸다 */
+.askboard{display:flex;flex-direction:column;gap:14px}
+.askgrp{border:1px solid var(--bd);border-radius:10px;background:var(--bg);min-width:0}
+.askgh{display:flex;align-items:baseline;gap:8px;margin:0;padding:8px 14px;background:var(--bg2);border-radius:9px 9px 0 0;font-size:.8125rem;font-weight:400;line-height:1.6;min-width:0}
+.askgh .gt{font-weight:700;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}a.gt:hover{text-decoration:underline}
+.askgh .gn{flex:none;font-weight:600}.askgh .gd{flex:none;color:var(--tx2)}
+.askbulk{flex:none;margin-left:auto;border:0;background:none;color:var(--ac-ink);font-size:.8125rem;font-weight:600;padding:0 2px;white-space:nowrap}.askbulk:disabled{opacity:.5;cursor:default}
+.askline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 14px;border-top:1px solid var(--bd)}
+.askmain{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px}
+.askline .t{font-size:.875rem;font-weight:600;min-width:0}.askline .t>a{display:flex;align-items:baseline;gap:8px;color:inherit;min-width:0}.askline .t>a .id{flex:none}.askline .t>a:hover .tt{text-decoration:underline}
+.askline p{margin:0}
+.askline .q{font-size:.8125rem;font-weight:400;margin-top:0}
+.askline .now,.askline .why{font-size:.75rem;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.askrel{font-size:.75rem;color:var(--tx2)}
+.askmeta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:.75rem;color:var(--tx2)}.askmeta [hidden]{display:none}
+.askmore{border:0;background:none;color:var(--ac-ink);font-size:.75rem;font-weight:600;padding:0;min-height:24px;white-space:nowrap}
+.btns.askans{flex:none;width:274px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.btns.askans.ownask{width:264px;grid-auto-flow:row}  /* 나, 상대, 모름은 상세와 같은 84px 칸 */
+.btns.askans>button{min-width:0;padding-left:2px;padding-right:2px;white-space:nowrap;text-align:center}
+/* 답 선택은 채움(--ac-fill), 아님(과 남김, 기록 안 함)은 회색 채움. 펼친 줄의 대기, 보류도 답이라 같은 채움이다 */
+.askline .btns button[data-pick][aria-pressed=true],.askline .btns button[data-pick][aria-pressed=true]:hover:not(:disabled){background:var(--ac-fill);border-color:var(--ac-fill);color:var(--bg);font-weight:600;outline:0}
+.askline .btns button[data-pick=no][aria-pressed=true],.askline .btns button[data-pick=reject][aria-pressed=true],.askline .btns button[data-pick=no][aria-pressed=true]:hover:not(:disabled),.askline .btns button[data-pick=reject][aria-pressed=true]:hover:not(:disabled){background:var(--tx2);border-color:var(--tx2);color:var(--bg)}
+.askline .askanswered{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;max-width:100%}
+.askcls .askgh{border-radius:9px;margin-bottom:8px}
+.askline button,.askline a,.askline input,.askline select{scroll-margin-bottom:96px}  /* 아래 붙는 보내기 줄에 초점이 가리지 않게 */
+.askunder{flex:1 0 100%;min-width:0}.askunder.inl{margin-top:0}
+.askunder.pickset{margin:0}
+.askbar{position:sticky;bottom:8px;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--bd2);border-radius:10px;background:var(--bg);box-shadow:var(--shadow);font-size:.8125rem}
+.askbar .bartx{flex:1 1 0;min-width:0;display:flex;flex-direction:column}.askbar .bardel{font-weight:600}.askbar .barwhy{color:var(--tx2)}.askbar .btns{flex:none}.askbar .btns button{min-height:36px;font-weight:600;padding:6px 16px}
+@media (max-width:700px){.askmain{flex-basis:100%}.btns.askans{width:100%}.askgh .gd{display:none}.askline .now{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.askline{padding:10px 12px}.askgh{padding:8px 12px}.askbar{padding:10px 12px}}
 .inl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .inl input,.inl select,.fieldrow input,.fieldrow select{border:1px solid var(--bd2);border-radius:6px;padding:4px 9px;background:var(--bg);min-width:0;max-width:100%;height:34px;font-size:.875rem;line-height:1.4}
 /* 고르기 목록(select)은 입력 칸과 높이, 테두리, 모서리, 글자 크기를 같게 맞춘다. 기본 모양(iOS Safari 포함)을 걷어내고 화살표는 CSS 그라데이션 두 장으로 그린다. CSP가 img-src 'none'이라 이미지 주소 배경(data URI 포함)은 쓸 수 없다 */
@@ -426,19 +454,28 @@ body.open #drawer{transform:none;transition:transform .22s ease-out,visibility 0
 /* 아래쪽 읽는 절: 위쪽 상자 라벨과 다른 급(13px 본문색). 절 위 구분선은 오늘 탭 절(.tsec)과 같은 --bd2 1px 점선이고 위로 여백을 둔다(2026-11-24 사용자) */
 #drawer .dbody>h4{margin:28px 0 8px;padding-top:12px;border-top:1px dashed var(--bd2);font-size:.8125rem;color:var(--tx);font-weight:700;letter-spacing:0}
 .delbox{margin-top:28px;padding-top:12px;border-top:1px dashed var(--bd2)}.delbox .btns button{min-width:84px}
-.duebox{display:flex;flex-direction:column;gap:6px}
-.duebox .btns{flex-wrap:nowrap}.duebox .btns button{text-align:center;white-space:nowrap;padding-left:6px;padding-right:6px}.duebox .btns .qshort{min-width:4.6rem}.duebox .btns .qlong{min-width:7.6rem}.duebox .btns button::after{content:attr(data-short);display:none}
-@media (max-width:639px){.duebox .btns button{flex:1 1 0;min-width:0!important;padding-left:2px;padding-right:2px;font-size:0}.duebox .btns button::after{display:inline;font-size:.84rem}}  /* 640px 미만은 짧은 이름(data-short)으로 다섯 단추를 한 줄에. 글자는 그대로라 aria-label과 시험이 읽는 이름은 같다 */
-.dform{margin-top:8px;padding-top:8px;border-top:1px solid var(--bd)}
 .startval{font-size:.8rem;color:var(--tx2);margin:-4px 0 8px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.startval .sv-k{font-weight:700}.startval .sv-auto{font-size:.72rem;border:1px dashed var(--bd2);border-radius:4px;padding:0 5px}.startval .sv-n{font-size:.72rem}
-.srow{margin-top:10px;padding-top:8px;border-top:1px dashed var(--bd)}.srow[hidden],.srow [hidden]{display:none}
-.stog{display:flex;align-items:center;gap:6px;width:100%;background:none;border:0;padding:2px 0;color:var(--tx2);font-size:.8rem;cursor:pointer;text-align:left}
-.stog-c{display:inline-block;width:1em;font-size:.9rem;line-height:1}.stog-k{font-weight:700}.stog-v{color:var(--tx);margin-left:4px}
-.srow .inl{margin-top:6px;flex-wrap:nowrap}.srow .inl button{white-space:nowrap}.srow input[type=date]{width:9.8rem;min-width:0}.duebox .inl{margin-top:0}.duebox input[type=date]{min-width:9.5rem}
+/* 기한과 시작의 날짜 버튼 줄(2026-12-23 사용자). 오늘 탭 확인 줄, 확인 카드, 상세 기한 상자가 같이 쓴다. 701px 이상은 모든 버튼이 84x44px 두 줄(이름, 날짜),
+   700px 이하와 상세는 여섯 칸 격자(칸 폭 84px까지)에 높이 44px. 오른쪽 글은 자르지 않고 줄을 바꾼다 */
+.when{display:flex;flex-direction:column;gap:8px;padding:8px 10px;border-radius:8px;background:var(--bg2)}
+.whrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}.wlab{flex:none;width:2.4em;font-size:.8125rem;color:var(--tx2)}
+.wchips{flex:0 1 auto;display:flex;flex-wrap:wrap;gap:6px;min-width:534px;max-width:calc(100% - 2.4em - 10px)}
+.wchip{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;width:84px;height:44px;padding:0 2px;border:1px solid var(--bd2);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit;font-size:.8125rem;line-height:1.3;white-space:nowrap;cursor:pointer}
+.wchip b{font-weight:500}.wchip span{color:var(--tx2);font-size:.75rem}.wchip:hover:not(:disabled){border-color:var(--ac)}.wchip:disabled{opacity:.4;cursor:default}
+.wchip.g{border:1px dashed var(--ac)}.wchip.g b{color:var(--ac-ink);font-weight:600}
+.wchip[aria-pressed=true]{background:var(--ac-fill);border:1px solid var(--ac-fill);color:var(--bg)}.wchip[aria-pressed=true] b,.wchip[aria-pressed=true] span{color:var(--bg);font-weight:600}
+.wdate{flex:none;box-sizing:border-box;width:174px;min-width:0;height:44px;padding:0 6px;border:1px solid var(--bd2);border-radius:6px;background:var(--bg);color:var(--tx)}
+.wnote{flex:1 1 10rem;min-width:0;font-size:.75rem;color:var(--tx2);line-height:1.4;overflow-wrap:anywhere}
+#drawer .when{margin-top:8px;padding:0;background:none}.wgo{margin-top:10px}
+#drawer .whrow{flex-wrap:wrap;gap:4px 8px}#drawer .wchips{order:3;flex:1 0 100%;min-width:0;max-width:none;display:grid;grid-template-columns:repeat(6,minmax(0,84px))}
+#drawer .wchip,#drawer .wdate{width:auto}#drawer .wdate{grid-column:span 2}
+#drawer .ask .when{margin-left:-4px;margin-right:-4px}  /* 확인 카드 안쪽 여백(16px)이 기한 상자(12px)보다 커서, 버튼 칸 폭을 기한 상자와 같게 맞춘다 */
+@media (max-width:700px){.whrow{flex-wrap:wrap;gap:4px 8px}.wchips,#drawer .wchips{order:3;flex:1 0 100%;min-width:0;max-width:none;display:grid;grid-template-columns:repeat(6,minmax(0,84px));gap:4px}.wchip{width:auto;padding:0;font-size:.75rem}.wchip span{font-size:.6875rem}.wdate,#drawer .wdate{grid-column:span 3;width:auto}.wchip b[data-short]{font-size:0}.wchip b[data-short]::after{content:attr(data-short);font-size:.75rem}}
+@media (max-width:639px){#drawer .when{margin-left:-5px;margin-right:-5px}#drawer .ask .when{margin-left:-9px;margin-right:-9px}}  /* 휴대폰: 상세의 버튼 칸 폭을 오늘 탭 확인 줄과 같게 */
 .duetog,.ttltog{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;border-top:1px solid var(--bd);border-radius:0;padding:8px 0 0;margin-top:8px;text-align:left;color:var(--ac-ink);font-size:.8125rem;font-weight:600;min-height:36px}
 .duetog:before,.ttltog:before{content:'';flex:none;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
 .duetog[aria-expanded=true]:before,.ttltog[aria-expanded=true]:before{transform:rotate(45deg)}.duetog .duepick{margin-left:auto;color:var(--tx);font-weight:600}
-.askfoot .askl{flex:1 1 0;min-width:0;display:flex;flex-direction:column}.askrow{display:flex;gap:8px;align-items:flex-end}.askrow .btns{flex:1 1 0;min-width:0}.askrow>.chip{flex:none}
+.askrow{display:flex;gap:8px;align-items:flex-end}.askfoot>.askrow{flex:1 1 0;min-width:0}.askrow .btns{flex:1 1 0;min-width:0}.askrow>.chip{flex:none}
 .calnote{font-size:.75rem;color:var(--tx2);margin:6px 0 0}
 /* 제목 고치기: 상세 서랍 머리의 제목 줄과 입력 칸, 새 일 제안 카드의 접힌 줄 */
 .dtrow{display:flex;align-items:flex-start;gap:8px}.dtrow h2.dtitle{flex:1 1 auto;min-width:0}
@@ -699,6 +736,32 @@ details.pj-done[open]>summary::after{content:'접기'}
 .wv-k{display:inline-block;margin-left:6px;padding:0 4px;border:1px solid var(--bd2);border-radius:3px;font:600 10px/1.4 ui-monospace,Menlo,monospace;color:var(--tx2);vertical-align:1px}
 .wv-tabs button.on .wv-k{color:var(--tx)}
 @media (hover:none),(max-width:1023px){.wv-k{display:none}}
+/* 마무리 확인 묶음, 삭제 이유, 주별 마무리 현황(2026-12-23 사용자 확정 시안) */
+.clans{flex:0 0 440px;display:grid;grid-template-columns:1fr 108px;gap:6px}.clres{min-width:0;width:100%;height:36px;font-size:.875rem}.clans button{min-height:36px;padding:4px 6px;white-space:nowrap}
+.clfound{border-top:1px solid var(--bd);padding:10px 14px;font-size:.8125rem}.clfound summary{cursor:pointer;font-weight:600;color:var(--tx2)}.clf{display:flex;gap:16px;align-items:center;padding:8px 0;border-top:1px dashed var(--bd)}.clf:first-of-type{margin-top:8px}.clft{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.clf p{margin:2px 0;color:var(--tx)}.clfs{color:var(--tx2);font-size:.75rem}
+.clform input{flex:1 1 12rem;min-width:0;height:32px}
+.cl-a{fill:var(--ac);fill-opacity:.35;background:color-mix(in oklab,var(--ac) 35%,var(--bg))}.cl-b{fill:var(--bd);background:var(--bd)}.cl-c{fill:transparent;stroke:var(--tx2);stroke-dasharray:4 3;border:1px dashed var(--tx2)}.cllg{display:flex;gap:14px;margin-top:8px;font-size:.78rem;color:var(--tx2)}.cllg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dwhy{margin-top:12px;padding-top:12px;border-top:1px dashed var(--bd2)}.dwl{font-size:.8125rem;font-weight:600;margin-bottom:6px}.dwb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.dwb button{min-height:40px;border:1px solid var(--bd2);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit;font-size:.875rem}.dwb button[aria-pressed=true]{background:var(--ac-fill);border-color:var(--ac-fill);color:var(--bg);font-weight:600}.dws{width:100%;margin-top:8px;min-height:40px}.dlg .dwn{margin:8px 0 0;font-size:.8125rem;color:var(--tx2)}
+@media(max-width:700px){.clline .askmain{flex:1 0 100%}.clans{flex:1 0 100%;grid-template-columns:1fr 104px}}
+/* 확인 줄의 연결 칸(.lnk): 어떤 일과 이어지는지를 줄 안 같은 자리에 둔다. 칸이 있든 없든 줄 높이가 같다 */
+.askgrp{container-type:inline-size}
+.lnk{flex:0 0 264px;box-sizing:border-box;min-width:0;height:72px;display:grid;grid-template-columns:minmax(0,1fr) 58px;grid-template-rows:repeat(3,20px);column-gap:8px;align-content:center;padding:4px 8px 4px 10px;border:1px solid var(--bd2);border-left:3px solid var(--ac);border-radius:8px;background:color-mix(in oklab,var(--ac) 5%,var(--bg))}
+.lnk.on{border-color:var(--ac);background:color-mix(in oklab,var(--ac) 14%,var(--bg))}
+.lnkh{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--tx2);min-width:0}.lnkh b{color:var(--ac-ink);font-weight:700}.lnkh svg{flex:none}.lnkh .ln{fill:none;stroke:var(--ac)}.lnkh .ar{fill:var(--ac)}
+.lnkh .lnkw{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lnkt{grid-column:1;grid-row:2/4;font-size:.8125rem;font-weight:600;line-height:20px;min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.lnk:not(:has(.lnkb)){grid-template-columns:minmax(0,1fr)}
+.lnkb{grid-column:2;grid-row:1/4;align-self:center;width:58px;height:36px;padding:0;border:1px solid var(--bd2);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit;font-size:.8125rem;white-space:nowrap;cursor:pointer}.lnkb[aria-pressed=true]{background:var(--ac-fill);border-color:var(--ac-fill);color:var(--bg);font-weight:600}.lnkb:disabled{opacity:.5;cursor:default}
+.askline .t .tt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.askline>.askmain{min-height:72px;justify-content:center}.askline .askmeta{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+.askline .askmeta>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.askline .askmeta>.askmore,.askline .askmeta>.chip{flex:none}
+.clline .askmeta>span{flex:none}.clline .askmeta>.clsrc{flex:0 1 auto;min-width:0}
+.clline .askanswered{flex:0 1 440px;min-width:0;justify-content:flex-end;overflow-wrap:anywhere}
+@container (max-width:860px){.lnk{flex-basis:196px;grid-template-columns:minmax(0,1fr) 50px;column-gap:6px;padding:4px 6px 4px 8px}.lnkb{width:50px;font-size:.75rem}.btns.askans{width:236px}.clans{flex-basis:340px;grid-template-columns:1fr 84px}}
+@container (max-width:640px){.askline>.askmain{min-height:87px;justify-content:flex-start}.askline .askmore{margin-block:-3px}  /* 누르는 영역 24px은 두고 줄 높이에는 글 한 줄만큼만 든다 */
+.askline.haslnk>.askmain{min-height:47px}.askline>.btns.askans>button,.clans button,.clres{height:34px;min-height:34px}.haslnk .now{display:none!important}.btns.askans{width:100%}.clans{flex-basis:100%;grid-template-columns:1fr 104px}
+.askline>.lnk{flex:1 0 100%;height:32px;grid-template-columns:auto minmax(0,1fr) 58px;grid-template-rows:24px;padding:3px 4px 3px 8px}.askline>.lnk:not(:has(.lnkb)){grid-template-columns:auto minmax(0,1fr)}.askline>.lnk .lnkw{display:none}.askline>.lnk .lnkt{grid-column:2;grid-row:1;line-height:24px;display:block;white-space:nowrap;text-overflow:ellipsis}.askline>.lnk .lnkb{grid-column:3;grid-row:1;width:58px;height:24px}}
+.lnks1 .lnk{flex:none;width:264px;max-width:100%;height:72px}
 </style></head>
 <body>
 <header><div class="pw"><div class="hin"><div class="top"><div class="ttl"><h1 class="cf-title"><svg class="pinic" viewBox="0 0 180 180" aria-hidden="true" focusable="false"><rect width="180" height="180" rx="40"/><g transform="rotate(35 90 90)"><rect x="62" y="34" width="56" height="14" rx="5"/><path d="M70 48 h40 l-4 34 h-32 z"/><path d="M52 82 h76 a6 6 0 0 1 6 6 v4 a6 6 0 0 1 -6 6 h-76 a6 6 0 0 1 -6 -6 v-4 a6 6 0 0 1 6 -6 z"/><path d="M86 98 h8 l-3 46 h-2 z"/></g></svg><span>Pin</span> Todo Workflow</h1><button type="button" class="gen" id="gen" title="눌러서 새로 고침" aria-live="polite"></button></div>
@@ -729,7 +792,7 @@ var TABS=[['today','오늘'],['works','프로젝트별 현황'],['map','연관 �
 var S=null, PEND=[], LOCAL=load('pin.local'), NOTES=load('pin.notes'), loadError=null, authExpired=false, refreshing=false, actionError=null, busy=false;
 var tab='today', sub='all', todayWork='all', todayOwner='all', todayPick=[], mapWork='all', mapOwner='all', F={work:'all',owner:'all'}, sel=null, openId=null, stFlow=null, ownerAsk=null, clsAsk=null, lastOpener=null, wkNew=null, dueFlow=null, titleFlow=null, relFlow=null;
 var MAX_NOTE=500;
-var delAsk=null, DEL_WATCH={}, JUST_DELETED=[];  // delAsk: 삭제 확인 창({id, rev, opener}). DEL_WATCH: 삭제를 보낸(또는 미리알림에서 지우는 중인) 항목 id -> 제목. 상태에서 사라지면 `지웠습니다`를 한 번 보인다
+var delAsk=null, DEL_WATCH={}, MERGED={}, JUST_DELETED=[];  // delAsk: 삭제 확인 창({id, rev, opener}). DEL_WATCH: 삭제를 보낸(또는 미리알림에서 지우는 중인) 항목 id -> 제목. 상태에서 사라지면 `지웠습니다`를 한 번 보인다. MERGED: 다른 일에 합치는 삭제의 항목 id -> 남길 일
 // 휴대폰(639px 이하)의 바텀 시트. CSS 경계와 같은 값이다.
 var SHEET_MQ=window.matchMedia('(max-width:639px)'), REDUCE_MQ=window.matchMedia('(prefers-reduced-motion:reduce)');
 var drag=null, lockY=null, keepTimer=null, snapTimer=null;
@@ -788,9 +851,10 @@ function weekEndOf(s){var u=utcOf(s);if(!u)return null;return new Date(u.getTime
 function isMine(i){return i.owner.who==='me'||i.owner.who==='unknown'}
 
 // 화면에 나가는 날짜는 모두 이 함수를 거친다. 올해(상태 파일 generated_at의 연도, 브라우저 시계가 아니다)는 11/18, 다른 해는 2025/12/30. 날짜가 아닌 값은 그대로 둔다.
-function dfmt(x){
+function dfmt(x,short){  // short: 날짜 버튼과 시작 설명의 `1/4`(연도 없이, 앞의 0 없이)
   var m=typeof x==='string'?/^(\d{4})-(\d{2})-(\d{2})/.exec(x):null;
   if(!m)return typeof x==='string'?x:'';
+  if(short)return (+m[2])+'/'+(+m[3]);
   var yr=S&&typeof S.generated_at==='string'?S.generated_at.slice(0,4):'';
   return (m[1]===yr?'':m[1]+'/')+m[2]+'/'+m[3]}
 // 상태 파일이 문장 안에 박아 보낸 YYYY-MM-DD(예: 질문 이유의 `마지막 기록 2026-11-04(위키)`)도 화면에서만 바꾼다. 문서에서 가져온 인용문(quote)은 원문이라 건드리지 않는다
@@ -824,7 +888,7 @@ function settleLocal(){
   var keep=[],changed=false;
   LOCAL.forEach(function(c){
     var r=byId[c.id];
-    if(r){changed=true;if(r.result==='rejected'){NOTES.push({id:c.id,item:c.item,note:c.note||'',message:r.message||'반영하지 않았습니다'});if(c.op==='delete'&&!(IT[c.item]&&deleting(IT[c.item])))delete DEL_WATCH[c.item]}}
+    if(r){changed=true;if(r.result==='rejected'){NOTES.push({id:c.id,item:c.item,note:c.note||'',message:r.message||'반영하지 않았습니다'});if(c.op==='delete'&&!(IT[c.item]&&deleting(IT[c.item]))){delete DEL_WATCH[c.item];delete MERGED[c.item]}}}
     else if(Date.now()-Date.parse(c.at)>GIVE_UP_MS){changed=true}
     else keep.push(c)});
   if(changed){LOCAL=keep;save('pin.local',LOCAL);save('pin.notes',NOTES)}}
@@ -833,8 +897,8 @@ function watchDelete(i){if(i&&!DEL_WATCH[i.id])DEL_WATCH[i.id]=i.title}
 function noteDeleted(){
   Object.keys(DEL_WATCH).forEach(function(id){
     if(IT[id])return;
-    JUST_DELETED.push({id:id,text:'삭제했습니다 \''+DEL_WATCH[id]+'\''});delete DEL_WATCH[id];
-    if(openId===id){openId=null;stFlow=null;ownerAsk=null;clsAsk=null;wkNew=null;dueFlow=null;titleFlow=null;relFlow=null}
+    JUST_DELETED.push({id:id,text:MERGED[id]?id+': '+MERGED[id]+'에 합쳤습니다':'삭제했습니다 \''+DEL_WATCH[id]+'\''});delete DEL_WATCH[id];delete MERGED[id];
+    if(openId===id){openId=null;stFlow=null;ownerAsk=null;clsAsk=null;wkNew=null;dueFlow=null;dueDraft=null;titleFlow=null;relFlow=null}
     if(delAsk&&delAsk.id===id)delAsk=null})}
 function noteText(a){var n=a&&typeof a.note==='string'?a.note.trim():'';return n?' (메모: '+(n.length>60?n.slice(0,60)+'...':n)+')':''}
 function opText(c){
@@ -847,9 +911,12 @@ function opText(c){
   if(c.op==='accept')return '제안 맞음';if(c.op==='reject')return '제안 아님';
   if(c.op==='set_owner')return '담당자 변경: '+(a.who==='me'?'나':a.who==='unknown'?'모름':a.who||'');
   if(c.op==='set_due')return dueWord(a);
+  if(c.op==='set_start')return startWord(a);
   if(c.op==='set_title')return '제목 변경: '+clipText(a.title,40);
   if(c.op==='set_importance')return '중요도 변경: '+(a.clear?'자동으로':IMP_LABEL[a.level]||'');
   if(REL_OPS.indexOf(c.op)>=0)return relOpText(c,{id:c.item});
+  if(c.op==='close_check')return a.answer==='note'?'완료 기록 메시지 남김':a.answer==='none'?'기록 없음':'기록 아님';
+  if(c.op==='close_mark')return '완료 기록 확인';
   if(c.op==='set_work_order')return '프로젝트 순서 변경';
   if(c.op==='mark_seen')return '새 일 '+((a.items||[]).length)+'건 확인';
   if(c.op==='set_work')return a.new&&a.new.name?'새 프로젝트 '+a.new.name+'으로 이동':'프로젝트 변경: '+workName(a.work);
@@ -862,20 +929,22 @@ function post(body){
   return fetch(API+'changes',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-Pin':'1'},body:JSON.stringify(sent)})
     .then(function(r){return r.json().catch(function(){return {}}).then(function(j){
       if(!r.ok)throw new Error((j&&j.error)||('HTTP '+r.status));return j})})}
-// after는 답 요청 다음에 이어 보내는 요청(확인 카드의 기한 정하기, 제목 고치기). 요청 하나 또는 요청 목록이다. 답이 먼저 나가고 그 응답을 받은 뒤 차례로 나가며, 답이 실패하면 나가지 않는다.
+// 보낸 요청을 반영 대기에 적는다
+function remember(b,res,note){
+  LOCAL.push({id:res.id,item:b.item||null,op:b.op,args:b.args||{},at:res.at||new Date().toISOString(),note:note||''});
+  if(b.op==='delete'){watchDelete(IT[b.item]);if(b.args&&b.args.keep)MERGED[b.item]=b.args.keep}
+  save('pin.local',LOCAL)}
+// after는 답 요청 다음에 이어 보내는 요청(확인 카드의 기한과 시작, 제목 고치기, 상세 기한 상자의 시작). 요청 하나 또는 요청 목록이다. 답이 먼저 나가고 그 응답을 받은 뒤 차례로 나가며, 답이 실패하면 나가지 않는다.
 // 모두 같은 화면(client)의 연속 요청이고 base_rev가 같아, 답이 rev를 올린 뒤에도 원장이 충돌로 보지 않는다(4.3).
 function send(body,note,after){
   if(busy)return;busy=true;actionError=null;render();
   var afters=[].concat(after||[]).filter(Boolean), failed=null;
-  var remember=function(b,res){
-    LOCAL.push({id:res.id,item:b.item||null,op:b.op,args:b.args||{},at:res.at||new Date().toISOString(),note:note||''});
-    if(b.op==='delete')watchDelete(IT[b.item]);
-    save('pin.local',LOCAL)};
+  askFail=null;
   post(body).then(function(res){
-    remember(body,res);stFlow=null;ownerAsk=null;clsAsk=null;wkNew=null;relFlow=null;propOwn={};propSt={};propImp={};
-    if(!afters.length){dueFlow=null;titleFlow=null;return null}
-    return afters.reduce(function(p,a){return p.then(function(){return post(a).then(function(r2){remember(a,r2)},function(e){failed=a;throw e})})},Promise.resolve())
-      .then(function(){dueFlow=null;titleFlow=null},function(e){dueFlow=null;titleFlow=null;actionError=failed&&failed.op==='set_start'?'기한은 보냈지만 시작을 보내지 못했습니다: '+e.message:'답은 보냈지만 '+(failed&&failed.op==='set_title'?'제목':'기한')+'을 보내지 못했습니다: '+e.message})
+    remember(body,res,note);stFlow=null;ownerAsk=null;clsAsk=null;wkNew=null;relFlow=null;dropAnswered();
+    if(!afters.length){dueFlow=null;dueDraft=null;titleFlow=null;return null}
+    return afters.reduce(function(p,a){return p.then(function(){return post(a).then(function(r2){remember(a,r2,note)},function(e){failed=a;throw e})})},Promise.resolve())
+      .then(function(){dueFlow=null;dueDraft=null;titleFlow=null},function(e){dueFlow=null;dueDraft=null;titleFlow=null;actionError=(body.op==='set_due'?'기한은':'답은')+' 보냈지만 '+(failed&&failed.op==='set_start'?'시작':failed&&failed.op==='set_title'?'제목':'기한')+'을 보내지 못했습니다: '+e.message})
   }).catch(function(e){actionError='요청을 보내지 못했습니다: '+e.message}).then(function(){busy=false;render();refresh()})}
 function setStatus(i,status,wait,note,after){
   var args={status:status};if(wait)args.wait=wait;if(note)args.note=note;
@@ -883,7 +952,7 @@ function setStatus(i,status,wait,note,after){
 
 // ---- 상태 단추와 한 줄 메모 ----
 // 상태 단추는 바로 보내지 않는다. 한 줄 메모 칸(메모 (선택))과 보내기를 열고, 칸이 비어도 보낼 수 있다. 대기는 사유(선행, 회신, 결정)를 먼저 고른다.
-// 제안 카드(새 항목)와 상세 서랍이 같은 흐름이다. key는 둘이 같은 칸을 한꺼번에 열지 않게 한다(scope:항목).
+// 상세 서랍의 상태 변경이 쓴다. key는 scope:항목이다.
 var FLOW_STATUSES=['doing','waiting','hold','done'];
 function flowKey(scope,i){return scope+':'+i.id}
 function flowOn(scope,i){return stFlow&&stFlow.key===flowKey(scope,i)?stFlow:null}
@@ -901,8 +970,7 @@ function sendFlow(i){
   if(f.reason==='prior'&&f.status==='waiting'&&!(f.onText||'').trim())return;  // 선행은 일을 골라야 보낸다
   var note=f.text.trim();
   if(f.op==='touch'){var targs={};if(note)targs.note=note;return send({op:'touch',item:i.id,base_rev:i.rev,args:targs},i.title)}
-  var m=f.key.indexOf('-ask:')>0?f.key.split('-ask:')[0]:null;  // 제안 카드의 상태 단추는 카드에서 고른 기한을 함께 보낸다
-  setStatus(i,f.status,flowWait(f),note,m?[dueAfter(i,'proposal',m),titleAfter(i,m)]:null)}
+  setStatus(i,f.status,flowWait(f),note)}
 // 대기는 사유(reason)와 그 사유의 칸(onText)으로 wait 값을 만든다. 선행은 일 번호, 회신과 결정은 쓴 글(비워도 된다)
 function flowWait(f){
   if(f.status!=='waiting'||!f.reason)return null;
@@ -911,20 +979,20 @@ function flowWait(f){
   return w}
 function flowLabel(f){var w=flowWait(f);return f.op==='touch'?'메모만 남깁니다':STATUS_LABEL[f.status]+(w?' ('+waitLabel(w.reason)+')':'')+'으로 변경합니다'}
 function noteRow(i,f){
-  var input=h('input',{type:'text',maxlength:MAX_NOTE,'aria-label':'한 줄 메모',placeholder:'메모 (생략 가능)',value:f.text||'','data-note':'1'});
+  var closing=f.op==='set_status'&&f.status==='done';  // 완료로 바꾸며 쓰는 글은 완료 기록 메시지다
+  var input=h('input',{type:'text',maxlength:MAX_NOTE,'aria-label':closing?'완료 기록 메시지':'한 줄 메모',placeholder:closing?'완료 기록 메시지 (생략 가능)':'메모 (생략 가능)',value:f.text||'','data-note':'1'});
   input.addEventListener('input',function(){f.text=input.value});
   input.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();f.text=input.value;sendFlow(i)}});
   if(f.focus){f.focus=false;setTimeout(function(){if(document.body.contains(input))input.focus()},0)}
-  return h('div',{class:'noterow'},h('span',{class:'nhint'},flowLabel(f)+'. 구체적인 내용은 위키에 남기고 여기에는 어디까지 했는지 한 줄만 적습니다.'),
+  return h('div',{class:'noterow'},h('span',{class:'nhint'},flowLabel(f)+(closing?'. 어떻게 끝났는지 한 줄로 적습니다.':'. 구체적인 내용은 위키에 남기고 여기에는 어디까지 했는지 한 줄만 적습니다.')),
     input,keepFocus(btn('보내기',function(){f.text=input.value;sendFlow(i)},'pri',f.reason==='prior'&&!(f.onText||'').trim())),keepFocus(btn('취소',function(){stFlow=null;render()})))}
 // 대기 사유: 사유 단추 셋과 설명 한 줄씩 -> 고른 사유의 칸 하나(줄 전체 너비) -> 기존 메모 칸과 보내기. 낱말은 선행, 회신, 결정 그대로다
 var REASON_HELP={prior:'다른 일이 먼저 끝나야 함',reply:'다른 사람의 답을 기다림',decision:'누군가 정해 주기를 기다림'};
 var REASON_FIELD={reply:{label:'누구의 답을 기다리나요?',ph:'예: 홍길동 (비워도 됩니다)'},decision:{label:'무엇을 누가 정하나요?',ph:'예: 보안팀 앱 허용 여부 (비워도 됩니다)'}};
-function pickReason(i,scope,reason){
-  var f=flowOn(scope,i);if(!f)return;
-  if(f.reason===reason){stFlow={key:f.key,stage:'wait',op:'set_status',status:'waiting',reason:null,onText:'',text:f.text||''};render();return}
+function pickReason(i,f,reason){
+  if(f.reason===reason){f.reason=null;f.onText='';f.priorWork=null;f.focus=false;render();return}
   var pw=reason==='prior'?priorStart(i):null, first=pw?priorItems(i,pw)[0]:null;
-  stFlow={key:f.key,stage:'wait',op:'set_status',status:'waiting',reason:reason,onText:first?first.id:'',priorWork:pw,text:f.text||'',focus:reason!=='prior'};render()}
+  f.reason=reason;f.onText=first?first.id:'';f.priorWork=pw;f.focus=reason!=='prior';render()}
 // 선행: 프로젝트를 먼저 고르고 그 안의 완료가 아닌 일(자기 제외)을 고른다. 완료가 아닌 일이 없는 프로젝트는 목록에서 빠지고 미분류는 늘 있다(맨 뒤)
 function workOf(x){return x.work&&WORK[x.work]?x.work:'unsorted'}
 function priorOpen(i){return S.items.filter(function(x){return x.id!==i.id&&isOpen(x)})}
@@ -935,13 +1003,13 @@ function priorStart(i){
   if(priorItems(i,own).length)return own;
   var any=ws.filter(function(w){return priorItems(i,w.id).length})[0];
   return any?any.id:'unsorted'}
-function waitRows(i,scope){
-  var f=flowOn(scope,i),others=priorOpen(i);
+function waitRows(i,f){
+  var others=priorOpen(i);
   var kinds=WAIT_REASONS.map(function(r){
-    return keepFocus(btn(r[1],function(){pickReason(i,scope,r[0])},f&&f.reason===r[0]?'picked':'',r[0]==='prior'&&!others.length))});
+    return keepFocus(btn(r[1],function(){pickReason(i,f,r[0])},f.reason===r[0]?'picked':'',r[0]==='prior'&&!others.length))});
   var out=[h('div',{class:'inl'},h('span',{class:'meta'},'사유'),h('div',{class:'btns'},kinds)),
     h('div',{class:'reasons'},WAIT_REASONS.map(function(r){return h('div',null,h('b',null,r[1]+': '),REASON_HELP[r[0]])}))];
-  if(!f||!f.reason)return out;
+  if(!f.reason)return out;
   if(f.reason==='prior'){
     var wl=priorWorks(i),cur=f.priorWork;
     if(!wl.some(function(w){return w.id===cur}))cur=f.priorWork=priorStart(i);
@@ -964,15 +1032,7 @@ function waitRows(i,scope){
 function flowBox(i,scope){
   var f=flowOn(scope,i);if(!f)return null;
   if(f.stage!=='wait')return noteRow(i,f);
-  return waitRows(i,scope).concat(f.reason?[noteRow(i,f)]:[])}
-// 상태 단추 줄. 제안 카드는 지금 상태 단추(할 일)를 빼고 넷, 상세 서랍은 다섯이다. 단추 하나가 흐름을 연다
-function statusBtns(i,scope,list){
-  var ps=pendOp(i,['set_status']);
-  return list.map(function(s){
-    var f=flowOn(scope,i),open=f&&f.status===s&&f.op==='set_status';
-    var cls=(i.status===s?'picked':'')+(open?' picked':'')+(ps&&ps.args&&ps.args.status===s?' picked':'')+(s==='done'&&i.status!=='done'&&scope==='drawer'?' pri':'');
-    return btn(STATUS_LABEL[s],function(){pickStatus(i,s,scope)},cls,!!ps||(i.status===s&&s!=='waiting'))})}
-
+  return waitRows(i,f).concat(f.reason?[noteRow(i,f)]:[])}
 // ---- 읽기 ----
 // 로그인 만료 판정: fetch가 던지거나(로그인 페이지가 다른 출처라 CORS가 거절한다), 응답이 리다이렉트를 거쳤거나(response.redirected), Content-Type이 JSON이 아니면 만료다.
 // 4xx text/plain은 Worker 자체 오류라 만료가 아니다. 연결이 없을 때(navigator.onLine === false)의 fetch 실패도 만료가 아니다(다시 불러와도 같다).
@@ -991,7 +1051,7 @@ function getJson(path){return fetch(API+path,{credentials:'same-origin',cache:'n
 function refresh(stateOnly){
   lastPoll=Date.now();
   var expired=false;
-  var st=getJson('state').then(function(s){S=s;loadError=null;index();settleLocal();noteDeleted()}).catch(function(e){if(e&&e.auth){expired=true;loadError=null}else loadError='상태를 읽지 못했습니다('+e.message+')'});
+  var st=getJson('state').then(function(s){S=s;loadError=null;index();settleLocal();noteDeleted();prunePicks()}).catch(function(e){if(e&&e.auth){expired=true;loadError=null}else loadError='상태를 읽지 못했습니다('+e.message+')'});
   var ch=stateOnly===true?Promise.resolve():getJson('changes').then(function(c){PEND=Array.isArray(c.changes)?c.changes:[]}).catch(function(e){if(e&&e.auth)expired=true;PEND=[]});
   return Promise.all([st,ch]).then(function(){authExpired=expired;paintHead();if(!typing()&&!drag&&!ordDrag)render();autoReload()})}
 // 만료 뒤 자동 새로 고침: 화면이 보이고, 입력 중이 아니고, 끌기와 확인 창과 보내는 중과 순서 변경이 없을 때, 5분에 한 번까지만 페이지 전체를 다시 불러온다.
@@ -1042,11 +1102,6 @@ function pendChips(i){
   return out}
 function srcBadge(src,label){return h('span',{class:'chip src src-'+src},label)}
 function srcChip(i){return srcBadge(i.source,i.source_label)}
-// 카드 안쪽을 눌러도 상세를 열되, 단추, 링크, 입력 칸 위와 글을 고른 상태는 건너뛴다(근거 인용문 복사용)
-function cardClick(open){return function(ev){
-  if(ev.target.closest&&ev.target.closest('button,a,input,select,textarea,label'))return;
-  if(window.getSelection&&window.getSelection().toString())return;
-  open(ev)}}
 function propChip(i){return i.proposed?h('span',{class:'chip s-prop'},'제안'):null}
 // 중요도(2026-12-05 사용자): 상태 파일의 importance {level, basis}. basis가 human이면 사람이 정한 값이고 rule(프로젝트 기본값), none(근거 없음, 보통)은 자동이다.
 // 이 칸이 없는 옛 상태 파일(화면이 서비스 재시작보다 먼저 올라가는 동안)은 보통, 근거 없음으로 읽는다
@@ -1062,7 +1117,7 @@ function stateNow(drawer,own){var p={tab:tab,sub:sub};if(drawer){p.drawer=drawer
 function openItem(id,ev,mode){  // mode: 없음=칸을 쌓는다, 'none'=처음 들어온 주소(쌓지 않는다), 'native'=주소 해시가 이미 칸을 만들었다
   if(ev)ev.preventDefault();if(!IT[id])return;
   var wasOpen=!!openId, wasNew=IT[id].unseen===true;
-  lastOpener=document.activeElement;openId=id;stFlow=null;ownerAsk=null;clsAsk=null;wkNew=null;dueFlow=null;titleFlow=null;relFlow=null;render();
+  lastOpener=document.activeElement;openId=id;stFlow=null;ownerAsk=null;clsAsk=null;wkNew=null;dueFlow=null;dueDraft=null;titleFlow=null;relFlow=null;render();
   var c=document.getElementById('cls');if(c&&getComputedStyle(c).visibility!=='hidden')c.focus();else{var dw=document.getElementById('drawer');if(dw)dw.focus({preventScroll:true})}
   try{
     if(wasOpen)history.replaceState(stateNow(id,drawerPushed),'','#'+id);  // 열린 서랍에서 다른 일로 가도 칸은 그대로
@@ -1071,7 +1126,7 @@ function openItem(id,ev,mode){  // mode: 없음=칸을 쌓는다, 'none'=처음 
     else{history.pushState(stateNow(id,true),'','#'+id);drawerPushed=true}
   }catch(e){/* 주소를 못 바꿔도 연다 */}
   if(wasNew)sendSeen([id])}  // 상세를 열면 본 것이다: 새 일 확인을 보낸다
-function dropDrawer(){sheetReset();openId=null;stFlow=null;ownerAsk=null;clsAsk=null;wkNew=null;dueFlow=null;titleFlow=null;relFlow=null;render();if(lastOpener&&document.body.contains(lastOpener))lastOpener.focus()}
+function dropDrawer(){sheetReset();openId=null;stFlow=null;ownerAsk=null;clsAsk=null;wkNew=null;dueFlow=null;dueDraft=null;titleFlow=null;relFlow=null;render();if(lastOpener&&document.body.contains(lastOpener))lastOpener.focus()}
 function closeDrawer(){
   var wasOpen=!!openId, popIt=drawerPushed;
   dropDrawer();
@@ -1200,9 +1255,9 @@ function keepFocus(b){
   b.addEventListener('pointerdown',stop);b.addEventListener('mousedown',stop);return b}
 
 // ---- 확인이 필요한 일 ----
-// 오늘 탭 카드와 상세 서랍의 확인 절이 같은 카드를 쓴다. scope는 둘이 같은 입력칸을 한꺼번에 열지 않게 한다.
-var KIND_LABEL={proposal:'제안',stale:'기록이 끊긴 일',calendar:'기록 누락',classify:'프로젝트 분류',owner:'담당자 확인',freed:'대기 해제'};
-var REL_NAME={'후행':'선행','선행':'선행','관련':'관련','중복':'중복'};
+// 상세 서랍의 확인 절은 카드(askCard)이고 답 단추를 누르면 바로 보낸다. 오늘 탭은 프로젝트 분류만 이 카드를 쓰고,
+// 나머지 질문은 줄(askBoard)에서 선택한 뒤 한 번에 보낸다. scope는 두 화면이 같은 입력칸을 한꺼번에 열지 않게 한다.
+var KIND_LABEL={proposal:'제안',stale:'기록이 끊긴 일',calendar:'기록 누락',classify:'프로젝트 분류',owner:'담당자 확인',freed:'대기 해제',closing:'마무리 확인'};
 function workChoices(withUnsorted){
   var ws=worksView().filter(function(w){return w.id!=='unsorted'});
   return ws.concat(withUnsorted?[{id:'unsorted',name:'미분류'}]:[])}
@@ -1224,15 +1279,16 @@ function hermesAskButtons(a,key){
   out.push(btn('새 프로젝트로 만들기',function(){clsAsk=pickedMode==='new'?null:{key:key,mode:'new'};render()},pickedMode==='new'?'picked':''));
   out.push(btn('프로젝트 아님',function(){hermesWorkSend(a,{work:'unsorted'})}));
   return h('div',{class:'btns cand'},out)}
+function actLabel(a,act){return a.kind==='calendar'?(act==='accept'?'기록함':'기록 안 함'):a.proposal_kind==='delete'?(act==='accept'?'삭제':'남김'):(ASK_LABEL[act]||act)}
 function askButtons(a,scope){
   var it=a.items&&a.items[0]?IT[a.items[0]]:null, key=scope+':'+a.id;
   if(a.kind==='classify'&&a.source_kind==='hermes')return hermesAskButtons(a,key);
   if(a.kind==='freed'&&it)return h('div',{class:'btns'},btn('확인',function(){sendSeen([it.id])}),btn('진행 중',function(){setStatus(it,'doing')}));  // 선행 완료로 할 일이 된 일: 확인은 카드만 닫고(mark_seen), 진행 중은 바로 착수
-  var after=function(){return it&&dueAsk(a)?dueAfter(it,a.kind,scope,a.id):null};  // 새 일 제안과 담당 확인 카드만 기한을 함께 보낸다
+  var after=function(){return it&&dueAsk(a)&&!(a.kind==='proposal'&&drawerDraft(a).st==='done')?dueAfter(it,a.kind,scope,a.id,askTodo(a,it)):[]};  // 새 일 제안과 담당 확인 카드만 기한과 시작을 함께 보낸다
   var newItem=a.kind==='proposal'&&a.proposal_kind==='new_item'&&it;
-  var acceptAfter=function(){return newItem?propAfters(a,it,scope).concat([after(),titleAfter(it,scope,a.id)]):after()};  // 새 일 제안의 맞음은 고른 담당자, 상태, 기한, 고친 제목을 이어 보낸다
+  var acceptAfter=function(){return newItem?propAfters(a,it).concat(after(),titleAfter(it,scope,a.id)):after()};  // 새 일 제안의 맞음은 선택한 담당자, 상태, 기한, 시작, 고친 제목을 이어 보낸다
   var out=a.actions.map(function(act){
-    var label=a.kind==='calendar'?(act==='accept'?'기록함':'기록 안 함'):a.proposal_kind==='delete'?(act==='accept'?'삭제':'남김'):(ASK_LABEL[act]||act);
+    var label=actLabel(a,act);
     var pri=act==='accept'||act==='touch'||act==='owner_me'||act==='new';
     var picked=a.kind==='classify'&&clsAsk&&clsAsk.key===key&&clsAsk.mode===act;
     return btn(label,function(){
@@ -1247,7 +1303,7 @@ function askButtons(a,scope){
       if(act==='owner_me')return send({op:'set_owner',item:it.id,base_rev:it.rev,args:{who:'me'}},it.title,after());
       if(act==='owner_unknown')return send({op:'set_owner',item:it.id,base_rev:it.rev,args:{who:'unknown'}},it.title,after());
       if(act==='owner_other'){ownerAsk=ownerAsk===key?null:key;render()}
-    },(pri?'pri':'')+(picked?' picked':''),act==='accept'&&newItem&&!propReady(a,it,scope))});
+    },(pri?'pri':'')+(picked?' picked':''),act==='accept'&&newItem&&!propReady(a))});
   out.forEach(function(b,k){b.setAttribute('data-act',a.actions[k])});
   return h('div',{class:'btns'+(a.kind==='owner'?' ownask':'')},out)}
 function ownerInput(it,after){
@@ -1283,11 +1339,24 @@ function relLine(label){
   else if(label==='선행'){svg.appendChild(sv('line',{x1:0,y1:5,x2:20,y2:5,class:'ln '+tone,'stroke-width':2}));svg.appendChild(sv('path',{d:'M18 1L26 5L18 9z',class:'ar'}))}
   else svg.appendChild(sv('line',{x1:0,y1:5,x2:26,y2:5,class:'ln '+tone,'stroke-width':2,'stroke-dasharray':'5 4'}));
   return svg}
-// 카드 아래 연결 표시: P0005 -- 관련 -- P0003. 이름과 선 모양은 연관 지도와 같다(선행은 화살표, 관련은 점선, 중복은 이중선)
-function relChip(self,r){
-  var name=REL_NAME[r.label]||r.label, o=r.other, left=r.label==='선행'?o:self, right=r.label==='선행'?self:o;
-  return h('span',{class:'rchip',role:'img','aria-label':left+' '+name+' '+right,title:o+' '+(r.other_title||'')},
-    h('span',{class:'id'},left),relLine(name),h('span',{class:'rn r-'+name},name),relLine(name),h('span',{class:'id'},right))}
+// 연결 칸: 어떤 일과 이어지는지(관계 선, 이름, 상대 일, 이유)를 카드 안 같은 자리에 둔다. 선 모양은 연관 지도와 같다(선행은 화살표, 연관은 점선, 비슷한 일은 이중선).
+// 종류 same, before, related는 비슷한 일 제안(similar)의 값이고, after는 이 일 뒤에 이어지는 일(후행 관계)이다. act가 있으면 합치기, 연결 버튼을 둔다
+var SIM_NAME={same:'비슷한 일',before:'선행',after:'후행',related:'연관'}, SIM_ACT={same:'합치기',before:'연결',related:'연결'}, SIM_LINE={same:'중복',before:'선행',after:'선행',related:'연관'};
+function linkKind(r){return r.kind==='duplicate'?'same':r.kind==='before'&&r.label==='후행'?'after':r.kind}
+function linkBox(kind,other,reason,act){
+  var o=IT[other];
+  return h('div',{class:'lnk'+(act&&act.on?' on':''),'data-link':kind},
+    h('div',{class:'lnkh'},relLine(SIM_LINE[kind]),h('b',null,SIM_NAME[kind]),h('span',{class:'lnkw',title:reason||''},reason||'')),
+    h('div',{class:'lnkt',title:other+' '+(o?o.title+' ('+STATUS_LABEL[o.status]+')':'')},pinLink(other,true),' ',h('span',null,o?o.title:'')),
+    act?h('button',{type:'button',class:'lnkb','data-pick':'sim','data-fk':act.fk,'aria-pressed':act.on?'true':'false','aria-label':other+' '+act.text,disabled:busy||act.off||null,'on:click':act.go},act.text):null)}
+// 새 일 줄의 비슷한 일 칸. 합치기는 그 줄의 답(d.ans='merge', 남길 일 d.keep)이고, 연결(d.link=상대)은 할 일, 진행 중 같은 답에 덧붙인다. 답이 아님이나 완료면 연결하지 않는다
+function simBox(a,it,d){
+  var s=it.similar, same=s.kind==='same', stop=d.ans==='no'||d.ans==='done';
+  var on=same?d.ans==='merge':d.link===s.other&&!stop;
+  return linkBox(s.kind,s.other,s.reason,{on:on,off:!same&&stop,text:SIM_ACT[s.kind],fk:a.id+':sim',go:function(){
+    if(same){d.ans=on?null:'merge';d.keep=s.other;d.bulk=false}
+    else{d.link=on?null:s.other;if(!on)autoTodo(d)}
+    render()}})}
 function itemLinks(ids,withTitle){
   var out=[];ids.forEach(function(id,k){if(k)out.push(' ');out.push(h('b',null,pinLink(id,true)));
     if(withTitle){var t=(IT[id]&&IT[id].title)||'';out.push(' '+t.slice(0,14)+(t.length>14?'...':''))}});
@@ -1295,7 +1364,7 @@ function itemLinks(ids,withTitle){
 function destLines(a,first,items){
   var rows=[];
   if(a.kind==='classify'&&a.source_kind==='hermes'&&items.length)return h('div',{class:'dest'},h('div',null,'일: ',h('b',null,pinLink(items[0],true)),' '+(IT[items[0]]||{}).title));
-  if(a.kind==='freed'&&first)return h('div',{class:'dest'},h('div',{class:'rels'},relChip(first.id,{label:'선행',other:a.prior,other_title:(IT[a.prior]||{}).title||''})));
+  if(a.kind==='freed'&&first)return h('div',{class:'dest lnks1'},linkBox('before',a.prior,'선행이 끝나 시작할 수 있음',null));
   if(a.kind==='classify'){  // 항목이 없거나 항목 하나에 걸린 질문이 아니라 번호와 담당 줄을 붙이지 않는다
     rows.push(h('div',null,'프로젝트: ',h('b',null,'새 프로젝트 후보 '+(a.default_name||''))));
     if(a.source_kind==='wiki'&&items.length)rows.push(h('div',null,'묶을 일: ',itemLinks(items,false)));
@@ -1304,12 +1373,17 @@ function destLines(a,first,items){
     rows.push(h('div',null,'프로젝트: ',h('b',null,workName(first.work))));
     var o=first.owner, who=o.who==='me'?'나':o.who==='unknown'?'모름':o.who;
     if(!(a.kind==='proposal'&&a.proposal_kind==='new_item'&&o.basis==='inferred'&&!lockOf(first)&&!answeredOf(a)))rows.push(h('div',null,'담당자: ',h('b',null,who),o.who==='unknown'?null:' ('+(o.basis==='stated'?'문서 기준':'추정')+')'))}  // 담당자가 추정인 새 일 제안은 선택 줄이 대신한다
-  var rels=first?first.relations.filter(function(r){return IT[r.other]}):[];
+  rows=rows.concat(relatedRows(first,items));
+  var s=a.kind==='proposal'&&a.proposal_kind==='new_item'&&first?first.similar:null;  // 상세의 새 일 카드는 비슷한 일 칸을 보이기만 한다
+  if(s&&IT[s.other])rows.push(h('div',{class:'rels lnks1'},linkBox(s.kind,s.other,s.reason,null)));
+  return rows.length?h('div',{class:'dest'},rows):null}
+function relatedRows(first,items){
+  var rows=[], rels=first?first.relations.filter(function(r){return IT[r.other]}):[];
   var others=items.slice(1);rels.forEach(function(r){if(others.indexOf(r.other)<0)others.push(r.other)});
   if(others.length){
     rows.push(h('div',null,'관련: ',itemLinks(others.slice(0,1),true),others.length>1?' 외 '+(others.length-1)+'건':''));
-    if(rels.length)rows.push(h('div',{class:'rels'},rels.slice(0,3).map(function(r){return relChip(first.id,r)})))}
-  return rows.length?h('div',{class:'dest'},rows):null}
+    if(rels.length)rows.push(h('div',{class:'rels lnks1'},rels.slice(0,3).map(function(r){return linkBox(linkKind(r),r.other,r.reason,null)})))}
+  return rows}
 // 이 질문에 이미 보낸 답(반영 대기). 질문 종류가 받는 op만 센다. 있으면 답 단추를 숨기고 `답함: 맞음` 한 줄로 접는다(반영 대기 칩은 위 줄 출처 라벨 왼쪽)
 var STALE_CLEARS=['touch','set_status','set_owner','set_work','set_due','set_title','set_parent'];
 function answeredOf(a){
@@ -1321,7 +1395,8 @@ function answeredOf(a){
     if(a.kind==='freed')return (c.op==='mark_seen'&&c.args&&Array.isArray(c.args.items)&&c.args.items.indexOf(first)>=0)||(STALE_CLEARS.indexOf(c.op)>=0&&c.item===first);  // 확인, 또는 그 일에 손댄 변경
     // 기록이 끊긴 일: 원장에서 마지막 기록을 오늘로 바꾸는 사람의 변경이면 다음 동기화에서 이 질문이 사라진다(apply.py bump_record). 화면도 같은 규칙으로 접는다
     if(a.kind==='stale')return STALE_CLEARS.indexOf(c.op)>=0&&c.item===first;
-    if(a.kind==='proposal'&&a.proposal_kind==='new_item'&&first&&c.item===first&&c.op==='set_status')return true;
+    if(a.kind==='closing')return (c.op==='close_check'||c.op==='set_status')&&c.item===first;
+    if(a.kind==='proposal'&&a.proposal_kind==='new_item'&&first&&c.item===first&&(c.op==='set_status'||(c.op==='delete'&&arg.keep)))return true;  // 상태 단추, 합치기
     return (c.op==='accept'||c.op==='reject')&&arg.proposal===a.proposal});
   if(!list.length)return null;
   var acc=a.kind==='proposal'&&a.proposal_kind==='new_item'?list.filter(function(x){return x.op==='accept'||x.op==='reject'}):[];  // 새 일 제안은 맞음 뒤에 담당자, 상태가 이어 나간다. 답은 맞음이고 나머지는 답함 줄 뒤에 붙는다
@@ -1332,6 +1407,8 @@ function answeredOf(a){
   if(c.op==='set_parent')return '상위 일 정함';
   if(c.op==='set_owner')return ownerWord(arg.who);
   if(c.op==='set_status')return STATUS_LABEL[arg.status]||arg.status;
+  if(c.op==='close_check')return arg.answer==='note'?clipText(arg.note,30):arg.answer==='none'?'기록 없음':'기록 아님';
+  if(c.op==='delete')return '합치기';
   if(c.op==='touch')return arg.note?'메모 남김':'아직 진행 중';
   if(a.kind==='calendar')return c.op==='accept'?'기록함':'기록 안 함';
   if(c.op==='mark_seen')return '확인';
@@ -1364,20 +1441,26 @@ function askQuestion(a,first){
     if(a.source_kind==='tag')return {text:'이 태그를 어느 프로젝트로 둘까요?'};
     return {text:'이 일들을 새 프로젝트로 묶을까요?'}}
   return {text:q}}
+function askTitle(a,first,numbered){return numbered?first.title:a.kind==='calendar'?(a.question||'').replace(/의 기록이 위키에 없습니다$/,'').replace(/^\d{2}-\d{2}/,dfmt(a.date)):a.question}
+// 반영 대기인 답 한 줄. 새 일 제안과 담당 확인은 답에 이어 보낸 값을 뒤에 붙인다
+function answeredText(a,first,ans){
+  var newItem=first&&a.proposal_kind==='new_item', dsent=first&&dueAsk(a)?pendOp(first,['set_due']):null;
+  var osent=newItem?pendOp(first,['set_owner']):null, ssent=newItem?pendOp(first,['set_status']):null;
+  var isent=newItem?pendOp(first,['set_importance']):null, tsent=newItem?pendOp(first,['set_title']):null;
+  var bsent=first&&dueAsk(a)?pendOp(first,['set_start']):null;
+  return '답함: '+ans+(ssent&&ans!==STATUS_LABEL[ssent.args.status]?', '+STATUS_LABEL[ssent.args.status]:'')+(osent?', 담당자 '+ownerWord(osent.args.who):'')+(dsent?', '+dueWord(dsent.args):'')+(bsent?', '+startWord(bsent.args):'')+(isent?', 중요도 '+(isent.args.clear?'자동으로':IMP_LABEL[isent.args.level]||''):'')+(tsent?', 제목 변경':'')}
 function askCard(a,scope){
   scope=scope||'today';
   var items=(a.items||[]).filter(function(x){return IT[x]});
   var first=items.length?IT[items[0]]:null, key=scope+':'+a.id;
   // 번호와 제목은 한 줄이다. 항목 하나에 걸린 질문만 번호를 붙이고, 항목이 없거나 목록과 태그에 걸린 질문은 제목 자리에 질문 대상을 둔다
   var numbered=!!first&&a.kind!=='classify'&&a.kind!=='calendar';
-  var title=numbered?first.title:a.kind==='calendar'?(a.question||'').replace(/의 기록이 위키에 없습니다$/,'').replace(/^\d{2}-\d{2}/,dfmt(a.date)):a.question;
+  var title=askTitle(a,first,numbered);
   var q=askQuestion(a,numbered?first:null);
   var src=a.kind==='classify'?(a.source_kind==='hermes'?srcBadge('hermes','Hermes'):a.source_kind==='wiki'?srcBadge('wiki','위키'):srcBadge('reminder','미리알림')):first&&a.kind!=='calendar'?srcChip(first):null;
-  var go=scope==='today'&&numbered;  // 기록 누락과 프로젝트 분류는 첫 항목을 여는 카드가 아니라 눌러도 열리지 않는다(분류 카드의 일들은 번호 링크로 연다)
-  var pend=pendingAsk(a), ans=answeredOf(a), pchip=ans||pend.length?h('span',{class:'chip pendchip'},'반영 대기'):null, dsent=ans&&first&&dueAsk(a)?pendOp(first,['set_due']):null, dueRowOn=!ans&&first&&dueAsk(a);
-  var osent=ans&&first&&a.proposal_kind==='new_item'?pendOp(first,['set_owner']):null, ssent=ans&&first&&a.proposal_kind==='new_item'?pendOp(first,['set_status']):null;
-  var isent=ans&&first&&a.proposal_kind==='new_item'?pendOp(first,['set_importance']):null, tsent=ans&&first&&a.proposal_kind==='new_item'?pendOp(first,['set_title']):null, titleRowOn=!ans&&first&&a.kind==='proposal'&&a.proposal_kind==='new_item'&&!lockOf(first);
-  var card=h('div',{class:'card ask'+(go?' go':'')+(first&&lockOf(first)?' dimmed':''),'data-ask':a.id},
+  var pend=pendingAsk(a), ans=answeredOf(a), pchip=ans||pend.length?h('span',{class:'chip pendchip'},'반영 대기'):null, dueRowOn=!ans&&first&&dueAsk(a);
+  var titleRowOn=!ans&&first&&a.kind==='proposal'&&a.proposal_kind==='new_item'&&!lockOf(first);
+  var card=h('div',{class:'card ask'+(first&&lockOf(first)?' dimmed':''),'data-ask':a.id},
     h('div',{class:'ctop'+(pchip?' hasp':'')},h('div',{class:'kind'},KIND_LABEL[a.kind]||'확인'),pchip||src?h('div',{class:'cright'},pchip,src):null),
     numbered?h('div',{class:'t tl1'},pinLink(items[0],true),h('span',null,title)):h('div',{class:'t'},title),
     titleRowOn?titleRow(a,first,scope):null,
@@ -1385,56 +1468,358 @@ function askCard(a,scope){
     titleRowOn?propPicks(a,first,scope):null,
     a.reason?h('div',{class:'why'},dtext(a.reason)):null,
     h('div',{class:'q'},q.text,q.small?h('small',null,q.small):null),
-    h('div',{class:'askfoot','data-locked':first&&lockOf(first)?'1':null,inert:first&&lockOf(first)?true:null},ans?h('div',{class:'btns'},h('p',{class:'answered',role:'status'},'답함: '+ans+(ssent&&ans!==STATUS_LABEL[ssent.args.status]?', '+STATUS_LABEL[ssent.args.status]:'')+(osent?', 담당자 '+ownerWord(osent.args.who):'')+(dsent?', '+dueWord(dsent.args):'')+(isent?', 중요도 '+(isent.args.clear?'자동으로':IMP_LABEL[isent.args.level]||''):'')+(tsent?', 제목 변경':''))):dueRowOn?h('div',{class:'askl'},h('div',{class:'askrow'},askButtons(a,scope)),titleRowOn?null:dueRow(a,first,scope)):[askButtons(a,scope)],first&&a.kind!=='classify'?statusChip(first):null),
-    !ans&&ownerAsk===key&&first?ownerInput(first,function(){return dueAfter(first,a.kind,scope,a.id)}):null,
+    h('div',{class:'askfoot','data-locked':first&&lockOf(first)?'1':null,inert:first&&lockOf(first)?true:null},ans?h('div',{class:'btns'},h('p',{class:'answered',role:'status'},answeredText(a,first,ans))):dueRowOn?h('div',{class:'askrow'},askButtons(a,scope)):a.kind==='closing'&&first?closeForm(a,first):[askButtons(a,scope)],first&&a.kind!=='classify'?statusChip(first):null),
+    dueRowOn&&!titleRowOn?h('div',{'data-locked':lockOf(first)?'1':null,inert:lockOf(first)?true:null},dueRow(a,first,scope)):null,  // 담당 확인 카드의 기한 줄은 답 단추 아래 카드 폭 전체
+    !ans&&ownerAsk===key&&first?ownerInput(first,function(){return dueAfter(first,a.kind,scope,a.id,askTodo(a,first))}):null,
     ans?null:classifyInput(a,scope));
-  if(go)card.addEventListener('click',cardClick(function(ev){openItem(items[0],ev)}));
-  if(titleRowOn){var upd=function(){var ok=card.querySelector('.askrow [data-act="accept"]');if(ok)ok.disabled=busy||!propReady(a,first,scope)};card.addEventListener('input',upd);card.addEventListener('change',function(){setTimeout(upd,0)})}  // 대기 사유 칸, 선행 목록, 상대 이름을 바꾸면 맞음을 다시 켜고 끈다
+  if(titleRowOn){var upd=function(){var ok=card.querySelector('.askrow [data-act="accept"]');if(ok)ok.disabled=busy||!propReady(a)};card.addEventListener('input',upd);card.addEventListener('change',function(){setTimeout(upd,0)})}  // 대기 사유 칸, 선행 목록, 상대 이름을 바꾸면 맞음을 다시 켜고 끈다
   return card}
 
 // ---- 새 일 확인(mark_seen) ----
 // 보낸 확인은 반영 대기(PEND, LOCAL)와 같은 구조다. 보내는 중(seenHold)과 반영 대기 요청에 든 항목은 새로 추가된 일 절에서 바로 빠지고, 거절되면 LOCAL에서 지워지며 다시 나타난다(반영 안 됨 배너).
 var seenHold={}, SEEN_MAX=50;
-// ---- 새 일 제안 카드의 선택 줄(2026-11-24 사용자) ----
-// 담당자, 상태, 기한은 누르면 선택만 바뀌고, 보내는 단추는 맨 아래 맞음과 아님 둘이다. 맞음은 수락 다음에 고른 담당자, 상태, 기한, 고친 제목을 이어 보낸다.
-// 아님은 일을 버리는 답이라 고른 것을 보내지 않는다. 상태 기본값은 할 일이고 대기는 사유 줄(waitRows, 상태 흐름 stFlow)을 연다. 담당자 줄은 담당자가 추정일 때만 나온다
-// 중요도 줄(2026-12-05): 처음 선택은 계산된 기본값이고, 다른 값을 선택하고 맞음을 누르면 set_importance가 이어 나간다(같은 값이면 나가지 않는다)
-var propOwn={}, propSt={}, propImp={};
-function propKey(scope,a){return scope+':'+a.id}
-function propOwnerRow(a,it,scope){
-  var key=propKey(scope,a), p=propOwn[key];
-  var b=function(lab,v){var on=v==='other'?!!(p&&p.other):p===v;
-    return btn(lab,function(){propOwn[key]=on?null:v==='other'?{other:true,name:''}:v;render()},on?'picked':'')};
+// ---- 새 일 제안의 선택 줄(2026-11-24 사용자) ----
+// 담당자, 상태, 기한은 누르면 선택만 바뀐다. 상세 카드는 맨 아래 맞음과 아님으로, 오늘 탭 줄은 보내기 줄로 보낸다.
+// 맞음은 수락 다음에 선택한 담당자, 상태, 기한, 고친 제목을 이어 보낸다. 아님은 일을 버리는 답이라 선택한 것을 보내지 않는다.
+// 담당자 줄은 담당자가 추정일 때만 나온다. 중요도 줄(2026-12-05)의 처음 선택은 계산된 기본값이고 같은 값이면 set_importance를 보내지 않는다.
+// d는 질문 하나의 선택이다({own, name, imp, ...}).
+var drawerPick={};  // 상세 카드의 선택(질문 id별). 상태 st 기본값은 할 일이고 대기는 사유 줄(waitRows, 상태 흐름 stFlow)을 연다
+function drawerDraft(a){return drawerPick[a.id]||(drawerPick[a.id]={})}
+function pickBtn(label,on,click){var b=btn(label,click,on?'picked':'');b.setAttribute('aria-pressed',on?'true':'false');return b}
+function ownWho(d){return d.own==='other'?(d.name||'').trim():d.own}
+function ownerRow(d,onPick,onType){
+  var b=function(lab,v){return pickBtn(lab,d.own===v,function(){d.own=d.own===v?null:v;if(d.own==='other')d.name='';onPick()})};
   var inp=null;
-  if(p&&p.other){
-    var t=h('input',{type:'text',maxlength:MAX_NAME,'aria-label':'담당자 이름',placeholder:'담당자 이름',value:p.name||'','data-prop-owner':'1'});
-    t.addEventListener('input',function(){p.name=t.value;var ok=document.querySelector('.ask[data-ask="'+a.id+'"] [data-act="accept"]');if(ok)ok.disabled=busy||!propReady(a,it,scope)});
+  if(d.own==='other'){
+    var t=h('input',{type:'text',maxlength:MAX_NAME,'aria-label':'담당자 이름',placeholder:'담당자 이름',value:d.name||'','data-prop-owner':'1'});
+    t.addEventListener('input',function(){d.name=t.value;if(onType)onType()});
     inp=h('div',{class:'inl stwait'},t)}
   return [h('div',{class:'ownrow','data-prop':'owner'},h('span',{class:'ownlab'},'담당자:'),h('div',{class:'btns ownask'},b('나','me'),b('상대','other'),b('모름','unknown'))),inp]}
-function propStateRow(a,it,scope){
-  var key=propKey(scope,a), cur=propSt[key]||'todo', fs=scope+'-ask', f=flowOn(fs,it);
-  var row=h('div',{class:'ownrow strow','data-prop':'status'},h('span',{class:'ownlab'},'상태:'),h('div',{class:'btns st5'},STATUSES.map(function(st){
-    return btn(STATUS_LABEL[st],function(){propSt[key]=st;stFlow=st==='waiting'?{key:flowKey(fs,it),stage:'wait',op:'set_status',status:'waiting',text:''}:null;render()},cur===st?'picked':'')})));
-  return [row,cur==='waiting'&&f?h('div',{class:'stwait'},waitRows(it,fs)):null]}
-function propImpRow(a,it,scope){
-  var key=propKey(scope,a), cur=propImp[key]||impOf(it).level;
+function importanceRow(it,d,onPick){
+  var cur=d.imp||impOf(it).level;
   return h('div',{class:'ownrow','data-prop':'importance'},h('span',{class:'ownlab'},'중요도:'),h('div',{class:'btns ownask'},IMP_LEVELS.map(function(lv){
-    return btn(IMP_LABEL[lv],function(){propImp[key]=lv;render()},cur===lv?'picked':'')})))}
+    return pickBtn(IMP_LABEL[lv],cur===lv,function(){d.imp=lv;onPick()})})))}
+function propStateRow(a,it){
+  var d=drawerDraft(a), cur=d.st||'todo';  // 대기 사유는 이 질문의 선택(d.wait)에 둔다. 다른 답을 보내며 stFlow를 비워도 남는다
+  var row=h('div',{class:'ownrow strow','data-prop':'status'},h('span',{class:'ownlab'},'상태:'),h('div',{class:'btns st5'},STATUSES.map(function(st){
+    return pickBtn(STATUS_LABEL[st],cur===st,function(){d.st=st;d.wait=st==='waiting'?{status:'waiting',reason:null,onText:'',text:''}:null;render()})})));
+  return [row,cur==='waiting'&&d.wait?h('div',{class:'stwait'},waitRows(it,d.wait)):null]}
 function propPicks(a,it,scope){
-  return h('div',{class:'pickset'},it.owner.basis==='inferred'?propOwnerRow(a,it,scope):null,propStateRow(a,it,scope),
-    h('div',{class:'ownrow duer','data-prop':'due'},h('span',{class:'ownlab'},'기한:'),dueRow(a,it,scope)),propImpRow(a,it,scope))}
+  var d=drawerDraft(a);
+  return h('div',{class:'pickset'},it.owner.basis==='inferred'?ownerRow(d,render):null,propStateRow(a,it),
+    d.st==='done'?null:h('div',{class:'ownrow duer','data-prop':'due'},h('span',{class:'ownlab'},'기한:'),dueRow(a,it,scope)),importanceRow(it,d,render))}  // 완료에는 기한과 시작이 없다
 // 맞음을 누를 수 있는지: 상대는 이름, 대기는 사유(선행은 일까지)가 있어야 한다
-function propReady(a,it,scope){
-  var key=propKey(scope,a), p=propOwn[key];
-  if(p&&p.other&&!(p.name||'').trim())return false;
-  if((propSt[key]||'todo')==='waiting'){var f=flowOn(scope+'-ask',it);if(!f||!f.reason||(f.reason==='prior'&&!(f.onText||'').trim()))return false}
-  return true}
-function propAfters(a,it,scope){
-  var key=propKey(scope,a), p=propOwn[key], st=propSt[key]||'todo', out=[];
-  if(p)out.push({op:'set_owner',item:it.id,base_rev:it.rev,args:{who:p.other?p.name.trim():p}});
-  if(st!==it.status){var args={status:st},w=st==='waiting'?flowWait(flowOn(scope+'-ask',it)):null;if(w)args.wait=w;out.push({op:'set_status',item:it.id,base_rev:it.rev,args:args})}
-  var imp=propImp[key];if(imp&&imp!==impOf(it).level)out.push({op:'set_importance',item:it.id,base_rev:it.rev,args:{level:imp}});
+function waitReady(f){return !!(f&&f.reason&&(f.reason!=='prior'||(f.onText||'').trim()))}
+function propReady(a){
+  var d=drawerDraft(a);
+  if(d.own==='other'&&!ownWho(d))return false;
+  return (d.st||'todo')!=='waiting'||waitReady(d.wait)}
+function propAfters(a,it){
+  var d=drawerDraft(a), st=d.st||'todo', out=[];
+  if(d.own)out.push({op:'set_owner',item:it.id,base_rev:it.rev,args:{who:ownWho(d)}});
+  if(st!==it.status){var args={status:st},w=st==='waiting'?flowWait(d.wait):null;if(w)args.wait=w;out.push({op:'set_status',item:it.id,base_rev:it.rev,args:args})}
+  if(d.imp&&d.imp!==impOf(it).level)out.push({op:'set_importance',item:it.id,base_rev:it.rev,args:{level:d.imp}});
   return out}
+
+// ---- 오늘 탭의 확인 줄(2026-12-23 사용자) ----
+// 질문마다 한 줄이고 답은 선택만 한다. 아래 보내기 줄을 누르면 선택한 것만 질문마다 차례로 보낸다.
+// 선택은 질문 id별로 askPick 한곳에 두고 sessionStorage에도 적는다(다시 그리기, 탭 이동, 새로 고침 뒤에도 남는다). 목록에서 사라진 질문의 값은 버린다.
+// 한 질문의 선택: ans(답. 새 일은 todo, doing, done, waiting, hold, no, merge), bulk('나머지 아님'이 표시함), own, name, imp, wait, title, open(펼침),
+// keep(합치기의 남길 일), link(연결할 상대 일), result(마무리 확인의 완료 기록 메시지. ans는 result 또는 none),
+// 기한과 시작(due, start, 날짜 입력이 열린 줄 cal. 값의 뜻은 whenCalc), dueOpen(담당자 확인 줄의 `기한 정하기` 펼침)
+var ASK_PICK_KEY='pin.ask.pick', askPick=readAskPick(), askRun=null, askFail=null, askPaint=[];
+function readAskPick(){
+  var out={};
+  try{var v=JSON.parse(sessionStorage.getItem(ASK_PICK_KEY)||'{}');
+    if(v&&typeof v==='object'&&!Array.isArray(v))Object.keys(v).forEach(function(k){
+      var p=v[k];if(!p||typeof p!=='object')return;
+      delete p.cal;  // 열어 둔 날짜 입력은 새로 고침 뒤에 남기지 않는다
+      if(p.due&&typeof p.due==='object'){p.dueOpen=true;p.due=p.due.date||''}  // 옛 값 {date}
+      out[k]=p})}
+  catch(e){/* 못 읽으면 선택 없음 */}
+  return out}
+function saveAskPick(){  // 줄을 그리기만 한 빈 값은 적지 않는다
+  var out={};Object.keys(askPick).forEach(function(id){if(Object.keys(askPick[id]).length)out[id]=askPick[id]});
+  try{sessionStorage.setItem(ASK_PICK_KEY,JSON.stringify(out))}catch(e){/* 못 적어도 이 화면에서는 남는다 */}}
+function dropPick(id){delete askPick[id];delete drawerPick[id]}
+// 보낸 질문의 선택만 지운다. 다른 질문에 해 둔 선택은 남긴다
+function dropAnswered(){S.asks.forEach(function(a){if(answeredOf(a))dropPick(a.id)});saveAskPick()}
+function prunePicks(){
+  var live={};S.asks.forEach(function(a){live[a.id]=true});
+  [askPick,drawerPick].forEach(function(m){Object.keys(m).forEach(function(id){if(!live[id])delete m[id]})});
+  S.asks.forEach(function(a){  // 합치기를 선택한 뒤 비슷한 일이 사라졌거나 상대가 바뀌었으면 그 선택은 버린다
+    var d=askPick[a.id];if(!d||d.ans!=='merge')return;
+    var it=askItem(a), s=it&&it.similar;if(!(s&&s.kind==='same'&&s.other===d.keep))d.ans=null});
+  saveAskPick()}
+function askItem(a){var id=(a.items||[]).filter(function(x){return IT[x]})[0];return id?IT[id]:null}
+function isNewAsk(a){return a.kind==='proposal'&&a.proposal_kind==='new_item'&&!!askItem(a)}
+function pickOf(a){return askPick[a.id]||(askPick[a.id]={})}
+// 선택할 수 있는 줄: 답이 반영 대기가 아니고 잠기지 않았다. 담당자 확인, 기록이 끊긴 일, 대기 해제는 일이 있어야 한다
+function askOpen(a){
+  var it=askItem(a);
+  return a.kind!=='classify'&&!answeredOf(a)&&!(it&&lockOf(it))&&(!!it||a.kind==='proposal'||a.kind==='calendar')}
+function askActs(a){
+  if(isNewAsk(a))return [['할 일','todo'],['진행 중','doing'],['완료','done'],['아님','no']];
+  if(a.kind==='freed')return [['확인','seen'],['진행 중','doing']];
+  return a.actions.map(function(act){return [actLabel(a,act),act]})}
+function autoTodo(d){if(!d.ans){d.ans='todo';d.bulk=false}}
+// 선택한 새 제목. 입력 칸을 연 때의 제목(from) 그대로이거나 비었으면 없는 것으로 본다(그 사이 바뀐 제목을 되돌려 보내지 않는다)
+function newTitle(d,it){var t=d.title?d.title.text.trim():'';return t&&t!==it.title&&t!==d.title.from&&t.length<=MAX_TITLE?t:''}
+// 선택했지만 보낼 수 없는 까닭: 상대는 이름, 대기는 사유(선행은 일까지)
+function askBlock(a){
+  var d=pickOf(a), it=askItem(a);
+  if(!d.ans||d.ans==='no'||d.ans==='merge')return null;
+  if((d.ans==='owner_other'||(isNewAsk(a)&&d.own==='other'&&it.owner.basis==='inferred'))&&!(d.name||'').trim())return '상대 이름';
+  if(d.ans==='waiting'&&!waitReady(d.wait))return '대기 사유';
+  return null}
+// 한 질문이 보낼 요청들. 첫째가 답이고 뒤는 accept 다음에 set_owner, set_status, set_importance, set_due, set_title, add_relation 순이다. 합치기는 delete 하나다
+function askReqs(a){
+  var d=pickOf(a), it=askItem(a), ans=d.ans;
+  var on=function(op,args){return {body:{op:op,item:it.id,base_rev:it.rev,args:args},note:it.title}};
+  var answer=function(act){return {body:{op:act,args:{proposal:a.proposal}},note:a.question}};
+  var when=function(todo){return dueAsk(a)?whenReqs(it,d,todo).map(function(b){return {body:b,note:it.title}}):[]};
+  if(isNewAsk(a)){
+    if(ans==='no')return [answer('reject')];
+    if(ans==='merge')return [on('delete',{why:'dup',keep:it.similar.other})];
+    var out=[answer('accept')], title=newTitle(d,it), s=it.similar;
+    if(it.owner.basis==='inferred'&&d.own)out.push(on('set_owner',{who:ownWho(d)}));
+    if(ans!==it.status){var w=ans==='waiting'?flowWait(d.wait):null;out.push(on('set_status',w?{status:ans,wait:w}:{status:ans}))}
+    if(d.imp&&d.imp!==impOf(it).level)out.push(on('set_importance',{level:d.imp}));
+    if(ans!=='done')out=out.concat(when(ans==='todo'));  // 완료에는 기한과 시작을 보내지 않는다
+    if(title)out.push(on('set_title',{title:title}));
+    if(s&&s.kind!=='same'&&ans!=='done'&&d.link===s.other){  // 선행은 상대에서 이 일로, 연관은 이 일에서 상대로. 관계 요청에는 base_rev가 없다
+      var before=s.kind==='before';
+      out.push({body:{op:'add_relation',item:it.id,args:{from:before?s.other:it.id,to:before?it.id:s.other,kind:s.kind,reason:s.reason||'',basis:'stated'}},note:it.title})}
+    return out}
+  if(a.kind==='closing')return [{body:{op:'close_check',item:it.id,args:ans==='none'?{answer:'none'}:{answer:'note',note:(d.result||'').trim()}},note:it.title}];  // base_rev를 넣지 않는다
+  if(a.kind==='proposal'||a.kind==='calendar')return [answer(ans)];
+  if(a.kind==='freed')return [ans==='seen'?{body:{op:'mark_seen',args:{items:[it.id]}},note:''}:on('set_status',{status:ans})];
+  if(a.kind==='stale')return [ans==='touch'?on('touch',{}):on('set_status',{status:ans})];
+  return [on('set_owner',{who:ans==='owner_me'?'me':ans==='owner_unknown'?'unknown':(d.name||'').trim()})].concat(when(it.status==='todo'))}
+// 묶음과 순서: 이미 있는 일의 변경, 새 일(근거 첫 문서별, 건수 많은 순, 같으면 먼저 온 순), 담당자 확인, 기록 확인, 마무리 확인, 프로젝트 분류
+function askGroups(asks){
+  var g={change:[],docs:[],owner:[],record:[],classify:[],closing:[]}, byKey=Object.create(null);
+  asks.forEach(function(a){
+    if(a.kind==='classify')g.classify.push(a);
+    else if(a.kind==='closing')g.closing.push(a);
+    else if(a.kind==='owner')g.owner.push(a);
+    else if(a.kind!=='proposal')g.record.push(a);
+    else if(!isNewAsk(a))g.change.push(a);
+    else{
+      var it=askItem(a), e=(it.evidence||[])[0], path=e?e.path.split('#')[0]:'', key=e?'doc:'+path:'src:'+it.source;
+      if(!byKey[key]){byKey[key]={title:e?e.title||path:it.source_label,url:e?e.url:null,list:[]};g.docs.push(byKey[key])}
+      byKey[key].list.push(a)}});
+  g.docs.sort(function(x,y){return y.list.length-x.list.length});
+  return g}
+// reason이 `경로.md: "인용"` 꼴이면 인용만 보인다(한 줄이라 경로가 앞을 차지하지 않게). 인용은 원문이라 날짜를 바꾸지 않는다
+function reasonQuote(r){var m=/^[^\s:][^:]*\.md: "([\s\S]*)"$/.exec(r);return m?'"'+m[1]+'"':dtext(r)}
+function syncAsk(){saveAskPick();askPaint.forEach(function(f){f()})}
+function askLine(a){
+  var it=askItem(a), d=pickOf(a), isNew=isNewAsk(a), numbered=!!it&&a.kind!=='calendar';
+  var items=(a.items||[]).filter(function(x){return IT[x]});
+  var ans=answeredOf(a), pend=pendingAsk(a), lock=it&&lockOf(it), open=askOpen(a);
+  var pchip=ans||pend.length?h('span',{class:'chip pendchip'},'반영 대기'):null;
+  var slug=a.id.replace(/[^A-Za-z0-9_-]/g,'_');
+  var title=numbered?h('a',{href:'#'+it.id,'on:click':function(ev){openItem(it.id,ev)}},h('span',{class:'id'},it.id),h('span',{class:'tt'},it.title)):askTitle(a,it,false);
+  var main=h('div',{class:'askmain'},h('div',{class:'t'},title)), meta=null, q;
+  if(isNew){
+    var now=it.context&&it.context.now;
+    if(now)main.appendChild(h('p',{class:'now',title:now},now));
+  }else{
+    q=askQuestion(a,numbered?it:null);
+    main.appendChild(h('p',{class:'q'},q.text,q.small?h('small',null,' '+q.small):null));
+    if(a.kind==='proposal'&&a.reason)main.appendChild(h('p',{class:'why',title:a.reason},reasonQuote(a.reason)));
+    if(items.length>1)main.appendChild(h('p',{class:'askrel'},'관련: ',itemLinks(items.slice(1),true)));
+  }
+  var under=[];
+  if(isNew){
+    var tag=h('span',{class:'chip'}), who=h('span',{'data-meta':'owner'}), when=h('span',{'data-meta':'due'}), imp=h('span',{'data-meta':'importance'}), ttl=h('span',{'data-meta':'title'});
+    var pid='more-'+slug;
+    var more=open?h('button',{type:'button',class:'askmore','data-more':'1','data-fk':a.id+':more','aria-expanded':d.open?'true':'false','aria-controls':d.open?pid:null,'on:click':function(){d.open=!d.open;render()}},'담당자, 중요도, 제목'):null;
+    meta=h('div',{class:'askmeta'},tag,h('span',{'data-meta':'work'},workName(it.work)),who,when,imp,ttl,more);
+    main.appendChild(meta);
+    askPaint.push(function(){
+      var set=function(el,text){el.textContent=text;el.hidden=!text};
+      var stop=open&&(d.ans==='waiting'||d.ans==='hold');
+      tag.className='chip'+(stop?' '+STATUS_CLASS[d.ans]:'');
+      set(tag,stop?STATUS_LABEL[d.ans]+(d.ans==='waiting'&&d.wait&&d.wait.reason?': '+waitLabel(d.wait.reason):''):'');
+      var o=it.owner, inferred=o.basis==='inferred', merge=open&&d.ans==='merge', picks=open&&!merge;  // 합치기는 이 줄에서 선택한 값을 보내지 않는다
+      set(who,picks&&inferred&&d.own?(d.own==='other'?'상대'+(ownWho(d)?': '+ownWho(d):''):d.own==='me'?'나':'모름'):inferred?'담당자 확인':o.who==='me'?'나':o.who==='unknown'?'모름':o.who);
+      var day=merge?null:open&&d.ans&&d.ans!=='done'&&d.ans!=='no'&&validDay(d.due)?d.due:it.due?it.due.date:null;
+      set(when,day?'기한 '+dfmt(day):'');
+      set(imp,picks&&d.imp&&d.imp!==impOf(it).level?'중요도 '+IMP_LABEL[d.imp]:'');
+      var t=picks?newTitle(d,it):'';
+      set(ttl,t?'제목 변경: '+clipText(t,30):'');
+    });
+  }
+  var side;
+  if(ans)side=h('div',{class:'askanswered'},h('p',{class:'answered',role:'status'},answeredText(a,it,ans)),pchip);
+  else{
+    var btns=askActs(a).map(function(o){
+      return h('button',{type:'button','data-pick':o[1],'data-fk':a.id+':'+o[1],'aria-pressed':'false',disabled:busy||!open||null,'on:click':function(){
+        d.ans=d.ans===o[1]?null:o[1];d.bulk=false;render()}},o[0])});
+    side=h('div',{class:'btns askans'+(a.kind==='owner'?' ownask':''),role:'group','aria-label':(numbered?it.id:askTitle(a,it,false))+' 답'},btns);
+    askPaint.push(function(){btns.forEach(function(b){b.setAttribute('aria-pressed',open&&d.ans===b.getAttribute('data-pick')?'true':'false')})});
+    if(pchip&&meta)meta.appendChild(pchip);else if(pchip)main.appendChild(h('div',null,pchip));
+  }
+  if(open&&a.kind==='owner'&&d.ans==='owner_other'){
+    var name=h('input',{type:'text',maxlength:MAX_NAME,'aria-label':'담당자 이름',placeholder:'담당자 이름',value:d.name||'','data-prop-owner':'1'});
+    name.addEventListener('input',function(){d.name=name.value;syncAsk()});
+    under.push(h('div',{class:'askunder inl'},name))}
+  if(open&&a.kind==='owner')under.push(h('div',{class:'askunder'},dueFold(it,'due-board-'+slug,d,!!d.dueOpen,
+    function(){d.dueOpen=!d.dueOpen;if(!d.dueOpen){delete d.due;delete d.start;delete d.cal}render()},  // 다시 접으면 선택한 날짜를 버린다
+    '선택한 날짜는 보내기를 누를 때 답과 함께 보냅니다. 선택하지 않으면 답만 보냅니다',syncAsk,it.status==='todo')));
+  if(open&&isNew){  // 새 일 줄은 남는 답(할 일, 진행 중, 대기, 보류)을 선택하면 줄 바로 아래에 날짜 버튼이 나온다. 제목이나 상대 이름을 입력해 답이 선택될 때도 다시 그리지 않고 넣는다
+    var slot=h('div',{class:'askunder'}), slotAs=null;
+    slot.hidden=true;
+    askPaint.push(function(){
+      var as=d.ans&&d.ans!=='no'&&d.ans!=='done'&&d.ans!=='merge'?(d.ans==='todo'?'todo':'open'):null;
+      if(as===slotAs)return;
+      slotAs=as;slot.textContent='';slot.hidden=!as;
+      if(as)slot.appendChild(whenBox(it,d,{todo:as==='todo',changed:syncAsk}))});
+    under.push(slot)}
+  if(open&&isNew&&d.open){
+    var status=h('div',{class:'ownrow strow','data-prop':'status'},h('span',{class:'ownlab'},'상태:'),h('div',{class:'btns ownask'},['waiting','hold'].map(function(st){
+      var b=pickBtn(STATUS_LABEL[st],d.ans===st,function(){
+        d.ans=d.ans===st?null:st;d.bulk=false;
+        if(d.ans==='waiting'&&!d.wait)d.wait={status:'waiting',reason:null,onText:'',text:''};
+        render()});
+      b.setAttribute('data-pick',st);b.setAttribute('data-fk',a.id+':'+st);return b})));
+    var rel=relatedRows(it,items);
+    under.push(h('div',{class:'askunder pickset',id:'more-'+slug},
+      it.owner.basis==='inferred'?ownerRow(d,function(){if(d.own)autoTodo(d);render()},function(){autoTodo(d);syncAsk()}):null,
+      status,
+      d.ans==='waiting'&&d.wait?h('div',{class:'stwait'},waitRows(it,d.wait)):null,
+      importanceRow(it,d,function(){autoTodo(d);render()}),
+      titleFold(it,'ttl-board-'+slug,d.title||null,function(){d.title=d.title?null:{text:it.title,from:it.title,focus:true};render()},
+        '변경한 제목은 보내기를 누를 때 답과 함께 보냅니다. 비우거나 그대로면 답만 보냅니다'),
+      rel.length?h('div',{class:'dest'},rel):null))}
+  if(lock){side.setAttribute('data-locked','1');side.setAttribute('inert','')}  // 제목은 잠그지 않는다(상세는 열린다)
+  var mid=open&&isNew&&it.similar&&IT[it.similar.other]?simBox(a,it,d):a.kind==='freed'&&it&&a.prior?linkBox('before',a.prior,'선행이 끝나 시작할 수 있음',null):null;
+  var line=h('div',{class:'ask askline'+(lock?' dimmed':'')+(mid?' haslnk':''),'data-ask':a.id},main,mid,side,under);
+  line.addEventListener('input',function(ev){
+    if(ev.target.hasAttribute('data-title')&&newTitle(d,it))autoTodo(d);
+    syncAsk()});
+  line.addEventListener('change',syncAsk);  // 선행 목록은 change에서 값을 적는다
+  line.addEventListener('keydown',function(ev){  // 제목 입력 칸의 Esc는 상세 카드처럼 고친 값을 버리고 칸을 닫는다
+    if(ev.key==='Escape'&&ev.target.hasAttribute('data-title')){ev.stopPropagation();d.title=null;render()}});
+  return line}
+// '나머지 아님': 그 문서 묶음에서 선택하지 않은 줄만 아님으로 표시한다(보내지 않는다). 다시 누르면 이 단추가 표시한 줄만 해제한다
+function askBulk(list){
+  var b=h('button',{type:'button',class:'askbulk','data-bulk':'1','data-fk':'bulk:'+list[0].id,'on:click':function(){
+    var open=list.filter(askOpen), marked=open.filter(function(a){var d=pickOf(a);return d.bulk&&d.ans==='no'});
+    if(marked.length)marked.forEach(function(a){var d=pickOf(a);d.ans=null;d.bulk=false});
+    else open.forEach(function(a){var d=pickOf(a);if(!d.ans){d.ans='no';d.bulk=true}});
+    render()}});
+  askPaint.push(function(){
+    var open=list.filter(askOpen), marked=open.some(function(a){var d=pickOf(a);return d.bulk&&d.ans==='no'});
+    var picked=open.filter(function(a){return pickOf(a).ans}).length;
+    b.textContent=marked?'나머지 아님 취소':picked?'나머지 아님':'모두 아님';
+    b.disabled=busy||(!marked&&picked===open.length)});
+  return b}
+function askGroup(key,title,sub,list,extra){
+  return h('section',{class:'askgrp','data-askgrp':key},
+    h('h3',{class:'askgh'},title,h('span',{class:'gn'},list.length+'건'),sub?h('span',{class:'gd'},sub):null,extra||null),
+    list.map(askLine))}
+function askBar(asks){
+  var sel=h('span',{'data-bar':'sel',role:'status'}), del=h('span',{class:'bardel','data-bar':'del'}), why=h('span',{class:'barwhy','data-bar':'why'});
+  var text=h('div',{class:'bartx'},sel), go=h('button',{type:'button',class:'pri','data-bar':'send','data-fk':'bar:send','on:click':sendAsks});
+  var place=function(el,on){if(on)text.appendChild(el);else if(el.parentNode)el.parentNode.removeChild(el)};
+  askPaint.push(function(){
+    var open=asks.filter(askOpen), picked=open.filter(function(a){return pickOf(a).ans});
+    var rest=asks.filter(function(a){return !answeredOf(a)}).length-picked.length;
+    var drop=picked.filter(function(a){return isNewAsk(a)&&pickOf(a).ans==='no'}).length;
+    var missing=[];picked.forEach(function(a){var b=askBlock(a);if(b)missing.push((askItem(a)?askItem(a).id+' ':'')+b)});
+    sel.textContent=askRun?'보내는 중 '+askRun.n+'/'+askRun.total:'선택 '+picked.length+'건, 미선택 '+rest+'건은 그대로 남습니다';
+    del.textContent='아님 '+drop+'건은 지우고 다시 제안하지 않습니다';
+    why.textContent=missing.length?'입력해야 보낼 수 있습니다: '+missing.join(', '):askFail||'';
+    place(del,!askRun&&drop>0);place(why,!askRun&&!!why.textContent);
+    go.textContent=(askRun?askRun.total:picked.length)+'건 보내기';
+    go.disabled=busy||!picked.length||missing.length>0});
+  return h('div',{class:'askbar'},text,h('div',{class:'btns'},go))}
+// ---- 마무리 확인(2026-12-23 사용자 확정): 완료 기록이 없는 일에 메시지나 기록 없음을 남긴다. 찾은 기록은 접어 두고 틀리면 기록 아님 ----
+var foundOpen=false;  // `완료 기록을 찾은 일`의 펼침. 다시 그려도 지킨다
+function closeFound(){return (S.close_found||[]).filter(function(x){return IT[x.item]})}
+function closeLine(a){
+  var it=askItem(a), d=pickOf(a), e=(it.evidence||[])[0], nx=it.context&&it.context.next;
+  var ans=answeredOf(a), lock=lockOf(it), off=busy||!!lock||null;
+  var pchip=ans||pendingAsk(a).length?h('span',{class:'chip pendchip'},'반영 대기'):null;
+  var from='출처: '+(e?e.title||e.path:it.source_label);
+  var meta=h('div',{class:'askmeta'},h('span',null,'완료 '+dfmt(String(it.closed_at).slice(0,10))),h('span',null,workName(it.work)),h('span',{class:'clsrc',title:from},from),ans?null:pchip);
+  var main=h('div',{class:'askmain'},
+    h('div',{class:'t'},h('a',{href:'#'+it.id,'on:click':function(ev){openItem(it.id,ev)}},h('span',{class:'id'},it.id),h('span',{class:'tt'},it.title))),
+    nx?h('p',{class:'now',title:nx},'다음 행동: '+nx):null,meta);
+  var side;
+  if(ans)side=h('div',{class:'askanswered'},h('p',{class:'answered',role:'status'},answeredText(a,it,ans)),pchip);
+  else{
+    var inp=h('input',{type:'text',class:'clres',maxlength:MAX_NOTE,'aria-label':it.id+' 완료 기록 메시지',placeholder:'완료 기록 메시지',value:d.result||'',disabled:off});
+    var none=h('button',{type:'button','data-pick':'none','data-fk':a.id+':none','aria-pressed':'false',disabled:off,'on:click':function(){d.ans=d.ans==='none'?null:'none';if(d.ans)d.result='';render()}},'기록 없음');
+    inp.addEventListener('input',function(){d.result=inp.value;d.ans=inp.value.trim()?'result':null;syncAsk()});
+    askPaint.push(function(){none.setAttribute('aria-pressed',d.ans==='none'?'true':'false')});
+    side=h('div',{class:'clans btns'},inp,none)}
+  if(lock){side.setAttribute('data-locked','1');side.setAttribute('inert','')}
+  return h('div',{class:'ask askline clline'+(lock?' dimmed':''),'data-ask':a.id},main,side)}
+// 상세의 마무리 확인 카드: 다른 카드 답처럼 누르면 바로 보낸다
+function closeForm(a,it){
+  var d=drawerDraft(a);
+  var reply=function(args){send({op:'close_check',item:it.id,args:args},it.title)};
+  var note=function(){var n=(d.result||'').trim();if(n)reply({answer:'note',note:n})};
+  var inp=h('input',{type:'text',class:'clres',maxlength:MAX_NOTE,'aria-label':it.id+' 완료 기록 메시지',placeholder:'완료 기록 메시지',value:d.result||'',disabled:busy||null});
+  var go=keepFocus(btn('보내기',note,'pri',!(d.result||'').trim()));
+  inp.addEventListener('input',function(){d.result=inp.value;go.disabled=busy||!inp.value.trim()});
+  inp.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();d.result=inp.value;note()}});
+  return h('div',{class:'btns clform'},inp,btn('기록 없음',function(){reply({answer:'none'})}),go)}
+function closeGroup(list){
+  var found=closeFound(), more=null;
+  if(found.length){
+    more=h('details',{class:'clfound',open:foundOpen?true:null},h('summary',null,'완료 기록을 찾은 일 '+found.length+'건'),found.map(function(x){
+      var it=IT[x.item];
+      var no=btn('기록 아님',function(){send({op:'close_check',item:it.id,args:{answer:'not_found'}},it.title)},'',!!(pendOp(it,['close_check','set_status'])||lockOf(it)));
+      no.setAttribute('data-notfound',it.id);
+      return h('div',{class:'clf'},h('div',{class:'clft'},h('b',null,pinLink(it.id,true)),' '+it.title,h('p',null,'"'+x.quote+'"'),h('span',{class:'clfs'},x.from)),h('div',{class:'btns'},no))}));
+    more.addEventListener('toggle',function(){foundOpen=more.open})}
+  return h('section',{class:'askgrp','data-askgrp':'closing'},
+    h('h3',{class:'askgh'},h('span',{class:'gt'},'마무리 확인'),h('span',{class:'gn'},list.length+'건'),h('span',{class:'gd'},'완료 기록이 없는 일'+(SOURCES.indexOf('hermes')>=0?', 월수금':''))),
+    list.map(closeLine),more)}
+function askBoard(asks){
+  askPaint=[];
+  var g=askGroups(asks), label=function(t){return h('span',{class:'gt'},t)};
+  var board=h('div',{class:'askboard'},
+    g.change.length?askGroup('change',label('상태 변경'),'이미 있는 일',g.change):null,
+    g.docs.map(function(doc){return askGroup('new',doc.url?h('a',{class:'gt',href:doc.url},doc.title):label(doc.title),'새 일',doc.list,doc.list.length>1?askBulk(doc.list):null)}),
+    g.owner.length?askGroup('owner',label('담당자 확인'),null,g.owner):null,
+    g.record.length?askGroup('record',label('기록 확인'),null,g.record):null,
+    g.closing.length||closeFound().length?closeGroup(g.closing):null,
+    g.classify.length?h('section',{class:'askcls','data-askgrp':'classify'},
+      h('h3',{class:'askgh'},label('프로젝트 분류'),h('span',{class:'gn'},g.classify.length+'건')),
+      h('div',{class:'cards'},g.classify.map(function(a){return askCard(a,'today')}))):null,
+    askRun||askFail||asks.some(askOpen)?askBar(asks):null);
+  askPaint.forEach(function(f){f()});saveAskPick();
+  return board}
+// 질문마다 차례로 보낸다(동시에 보내면 Worker의 recent 갱신이 겹쳐 id가 빠진다). 한 질문이 실패하면 그 질문의 뒤 요청만 멈추고 다음 질문으로 간다.
+// 답(첫 요청)이 실패한 줄은 선택이 남는다. 화면 새로 읽기는 끝에 한 번이다
+var ASK_AFTER_WORD={set_owner:'담당자를',set_status:'상태를',set_importance:'중요도를',set_due:'기한을',set_start:'시작을',set_title:'제목을',add_relation:'연결을'};
+function sendAsks(){
+  if(busy)return;
+  var picked=S.asks.filter(function(a){return askOpen(a)&&pickOf(a).ans});
+  if(!picked.length||picked.some(askBlock))return;
+  var order=[].map.call(document.querySelectorAll('#view .askline'),function(e){return e.getAttribute('data-ask')});  // 화면 순서
+  picked.sort(function(x,y){return order.indexOf(x.id)-order.indexOf(y.id)});
+  var jobs=picked.map(function(a){var it=askItem(a);return {id:a.id,name:it?it.id:askTitle(a,null,false),reqs:askReqs(a)}});
+  var failed=[], partial=[];
+  busy=true;actionError=null;askFail=null;askRun={n:1,total:jobs.length};render();
+  jobs.reduce(function(chain,job,k){return chain.then(function(){
+    askRun.n=k+1;render();
+    var sent=0;
+    return job.reqs.reduce(function(p,r){return p.then(function(){
+      return post(r.body).then(function(res){remember(r.body,res,r.note);if(!sent++){dropPick(job.id);saveAskPick()}},
+        function(e){(sent?partial:failed).push({name:job.name,op:r.body.op,message:e.message});throw e})})},Promise.resolve())
+      .then(null,function(){/* 실패는 위에서 모았다. 다음 질문으로 간다 */})})},Promise.resolve())
+  .then(function(){
+    var out=[];
+    if(failed.length)out.push(failed.length+'건을 보내지 못했습니다('+failed.map(function(f){return f.name}).join(', ')+'): '+failed.map(function(f){return f.message}).filter(function(m,k,all){return all.indexOf(m)===k}).join(', '));
+    partial.forEach(function(f){out.push(f.name+' 답은 보냈지만 '+ASK_AFTER_WORD[f.op]+' 보내지 못했습니다: '+f.message)});
+    askFail=out.join('. ')||null;actionError=askFail;askRun=null;busy=false;render();refresh()})}
 function seenSent(id){
   if(seenHold[id])return true;
   return pending().some(function(c){return c.op==='mark_seen'&&c.args&&Array.isArray(c.args.items)&&c.args.items.indexOf(id)>=0})}
@@ -1567,8 +1952,8 @@ function vToday(){
     h('div',{class:'cards'},fresh.map(function(i){return cardItem(i)})),
     {hot:true,action:h('button',{type:'button',class:'sec-act','data-seen-all':'1','on:click':function(){sendSeen(fresh.map(function(i){return i.id}))}},'모두 확인')}));
   // 확인이 필요한 일은 프로젝트와 담당으로 거르지 않는다(걸렀으면 제목 옆에 알려 준다)
-  out.push(foldSec('ask','sec-ask','확인이 필요한 일',S.asks.length,'새 일, 관계, 담당 추정, 10일 넘게 기록이 없는 일과 선행 완료로 대기가 풀린 일. 답해야 반영됩니다',
-    S.asks.length?h('div',{class:'cards'},S.asks.map(function(a){return askCard(a,'today')})):h('div',{class:'empty'},'확인할 것이 없습니다.'),
+  out.push(foldSec('ask','sec-ask','확인이 필요한 일',S.asks.length,'이미 있는 일의 변경, 문서별 새 일, 담당자와 기록 확인'+(S.close_found?', 마무리 확인':'')+' 순. 선택한 뒤 보내기를 눌러야 반영됩니다',
+    S.asks.length||closeFound().length?askBoard(S.asks):h('div',{class:'empty'},'확인할 것이 없습니다.'),
     {hot:true,extra:cur==='all'&&ownerCur==='all'?null:h('small',{class:'allproj'},cur!=='all'&&ownerCur!=='all'?'모든 프로젝트와 담당자':cur!=='all'?'모든 프로젝트':'모든 담당자')}));
   out.push(foldSec('late','sec-late','기한 지남',late.length,'기한이 지났는데 완료하지 않은 일',
     late.length?h('div',{class:'cards'},late.map(function(i){return cardItem(i)})):h('div',{class:'empty'},'없습니다.')));
@@ -2204,11 +2589,25 @@ function pcHeat(its){
     svg.appendChild(g)})(k)}
   return pcCard('heat','완료 달력','최근 4주 동안 날마다 끝낸 일의 수, 진할수록 많이 끝낸 날',total,h('div',{class:'tl-wrap'},svg),phone?'칸을 누르면 그날 끝낸 일이 나옵니다.':'칸에 마우스를 올리면 그날 끝낸 일이 나옵니다.')}
 
+// 주별 마무리 현황: 상태 파일의 close_weeks [주 시작 일요일, 완료 기록 있음, 기록 없음, 미확인]. 전체 집계라 프로젝트 하나를 선택한 화면에는 넣지 않는다
+function pcClose(){
+  var ws=S.close_weeks, W=pcW(), L=64, R=44, rh=30, H=ws.length*(rh+8)+4, tot=0;
+  var mx=Math.max.apply(null,ws.map(function(w){return w[1]+w[2]+w[3]}).concat(1));  // 다섯 주가 모두 0건이어도 나눌 수 있게
+  var svg=sv('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',class:'pintl',role:'group','aria-label':'주별 마무리'});
+  ws.forEach(function(w,r){var x=L, y=r*(rh+8), n=w[1]+w[2]+w[3];tot+=n;
+    svg.appendChild(sv('text',{x:L-8,y:y+rh/2+4,'text-anchor':'end',class:'tl-ax'},dfmt(w[0],true)+' 주'));
+    [['cl-a',w[1]],['cl-b',w[2]],['cl-c',w[3]]].forEach(function(s){if(!s[1])return;var bw=(W-L-R)*s[1]/mx;
+      svg.appendChild(sv('rect',{x:x+1,y:y+1,width:Math.max(1,bw-3),height:rh-2,rx:4,class:s[0]}));svg.appendChild(sv('text',{x:x+bw/2,y:y+rh/2+5,'text-anchor':'middle',class:'mk-cell'},String(s[1])));x+=bw});
+    svg.appendChild(sv('text',{x:x+6,y:y+rh/2+4,class:'tl-ax'},n+'건'))});
+  var c=pcCard('close','마무리 현황','주별로 끝난 일에 완료 기록이 남았는지',ws.length,[h('div',{class:'tl-wrap'},svg),h('div',{class:'cllg'},[['cl-a','완료 기록 있음'],['cl-b','기록 없음'],['cl-c','미확인']].map(function(x){return h('span',null,h('i',{class:x[0]}),x[1])}))],null);
+  c.card.setAttribute('data-n',String(tot));  // 0건이어도 다섯 주를 그린다(pcCard는 0이면 비었다는 글만 둔다)
+  return c}
+
 // 차트 쪽 본문: 보기 탭에서 고른 절 하나(일정, 진척, 정체). 일정은 일정표 전체 폭과 두 칸 카드 둘, 진척과 정체는 카드마다 한 줄(3차 사용자)
 var PC_SECS=[['ahead','일정','열린 일의 시작과 기한(예정 포함)'],['flow','진척','최근 몇 주 동안 쌓이고 끝낸 일'],['now','정체','열린 일이 얼마나 머물렀고, 기한과 중요도로 어떻게 나뉘는지']];
 function vWorksChart(cur,only){
   var its=S.items.filter(function(i){return cur==='all'||i.work===cur}),ws=cur==='all'?worksView():[WORK[cur]];
-  var mk={ahead:function(){return [[pcTimeline(ws,its)],[pcCal(its),pcWorkload(its)]]},flow:function(){return [[pcBurnup(cur,its),pcHeat(its)],[]]},now:function(){return [[pcAging(its),pcQuad(its)],[]]}};
+  var mk={ahead:function(){return [[pcTimeline(ws,its)],[pcCal(its),pcWorkload(its)]]},flow:function(){return [[pcBurnup(cur,its),pcHeat(its)].concat(cur==='all'&&S.close_weeks?[pcClose()]:[]),[]]},now:function(){return [[pcAging(its),pcQuad(its)],[]]}};
   var s=PC_SECS.filter(function(x){return x[0]===only})[0]||PC_SECS[0],p=mk[s[0]]();
   return h('div',{class:'pc-all','data-wv-body':s[0]},h('p',{class:'pc-sub'},s[2]),pcSec(s[0],p[0],p[1]))}
 
@@ -2255,10 +2654,12 @@ function vWorksOne(w){
   var bar=sv('svg',{class:'pj-bar',viewBox:'0 0 100 10',preserveAspectRatio:'none',role:'img','aria-label':STATUSES.map(function(s){return STATUS_LABEL[s]+' '+c[s]+'건'}).join(', ')});
   segs.forEach(function(s){var w=c[s]/its.length*bw;bar.appendChild(sv('rect',{x:bx,y:0,width:w,height:10,fill:col[STATUS_COLOR[s]]}));bx+=w+GAP});
   var lg=h('div',{class:'pj-lg'},STATUSES.filter(function(s){return c[s]}).map(function(s){return h('span',{class:'chip '+STATUS_CLASS[s]},STATUS_LABEL[s]+' '+c[s])}));
-  var VIA={web:'Pin',command:'Pin',reminders:'미리알림',extract:'위키',judge:'Hermes',reaction:'Hermes'};
+  var VIA={web:'Pin',command:'Pin',reminders:'미리알림',extract:'위키',judge:'Hermes',reaction:'Hermes',close:'위키'};
+  // 상태 파일의 최근 변경에는 요청 args가 없어, 마무리 확인의 답은 적용기가 남긴 문장 그대로로 가른다
+  var CLOSE_WORD={'완료 기록 메시지를 남김':'완료 기록 메시지 남김','같은 완료 기록 메시지입니다':'완료 기록 메시지 남김','기록 없음':'기록 없음','이미 기록 없음입니다':'기록 없음','기록 아님: 다시 묻습니다':'기록 아님','찾은 기록이 없습니다':'기록 아님'};
   function actText(r){var i=IT[r.item];
     switch(r.op){case 'add':return '새 일';case 'set_due':return '기한 '+(i&&i.due?dfmt(i.due.date):'변경');case 'set_status':return '상태 '+(i?i.status_label:'변경');
-      case 'set_owner':return '담당자 변경';case 'accept':return '제안 맞음';case 'update_ai':return '위키 근거 갱신';case 'set_title':return '제목 변경';case 'set_importance':return '중요도 변경';case 'set_work':return '프로젝트 변경';case 'enrich':return '글 정리';case 'delete':return '삭제';case 'confirm_write':return '미리알림 쓰기 확인';case 'confirm_relation':return '관계 확인';case 'add_relation':return '관계 더하기';case 'remove_relation':return '관계 끊기';case 'set_start':return '시작 '+(r.args&&r.args.date?dfmt(r.args.date):'변경');case 'touch':return '기록';case 'open_thread':return 'Hermes 대화 열기';default:return '변경'}}  // 화면 글이 없는 동작은 '변경'(내부 이름을 그대로 보이지 않는다, 2026-11-24)
+      case 'set_owner':return '담당자 변경';case 'accept':return '제안 맞음';case 'update_ai':return '위키 근거 갱신';case 'set_title':return '제목 변경';case 'set_importance':return '중요도 변경';case 'set_work':return '프로젝트 변경';case 'enrich':return '글 정리';case 'delete':return '삭제';case 'confirm_write':return '미리알림 쓰기 확인';case 'confirm_relation':return '관계 확인';case 'add_relation':return '관계 더하기';case 'remove_relation':return '관계 끊기';case 'set_start':return '시작 '+(r.args&&r.args.date?dfmt(r.args.date):'변경');case 'touch':return '기록';case 'open_thread':return 'Hermes 대화 열기';case 'close_check':return CLOSE_WORD[r.message]||'변경';case 'close_mark':return '완료 기록 확인';default:return '변경'}}  // 화면 글이 없는 동작은 '변경'(내부 이름을 그대로 보이지 않는다, 2026-11-24)
   var feed=h('div',{class:'cf-card'},h('h3',{class:'cf-card-title'},'최근 변경'),
     acts.length?h('div',{class:'pj-feed'},acts.map(function(r){
       return h('button',{type:'button',class:'pj-act','data-item':r.item,'on:click':function(ev){openItem(r.item,ev)}},
@@ -2326,7 +2727,7 @@ function setMapKind(kind){
   try{sessionStorage.setItem(MAP_KINDS_KEY,JSON.stringify(mapKinds))}catch(e){/* 못 저장해도 화면은 동작한다 */}
   if(!mapKinds.length)mapKinds=['before'];
   render()}
-// 지도와 목록의 관계 이름: 지도 화면은 `관련`이 아니라 `연관`을 쓴다(읽기 영역 relDrawer와 카드 아래 relChip은 그대로)
+// 지도와 목록의 관계 이름: 지도 화면과 연결 칸(linkBox)은 `관련`이 아니라 `연관`을 쓴다(읽기 영역 relDrawer는 그대로)
 function mapWord(label){return label==='후행'?'선행':label==='관련'?'연관':label==='같은 문서'?'문서':label}
 var MAP_WORK_KEY='pin.map.work', MAP_OWNER_KEY='pin.map.owner';
 function readMapWork(){return readStored(MAP_WORK_KEY,function(){return true})}
@@ -2594,56 +2995,147 @@ function newWorkBox(i,mk){
   if(mk.focus){mk.focus=false;setTimeout(function(){if(document.body.contains(input))input.focus()},0)}
   return h('div',{class:'newbox mt8'},h('span',{class:'hint'},'이름이 같은 프로젝트가 있으면 새로 만들지 않고 그 프로젝트로 변경합니다'),input,desc,
     h('div',{class:'nrow'},make,keepFocus(btn('취소',function(){wkNew=null;render()}))))}
-// ---- 기한 정하기 ----
-// 상세 서랍의 기한 상자(날짜 입력과 정하기, 없음)와 확인 카드의 `기한 정하기` 접힌 줄이 같은 날짜 입력과 빠른 선택을 쓴다.
-// 서랍은 set_due를 바로 보내고, 카드는 답(맞음, 상태, 담당)을 먼저 보낸 뒤 set_due를 이어 보낸다. 사람이 정한 기한이라 basis는 사람이다.
+// ---- 기한과 시작 ----
+// 날짜 버튼 줄(whenBox)은 오늘 탭 새 일 줄, 담당자 확인 줄, 확인 카드의 `기한 정하기`, 상세 기한 상자가 같이 쓴다.
+// 상세 서랍은 정하기로 바로 보내고, 확인 줄과 카드는 답(맞음, 상태, 담당) 뒤에 set_due, set_start를 이어 보낸다. 사람이 정한 기한이라 basis는 사람이다.
 // 날짜 계산은 모두 브라우저 현지 날짜다(UTC로 바꾸지 않는다).
-var DUE_BASIS='사람';
+// 선택 st: due(''면 그대로), start(''면 그대로, 'now' 바로, 'auto' 자동, 날짜), cal(날짜 입력이 열린 줄 'due'|'start').
+var DUE_BASIS='사람', dueDraft=null;  // dueDraft: 상세 기한 상자의 선택
 function pad2(n){return ('0'+n).slice(-2)}
 function ymd(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
 function plusDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
-// 이번 주 금요일은 오늘이 금요일이면 오늘, 아니면 앞으로 처음 오는 금요일이다(주말에도 지난 날짜를 내지 않는다). 다음 주 금요일은 그 7일 뒤다
-function quickDues(now){
-  var t=new Date(now.getFullYear(),now.getMonth(),now.getDate()), toFri=(5-t.getDay()+7)%7;
-  return [['없음','','없음'],['오늘',ymd(t),'오늘'],['이번 주 금요일',ymd(plusDays(t,toFri)),'이번 금'],['다음 주 금요일',ymd(plusDays(t,toFri+7)),'다음 금'],['2주 뒤',ymd(plusDays(t,14)),'2주 뒤']]}  // 셋째는 640px 미만에서 쓰는 짧은 이름(다섯 단추를 한 줄에)
+function addDays(s,n){return ymd(plusDays(new Date(s+'T00:00:00'),n))}
 function validDay(v){
   if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
   var d=new Date(v+'T00:00:00Z');return !isNaN(d.getTime())&&d.toISOString().slice(0,10)===v}
+// 쉬는 날: 주말과 상태 파일의 off_days(평일 공휴일). 기한은 직전 평일(오늘보다 앞으로는 가지 않는다), 시작은 다음 평일로 옮긴다
+function offDay(s){var k=utcOf(s).getUTCDay();return k===0||k===6||(S.off_days||[]).indexOf(s)>=0}
+function workBack(s,today){while(s>today&&offDay(s))s=addDays(s,-1);return s}
+function workFwd(s){while(offDay(s))s=addDays(s,1);return s}
 function dueWord(a){a=a||{};return a.clear?'기한 삭제':'기한 '+dfmt(a.date)+'로'}
+function startWord(a){a=a||{};return a.clear?'시작 자동으로':'시작 '+dfmt(a.date)+'로'}
 function dueOn(key){return dueFlow&&dueFlow.key===key?dueFlow:null}
 function dueAsk(a){return a.kind==='owner'||(a.kind==='proposal'&&a.proposal_kind==='new_item')}
-// 확인 카드에서 고른 기한을 답 다음에 보낼 set_due로 만든다. 고르지 않았으면 null이라 답만 나간다
-function dueAfter(it,kind,scope,askId){
-  var f=dueFlow;
-  if(!f||f.item!==it.id||f.scope!==scope||f.kind!==kind||(askId&&f.ask!==askId)||!validDay(f.date))return null;
-  return {op:'set_due',item:it.id,base_rev:it.rev,args:{date:f.date,basis:DUE_BASIS}}}
-// 빠른 선택 다섯(없음, 오늘, 이번 주 금요일, 다음 주 금요일, 2주 뒤)과 날짜 입력. 입력을 고쳐도 다시 그리지 않고(포커스와 입력 도중의 글자가 지워진다) 선택 표시와 정하기 단추만 갱신한다
-function dueForm(f,i,go){
-  var quick=quickDues(new Date());
-  var box=h('div',{class:'duebox'});
-  // 없음은 날짜가 없는 선택이다. 상세 서랍(go)에서는 기한이 있으면 지우기(set_due clear)이고, 기한이 없으면 이미 선택된 모양이라 누를 수 없다. 확인 카드에서는 기본 선택이며 날짜를 골랐다가 되돌릴 수 있다
-  var none=function(q){return q[1]===''};
-  var isPicked=function(q){return none(q)?(go?!i.due&&!validDay(f.date):!validDay(f.date)):f.date===q[1]};
-  // 서랍에서 기한이 없으면 없음은 이미 선택된 모양이고 누를 수 없다(날짜를 골라 두었으면 그 선택을 비우는 용도로 열린다)
-  var noneOff=function(q){return none(q)&&!!go&&!i.due&&!validDay(f.date)};
-  var row=h('div',{class:'btns',role:'group','aria-label':'기한 빠른 선택'},quick.map(function(q){
-    return h('button',{type:'button',class:(isPicked(q)?'picked ':'')+(q[0].length>4?'qlong':'qshort'),disabled:busy||noneOff(q)||null,'data-day':q[1],'data-short':q[2],title:none(q)?null:dfmt(q[1]),'aria-label':none(q)?'기한 없음':q[0]+' '+dfmt(q[1]),
-      'on:click':function(){
-        if(none(q)&&go&&i.due){go.clear();return}
-        f.date=q[1];input.value=q[1];sync()}},q[0])}));
-  var input=h('input',{type:'date','aria-label':'기한 날짜',value:f.date||'','data-due':'1'});
-  var set=go?keepFocus(btn('정하기',function(){if(validDay(f.date))go.set(f.date)},'pri',!validDay(f.date))):null;
-  function sync(){
-    f.date=input.value;
-    Array.prototype.forEach.call(row.querySelectorAll('button'),function(b,k){b.classList.toggle('picked',isPicked(quick[k]));b.disabled=busy||noneOff(quick[k])});
-    if(set)set.disabled=busy||!validDay(f.date);
-    if(f.onDate)f.onDate()}
-  input.addEventListener('input',sync);input.addEventListener('change',sync);
-  if(go)input.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();f.date=input.value;if(validDay(f.date))go.set(f.date)}});
-  if(f.focus){f.focus=false;setTimeout(function(){if(document.body.contains(input))input.focus()},0)}
-  box.appendChild(row);
-  box.appendChild(h('div',{class:'inl'},input,set));
+function askTodo(a,it){return a.kind==='proposal'?(drawerDraft(a).st||'todo')==='todo':it.status==='todo'}  // 확인 카드의 답을 보낸 뒤 상태가 할 일인가(시작은 할 일에만 있다)
+// 지금 선택으로 계산한 값. due: 선택한 날짜, 없으면 지금 기한. auto: 자동 시작(기한 later_days일 전이 오늘 뒤일 때만). def: 손대지 않은 시작.
+// own: 사람이 선택한 시작(기한보다 늦어지면 없는 것으로 본다). start: 화면에 선택으로 보이는 시작. row: 시작 줄을 그리는가
+function whenCalc(it,st){
+  var t=new Date(), today=ymd(t), m=(8-t.getDay())%7||7;
+  var cur=it.due?it.due.date:'', due=validDay(st.due)?st.due:cur;
+  var a=due?addDays(due,-laterDays()):'', auto=a>today?a:'';
+  var mon1=workFwd(ymd(plusDays(t,m))), mon2=workFwd(ymd(plusDays(t,m+7)));
+  var def=it.start&&it.start<=due?it.start:auto?'auto':'now';
+  var own=st.start||'';if(validDay(own)&&own>due)own='';
+  return {today:today,cur:cur,due:due,auto:auto,mon1:mon1,mon2:mon2,def:def,own:own,start:own==='auto'&&!auto?'now':own||def,row:!!due&&(!!auto||mon1<=due)}}
+// 보낼 요청(기한, 시작 순). 바뀐 것만 낸다
+function whenReqs(it,st,todo){
+  var c=whenCalc(it,st), out=[];
+  var req=function(op,args){return {op:op,item:it.id,base_rev:it.rev,args:args}};
+  if(c.due!==c.cur)out.push(req('set_due',{date:c.due,basis:DUE_BASIS}));
+  if(!todo||!c.row||!c.own)return out;
+  var nowDef=c.def==='now'||(c.def!=='auto'&&c.def<=c.today);  // 손대지 않아도 바로 보이는 일
+  if(c.own==='auto'){if(it.start&&it.start<=c.due)out.push(req('set_start',{clear:true}))}
+  else if(c.own==='now'||c.own<=c.today){if(!nowDef)out.push(req('set_start',{date:c.today}))}
+  else if(c.own!==it.start)out.push(req('set_start',{date:c.own}))
+  return out}
+var W_SHORT={'날짜 선택':'날짜','그다음 주':'그다음'};  // 700px 이하의 짧은 이름
+function wChip(row,key,lab,day,sel,click,opt){
+  opt=opt||{};
+  var far=!!day&&day>addDays(ymd(new Date()),365);
+  return h('button',{type:'button',class:'wchip'+(opt.guess?' g':''),'aria-pressed':sel?'true':'false','aria-label':(row==='due'?'기한 ':'시작 ')+lab+(day?' '+day.replace(/-/g,'/')+' ('+dowOf(day)+')':''),
+    'data-w':key,'data-fw':row+':'+key,'data-day':day||null,disabled:busy||opt.off||null,'on:click':click},
+    h('b',{'data-short':W_SHORT[lab]||null},lab),day?h('span',null,far?day.slice(0,4)+'년':dfmt(day,true)+' '+dowOf(day)):null)}
+// 손을 뗀 뒤(click까지 끝난 뒤)에 부른다. 포커스가 벗어나는 순간 다시 그리면 누르던 단추가 사라져 click이 없어진다
+var pressing=false;
+['pointerdown','pointerup','pointercancel'].forEach(function(t){document.addEventListener(t,function(){pressing=t==='pointerdown'},true)});
+function afterPress(fn){
+  if(!pressing)return void setTimeout(fn,0);
+  var up=function(){document.removeEventListener('pointerup',up,true);document.removeEventListener('pointercancel',up,true);setTimeout(fn,0)};
+  document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true)}
+// opt.todo: 시작 줄을 둘 상태인가. opt.changed: 선택이 바뀔 때 바깥(접힌 줄의 날짜, 보내기 줄, 정하기 단추)을 맞춘다.
+// 선택은 이 상자만 다시 그린다(다른 입력 칸의 글자와 포커스가 남는다). 날짜를 입력하는 도중에는 입력 칸을 다시 만들지 않고 둘레(버튼과 시작 줄)만 맞추며,
+// Enter나 포커스가 벗어날 때 접는다
+function whenBox(it,st,opt){
+  var box=h('div',{class:'when'});
+  function tidy(){  // 기한보다 늦어진 시작은 버리고 오늘까지의 날짜는 바로로 읽는다
+    if(!validDay(st.start))return;
+    var c=whenCalc(it,st);
+    if(st.start>c.due)st.start='';else if(st.start<=c.today)st.start='now'}
+  function paint(){
+    var held=box.contains(document.activeElement)?document.activeElement.getAttribute('data-fw'):null;
+    box.textContent='';add(box,rows());
+    if(held){var b=box.querySelector('[data-fw="'+held+'"]');if(b)b.focus({preventScroll:true})}}
+  function done(){tidy();paint();if(opt.changed)opt.changed()}
+  function live(){  // 날짜 입력 도중: 입력 칸은 그대로 두고 나머지를 지금 값으로 바꾼다
+    var fresh=rows(true), names=fresh.map(function(r){return r.getAttribute('data-wrow')});
+    [].forEach.call(box.querySelectorAll('.whrow'),function(r){if(names.indexOf(r.getAttribute('data-wrow'))<0)box.removeChild(r)});
+    fresh.forEach(function(r){
+      var name=r.getAttribute('data-wrow'), old=box.querySelector('[data-wrow="'+name+'"]');
+      if(!old)return void box.appendChild(r);
+      if(name!==st.cal)return void box.replaceChild(r,old);
+      var chips=old.querySelector('.wchips'), cell=chips.querySelector('.wdate');
+      [].forEach.call(chips.querySelectorAll('.wchip'),function(b){chips.removeChild(b)});
+      [].forEach.call(r.querySelectorAll('.wchip'),function(b){chips.insertBefore(b,cell)})});
+    if(opt.changed)opt.changed()}
+  function pick(fn){return function(){st.cal=null;fn();done()}}
+  function toggleCal(row){return function(){st.cal=st.cal===row?null:row;st.focus=!!st.cal;done()}}
+  function dateCell(row,c){
+    var v=validDay(st[row])?st[row]:row==='due'?c.cur:c.start==='auto'?c.auto:validDay(c.start)?c.start:'';
+    var attrs={type:'date',class:'wdate',value:v,max:row==='start'?c.due:null,'aria-label':row==='due'?'기한 날짜':'시작 날짜','data-fw':row+':date'};
+    attrs[row==='due'?'data-due':'data-start']='1';
+    var n=h('input',attrs);
+    var typed=function(){var x=validDay(n.value)?n.value:'';if(row==='due')st.due=x===c.cur?'':x;else st.start=x;live()};
+    var close=function(){
+      if(st.cal!==row)return;  // 다른 버튼이 이미 접었거나 다른 줄을 열었다
+      st.cal=null;tidy();
+      st.repaint()};  // 그 사이 화면이 다시 그려졌으면 새 상자만 다시 그린다(전체를 다시 그리면 방금 연 입력 칸의 포커스가 사라진다)
+    n.addEventListener('input',typed);n.addEventListener('change',typed);
+    n.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&!ev.isComposing){
+      ev.preventDefault();typed();close();
+      var b=box.querySelector('[data-fw="'+row+':'+row+'-custom"]');if(b)b.focus({preventScroll:true})}});
+    n.addEventListener('blur',function(){afterPress(close)});
+    if(st.focus){st.focus=false;setTimeout(function(){if(document.body.contains(n))n.focus()},0)}
+    return n}
+  function rows(noInput){
+    var c=whenCalc(it,st), today=c.today, t=new Date(), fri=ymd(plusDays(t,(5-t.getDay()+7)%7));
+    var g=!it.due&&it.due_guess&&it.due_guess.date>=today?it.due_guess:null, gd=g?workBack(g.date,today):'';
+    var base=[['today','오늘',today],['week','이번 주',workBack(fri,today)],['next','다음 주',workBack(addDays(fri,7),today)],['two','2주 뒤',workBack(addDays(fri,14),today)]];
+    var days=base.map(function(x){return x[2]});
+    var setDue=function(day){return pick(function(){st.due=st.due===day||day===c.cur?'':day;tidy()})};  // 다시 누르면 해제. 지금 기한은 지우지 않는다(삭제는 상세의 기한 삭제)
+    var chips=base.map(function(x,k){var first=days.indexOf(x[2])===k;  // 앞 버튼과 날짜가 같으면 뒤 버튼을 끈다
+      return wChip('due',x[0],x[1],x[2],first&&c.due===x[2],setDue(x[2]),{off:!first,guess:first&&gd===x[2]})});
+    var other=!!c.due&&days.indexOf(c.due)<0&&c.due!==gd;
+    var cust=wChip('due','due-custom',other?'직접':'날짜 선택',other?c.due:null,other||st.cal==='due',toggleCal('due'));
+    chips.push(cust);
+    if(g&&days.indexOf(gd)<0)chips.push(wChip('due','guess','추정',gd,c.due===gd,setDue(gd),{guess:true}));
+    var row=function(name,lab,kids,note){
+      if(st.cal===name&&!noInput)kids.push(dateCell(name,c));
+      return h('div',{class:'whrow','data-wrow':name},h('span',{class:'wlab'},lab),h('div',{class:'wchips',role:'group','aria-label':lab},kids),
+        st.cal!==name&&note?h('span',{class:'wnote'},note):null)};
+    var out=[row('due','기한',chips,g?'추정: '+g.reason:null)];
+    if(opt.todo&&c.row){
+      var isDay=validDay(c.start), isNow=c.start==='now'||(isDay&&c.start<=today);
+      var setStart=function(v){return pick(function(){st.start=st.start===v?'':v})};
+      var cs=[wChip('start','now','바로',null,isNow,setStart('now'))];
+      [['mon1','다음 주',c.mon1],['mon2','그다음 주',c.mon2]].forEach(function(x){
+        cs.push(wChip('start',x[0],x[1],x[2],c.start===x[2],setStart(x[2]),{off:x[2]>c.due}))});
+      var direct=isDay&&!isNow&&c.start!==c.mon1&&c.start!==c.mon2;
+      cs.push(wChip('start','start-custom',direct?'직접':'날짜 선택',direct?c.start:null,direct||st.cal==='start',toggleCal('start')));
+      if(c.auto)cs.push(wChip('start','auto','자동',c.auto,c.start==='auto',setStart('auto')));
+      var from=c.start==='auto'?c.auto:isDay?c.start:'';
+      out.push(row('start','시작',cs,from>today?dfmt(from,true)+' 전까지 예정으로 둡니다':'지금부터 할 일에 보입니다'))}
+    else if(st.cal==='start')st.cal=null;
+    // 입력 칸이 열려 있는 동안 버튼을 눌러도 입력 칸의 포커스를 옮기지 않는다(벗어남으로 접히며 다시 그려지면 click이 없어진다)
+    if(st.cal)out.forEach(function(r){[].forEach.call(r.querySelectorAll('.wchip'),keepFocus)});
+    return out}
+  st.repaint=function(){paint();if(opt.changed)opt.changed()};  // 이 선택을 그리는 가장 새 상자
+  paint();
   return box}
+// 확인 카드에서 선택한 기한과 시작을 답 다음에 보낼 요청으로 만든다. 펼치지 않았거나 바뀐 것이 없으면 빈 목록이라 답만 나간다
+function dueAfter(it,kind,scope,askId,todo){
+  var f=dueFlow;
+  if(!f||f.item!==it.id||f.scope!==scope||f.kind!==kind||(askId&&f.ask!==askId))return [];
+  return whenReqs(it,f,todo)}
 // Pin 캘린더에 올라가는 기한인가: 설정이 켜져 있고(상태 파일의 calendar_write.enabled), 완료가 아니며, 사람이 정한 기한만 올리는 설정이면 사람이 정한 것이어야 한다
 function onCalendar(i){
   var c=S&&S.calendar_write;
@@ -2665,71 +3157,41 @@ function startValue(i){
   var s=startOf(i);if(!s)return null;var dw=dowOf(s);
   return h('p',{class:'startval','data-startval':i.start?'set':'auto'},h('span',{class:'sv-k'},'시작'),dfmt(s)+(dw?' ('+dw+')':''),
     h('span',{class:'sv-auto'},i.start?'직접 지정':'자동, 기한 '+laterDays()+'일 전'),h('span',{class:'sv-n'},'그 전까지 예정'))}
-var startOpen={};  // 상세 서랍의 '시작 (선택)' 펼침. 항목마다, 기본은 접힘
-// 시작 줄(2026-11-24 사용자): 기한 폼 안에 있고, 할 일이면 기한이 아직 없어도 기한을 고르는 순간 나타난다.
-// 폼에서 고른 기한(f.date)이 있으면 그것을 기준으로 자동 시작을 보여 주고, 기한 정하기를 누를 때 set_due 다음에 set_start를 이어 보낸다(한 번에).
-// f.start: undefined=그대로, 'clear'=자동으로, 'YYYY-MM-DD'=직접 지정. 기한을 바꾸지 않을 때는 시작 줄의 단추가 set_start만 바로 보낸다
-function startRow(i,f){
-  var ps=pendOp(i,['set_start']),open=!!startOpen[i.id];
-  var dueNow=function(){return validDay(f.date)?f.date:i.due?i.due.date:null};
-  var dueChanging=function(){return validDay(f.date)&&(!i.due||f.date!==i.due.date)};
-  var autoOf=function(d){var a=ymd(plusDays(new Date(d+'T00:00:00'),-laterDays()));return a>S.today?a:null};
-  var picked=function(){  // 지금 폼 기준 시작: 직접 고른 값, 자동으로, 기존 start(새 기한보다 늦으면 자동), 자동
-    var d=dueNow();if(!d)return null;
-    if(f.start==='clear')return autoOf(d);
-    if(validDay(f.start))return f.start>S.today?f.start:null;
-    if(i.start&&i.start<=d)return i.start>S.today?i.start:null;
-    return autoOf(d)};
-  var isSet=function(){return validDay(f.start)||(f.start!=='clear'&&!!i.start&&!!dueNow()&&i.start<=dueNow())};
-  var label=function(){var s=picked();return s?(isSet()?dfmt(s)+' 직접 지정':'자동 '+dfmt(s)):'없음, 바로 보임'};
-  var vEl=h('span',{class:'stog-v'},ps?'반영 대기: '+(ps.args.clear?'자동':dfmt(ps.args.date)):label());
-  var head=h('button',{type:'button',class:'stog','aria-expanded':open?'true':'false','data-start-toggle':'1','on:click':function(){startOpen[i.id]=!open;render()}},
-    h('span',{class:'stog-c','aria-hidden':'true'},open?'\u25BE':'\u25B8'),h('span',{class:'stog-k'},'시작 (선택)'),vEl);
-  var row=h('div',{class:'srow',hidden:dueNow()?null:true},head);
-  var inp=null,set=null,now=null,auto=null;
-  var refresh=function(dueMoved){  // 기한을 고를 때마다(다시 그리지 않고) 시작 줄을 맞춘다. 시작 칸의 값은 기한이 바뀔 때만 다시 채운다(입력 중인 값을 덮지 않는다)
-    var d=dueNow();row.hidden=!d;if(ps)return;vEl.textContent=label();
-    if(inp){inp.max=d||'';if(dueMoved&&!validDay(f.start))inp.value=picked()||'';set.disabled=busy||!ok();now.hidden=!picked();auto.hidden=!isSet();set.hidden=dueChanging()}};
-  var prev=f.onDate;f.onDate=function(){if(prev)prev();refresh(true)};
-  if(!open||ps)return row;
-  var ok=function(){var d=dueNow();return !!d&&validDay(inp.value)&&inp.value<=d&&inp.value!==(i.start||'')};
-  var go=function(args){if(dueChanging()){f.start=args.clear?'clear':args.date;refresh();return}send({op:'set_start',item:i.id,base_rev:i.rev,args:args},i.title)};
-  inp=h('input',{type:'date','aria-label':'시작 날짜',value:picked()||'',max:dueNow()||'','data-start':'1'});
-  set=keepFocus(btn('정하기',function(){if(ok())go({date:inp.value})},'pri',!ok()));
-  now=btn('바로 시작',function(){inp.value=S.today;go({date:S.today})});
-  auto=btn('자동으로',function(){go({clear:true})});
-  var sync=function(){if(dueChanging())f.start=validDay(inp.value)?inp.value:undefined;refresh(false)};inp.addEventListener('input',sync);inp.addEventListener('change',sync);
-  row.appendChild(h('div',{class:'inl'},inp,set,now,auto));
-  refresh(false);
-  return row}
-// 기한 정하기에 붙여 보낼 시작: 폼에서 시작을 손댔고 새 기한과 맞을 때만
-function startAfter(i,f,date){
-  if(f.start==='clear')return i.start?{op:'set_start',item:i.id,base_rev:i.rev,args:{clear:true}}:null;
-  if(validDay(f.start)&&f.start<=date&&f.start!==i.start)return {op:'set_start',item:i.id,base_rev:i.rev,args:{date:f.start}};
-  return null}
+// 상세 기한 상자: 기한 없는 열린 일은 날짜 버튼을 펼친 채로, 기한 있는 일과 완료된 일은 `기한 변경`(`기한 정하기`)을 눌러야 나온다.
+// 정하기 한 번에 바뀐 것만 보낸다(기한만, 시작만, 둘 다면 기한 다음 시작). 바뀐 것이 없으면 꺼진다
 function dueBox(i){
-  var key='drawer:'+i.id, pd=pendOp(i,['set_due']), f=!pd?dueOn(key):null;
-  var go={set:function(date){send({op:'set_due',item:i.id,base_rev:i.rev,args:{date:date,basis:DUE_BASIS}},i.title,i.status==='todo'?startAfter(i,f,date):null)},
-    clear:function(){send({op:'set_due',item:i.id,base_rev:i.rev,args:{clear:true}},i.title)}};
-  var form=null;
-  if(f){var sr=i.status==='todo'?startRow(i,f):null;form=h('div',{class:'dform'},dueForm(f,i,go),sr)}
-  return h('div',{class:'stbox','data-box':'due'},boxHead('기한',pd?(pd.args&&pd.args.clear?'없음':dfmt(pd.args.date)):null),dueValue(i),startValue(i),
-    pd?null:h('div',{class:'btns'},btn(i.due?'기한 변경':'기한 정하기',function(){dueFlow=f?null:{key:key,date:'',focus:true};render()},f?'picked':'')),
+  var pd=pendOp(i,['set_due']), ps=pendOp(i,['set_start']), sent=pd||ps;
+  if(!dueDraft||dueDraft.item!==i.id)dueDraft={item:i.id,due:'',start:'',cal:null,open:false};
+  var d=dueDraft, always=!i.due&&i.status!=='done', todo=i.status==='todo', form=null;
+  if(!sent&&(always||d.open)){
+    var go=keepFocus(btn('정하기',function(){var r=whenReqs(i,d,todo);if(r.length)send(r[0],i.title,r.slice(1))},'pri'));
+    var sync=function(){go.disabled=busy||!whenReqs(i,d,todo).length};
+    form=[whenBox(i,d,{todo:todo,changed:sync}),h('div',{class:'btns wgo'},go,i.due?btn('기한 삭제',function(){send({op:'set_due',item:i.id,base_rev:i.rev,args:{clear:true}},i.title)}):null)];
+    sync()}
+  return h('div',{class:'stbox','data-box':'due'},boxHead('기한',pd?(pd.args&&pd.args.clear?'없음':dfmt(pd.args.date)):ps?startWord(ps.args):null),dueValue(i),startValue(i),
+    sent||always?null:h('div',{class:'btns'},btn(i.due?'기한 변경':'기한 정하기',function(){dueDraft={item:i.id,due:'',start:'',cal:null,open:!d.open};render()},d.open?'picked':'')),
     form,
     onCalendar(i)?h('p',{class:'calnote'},'Pin 캘린더에 올라감'):null)}
-// 확인 카드의 접힌 줄. 펼치면 날짜 입력과 빠른 선택만 나오고, 답 단추를 누를 때 고른 날짜가 함께 나간다(비워 두면 답만 나간다)
-function dueRow(a,it,scope){
-  var key='ask:'+scope+':'+a.id, f=dueOn(key), pid='due-'+scope+'-'+a.id.replace(/[^A-Za-z0-9_-]/g,'_');
-  // 접힌 줄 오른쪽 날짜: 고른 날짜가 있으면 그것, 없으면 지금 기한(있을 때). 기한이 있는 일은 `기한 수정하기 11/21`, 없으면 `기한 정하기`
-  var shown=function(){return f&&validDay(f.date)?f.date:it.due?it.due.date:null};
-  var tog=h('button',{type:'button',class:'duetog','aria-expanded':f?'true':'false','aria-controls':pid,
-    'on:click':function(){dueFlow=f?null:{key:key,date:'',item:it.id,scope:scope,kind:a.kind,ask:a.id,focus:true};render()}},
+// 확인 카드와 담당자 확인 줄의 접힌 줄. 펼치면 날짜 버튼 줄이 나오고, 답을 보낼 때 선택한 값이 함께 나간다(선택하지 않으면 답만 나간다)
+// st: 펼친 동안의 선택. changed: 확인 줄의 보내기 줄 맞추기
+function dueFold(it,pid,st,open,onToggle,hint,changed,todo){
+  // 접힌 줄 오른쪽 날짜: 선택한 날짜가 있으면 그것, 없으면 지금 기한(있을 때). 기한이 있는 일은 `기한 변경 11/21`, 없으면 `기한 정하기`
+  var shown=function(){return open&&validDay(st.due)?st.due:it.due?it.due.date:null};
+  var tog=h('button',{type:'button',class:'duetog','aria-expanded':open?'true':'false','aria-controls':pid,'on:click':onToggle},
     it.due?'기한 변경':'기한 정하기',shown()?h('span',{class:'duepick'},dfmt(shown())):null);
   var body=h('div',{id:pid});
-  if(f){body.appendChild(dueForm(f,it,null));body.appendChild(h('p',{class:'hint mt6'},'선택한 날짜는 위 답 단추를 누를 때 함께 보냅니다. 없음이면 답만 보냅니다'))}
-  if(f)f.onDate=function(){var p=tog.querySelector('.duepick'),d=shown();
-    if(d){if(p)p.textContent=dfmt(d);else tog.appendChild(h('span',{class:'duepick'},dfmt(d)))}else if(p)tog.removeChild(p)};
+  if(open){
+    body.appendChild(whenBox(it,st,{todo:todo,changed:function(){
+      var p=tog.querySelector('.duepick'),d=shown();
+      if(d){if(p)p.textContent=dfmt(d);else tog.appendChild(h('span',{class:'duepick'},dfmt(d)))}else if(p)tog.removeChild(p);
+      if(changed)changed()}}));
+    body.appendChild(h('p',{class:'hint mt6'},hint))}
   return h('div',null,tog,body)}
+function dueRow(a,it,scope){
+  var key='ask:'+scope+':'+a.id, f=dueOn(key);
+  return dueFold(it,'due-'+scope+'-'+a.id.replace(/[^A-Za-z0-9_-]/g,'_'),f,!!f,
+    function(){dueFlow=f?null:{key:key,due:'',start:'',cal:null,item:it.id,scope:scope,kind:a.kind,ask:a.id};render()},
+    '선택한 날짜는 위 답 단추를 누를 때 함께 보냅니다. 선택하지 않으면 답만 보냅니다',null,askTodo(a,it))}
 // ---- 제목 고치기 ----
 // 상세 서랍은 제목 옆 `제목 고치기`를 누르면 그 자리에서 입력 칸(지금 제목이 들어 있음)과 고치기, 취소가 나온다. 새 일 제안 카드는 제목 줄 아래 접힌 줄이고, 고친 제목은 맞음이나 상태 단추를 누를 때 답 다음에 set_title로 이어 보낸다.
 // 사람이 고친 제목은 원장에서 잠긴다. 미리알림과 이어진 일은 미리알림 제목도 바뀐다(맥이 쓴다).
@@ -2762,14 +3224,17 @@ function titleHead(i){
       f?null:h('button',{type:'button',class:'ttog','data-title':'open',disabled:pt||lk||busy||null,'on:click':function(){titleFlow={key:key,text:i.title,item:i.id,scope:'drawer',focus:true};render()}},'제목 변경')),
     f?titleForm(f,i,go):null,
     pt?h('div',{class:'dpend'},h('span',{class:'chip pendline',role:'status','data-title':'pending'},'반영 대기: '+clipText(pt.args&&pt.args.title,60))):null)}
-// 새 일 제안 카드의 접힌 줄(기한 정하기와 같은 모양). 펼치면 입력 칸만 나온다
-function titleRow(a,it,scope){
-  var key='ask:'+scope+':'+a.id, f=titleOn(key), pid='ttl-'+scope+'-'+a.id.replace(/[^A-Za-z0-9_-]/g,'_');
-  var tog=h('button',{type:'button',class:'ttltog','aria-expanded':f?'true':'false','aria-controls':pid,'data-title':'ask',
-    'on:click':function(){titleFlow=f?null:{key:key,text:it.title,item:it.id,scope:scope,ask:a.id,focus:true};render()}},'제목 변경');
+// 새 일 제안의 접힌 줄(기한 정하기와 같은 모양). 펼치면 입력 칸만 나온다
+function titleFold(it,pid,f,onToggle,hint){
+  var tog=h('button',{type:'button',class:'ttltog','aria-expanded':f?'true':'false','aria-controls':pid,'data-title':'ask','on:click':onToggle},'제목 변경');
   var body=h('div',{id:pid});
-  if(f){add(body,[titleForm(f,it,null),h('p',{class:'hint mt6'},'변경한 제목은 아래 답 단추를 누를 때 함께 보냅니다. 비우거나 그대로면 답만 보냅니다')])}
+  if(f){add(body,[titleForm(f,it,null),h('p',{class:'hint mt6'},hint)])}
   return h('div',null,tog,body)}
+function titleRow(a,it,scope){
+  var key='ask:'+scope+':'+a.id, f=titleOn(key);
+  return titleFold(it,'ttl-'+scope+'-'+a.id.replace(/[^A-Za-z0-9_-]/g,'_'),f,
+    function(){titleFlow=f?null:{key:key,text:it.title,item:it.id,scope:scope,ask:a.id,focus:true};render()},
+    '변경한 제목은 아래 답 단추를 누를 때 함께 보냅니다. 비우거나 그대로면 답만 보냅니다')}
 // ---- 관계 상자 ----
 // 상세 조작 영역의 `관계` 상자: 이 일에 걸린 관계(선행, 후행, 연관, 중복, 상위, 하위)를 한 줄씩 보이고 끊고(추정 관계는 맞음도), `관계 더하기`로 맺는다.
 // 모두 기존 send() 경로다. 관계 목록이 대상인 요청(add_relation, remove_relation, confirm_relation)은 item만 붙이고 base_rev는 붙이지 않는다. 상위와 하위는 set_parent(항목 rev)다.
@@ -3016,18 +3481,43 @@ function reminderBox(i){
       differs?h('div',{class:'meta'},'Pin 기한 '+dfmt(i.due.date)+', 미리알림 기한 '+(due?dfmt(due.date):'없음')):null):null)]}
 // ---- 삭제(5.1-5.4) ----
 function dependants(i){return S.items.filter(function(x){return x.status==='waiting'&&x.wait&&x.wait.reason==='prior'&&x.wait.on===i.id}).map(function(x){return x.id})}
-// 확인 창 문구: 미리알림과 이어졌으면 미리알림도 지워진다는 말, 위키에서 온 일, 직접 입력, 이어진 일
-function delLines(i){
+// 하지 않기로 한 일을 위키 초안의 줄에 표시하는가: 표시 기능이 켜져 있고(상태 파일의 wiki_mark) 근거에 inbox/ 문서가 있을 때만
+function wikiMarks(i){return S.wiki_mark===true&&(i.evidence||[]).some(function(e){return e.path.indexOf('inbox/')===0})}
+// 확인 창 문구: 미리알림과 이어졌으면 미리알림도 지워진다는 말, 위키에서 온 일, 직접 입력, 이어진 일. keep은 선택한 남길 일(합치기)
+function delLines(i,keep){
   var r=i.reminder, linked=!!(r&&!r.gone), out=[];
   if(linked){
     out.push('미리알림 \''+r.list+'\' 목록의 \''+i.title+'\'도 삭제됩니다. Pin에서는 되살릴 수 없습니다.');
     if(onCalendar(i))out.push('Pin 캘린더의 일정도 삭제됩니다.')}
-  else if(i.evidence&&i.evidence.length)out.push('\''+i.title+'\'을 Pin에서 삭제합니다. 위키 문서는 그대로이고, 같은 일을 다시 제안하지 않습니다. Pin에서는 되살릴 수 없습니다.');
+  else if(i.evidence&&i.evidence.length)out.push('\''+i.title+'\'을 Pin에서 삭제합니다. '+(wikiMarks(i)?'':'위키 문서는 그대로이고, ')+'같은 일을 다시 제안하지 않습니다. Pin에서는 되살릴 수 없습니다.');
   else out.push('\''+i.title+'\'을 Pin에서 삭제합니다. Pin에서는 되살릴 수 없습니다.');
-  var dep=dependants(i);
+  // 합치면 기다리던 일과 아래에 달린 일은 남길 일로 옮긴다. 남길 일 자신이 그런 일이면 옮길 곳이 없어 삭제 규칙 그대로다
+  var dep=dependants(i), kids=i.children||[], notKeep=function(x){return x!==keep}, isKeep=function(x){return x===keep};
+  if(keep){
+    if(dep.concat(kids).some(notKeep))out.push('이 일을 기다리던 일과 아래에 달린 일은 '+keep+'로 옮깁니다.');
+    dep=dep.filter(isKeep);kids=kids.filter(isKeep)}
   if(dep.length)out.push('이 일을 기다리던 일은 할 일로 변경됩니다: '+dep.join(', ')+'.');
-  if(i.children&&i.children.length)out.push('아래에 달린 '+i.children.length+'건은 상위 없이 남습니다.');
+  if(kids.length)out.push('아래에 달린 '+kids.length+'건은 상위 없이 남습니다.');
   return out}
+// 삭제 이유(선택): 선택한 버튼을 다시 누르면 해제한다. 남길 일 목록은 중복을 선택했을 때만 나온다. args()가 delete 요청의 args다
+var DEL_WHY_NONE='선택하지 않으면 위키 문서는 그대로입니다.';
+function delWhy(i,onKeep){
+  var why=null, bs=[];
+  var text={dropped:wikiMarks(i)?'위키 초안의 이 줄에 취소 표시와 날짜를 남깁니다.':'이유만 기록합니다. 위키 문서는 그대로입니다.',
+    dup:'남길 일을 선택하면 근거를 그 일로 옮깁니다. 위키 문서는 그대로입니다.',other_owner:'위키 문서는 그대로입니다. 다른 담당자가 진행합니다.'};
+  var note=h('p',{class:'dwn'},DEL_WHY_NONE);
+  var sel=h('select',{class:'dws','aria-label':'남길 일'},h('option',{value:''},'남길 일 선택'),
+    S.items.filter(function(x){return x.status!=='done'&&x.id!==i.id&&!lockOf(x)}).map(function(x){return h('option',{value:x.id},x.id+' '+x.title)}));
+  sel.hidden=true;
+  var keep=function(){return why==='dup'&&sel.value?sel.value:null};
+  var paint=function(){
+    bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-why')===why?'true':'false')});
+    sel.hidden=why!=='dup';note.textContent=why?text[why]:DEL_WHY_NONE;onKeep(keep())};
+  [['dropped','하지 않기로 함'],['dup','중복'],['other_owner','다른 담당자']].forEach(function(o){
+    bs.push(h('button',{type:'button','data-why':o[0],'aria-pressed':'false','on:click':function(){why=why===o[0]?null:o[0];paint()}},o[1]))});
+  sel.addEventListener('change',paint);
+  return {el:h('div',{class:'dwhy'},h('div',{class:'dwl'},'삭제 이유 (선택)'),h('div',{class:'dwb'},bs),sel,note),
+    args:function(){var out={};if(why){out.why=why;if(keep())out.keep=keep()}return out}}}
 // 반복 항목과 하위 미리알림이 있는 항목은 Pin에서 지우지 못한다(5.2). 미리알림 앱에서 지우면 Pin에서도 지워진다
 function delBlock(i){
   var r=i.reminder;if(!r||r.gone)return null;
@@ -3058,11 +3548,15 @@ function renderConfirm(){
   if(box.getAttribute('data-key')===key)return;
   box.setAttribute('data-key',key);box.textContent='';box.className='on';
   var cancel=h('button',{type:'button','data-del':'cancel','on:click':closeConfirm},'취소');
+  var body=h('div',{id:'dlg-d'});
+  var lines=function(keep){body.textContent='';add(body,delLines(i,keep).map(function(t){return h('p',null,t)}))};
+  var why=delWhy(i,lines);
   var go=h('button',{type:'button',class:'dgo','data-del':'go',disabled:busy||null,'on:click':function(){
-    var a=delAsk;delAsk=null;send({op:'delete',item:a.id,base_rev:a.rev,args:{}},i.title)}},'삭제');
+    var a=delAsk;delAsk=null;send({op:'delete',item:a.id,base_rev:a.rev,args:why.args()},i.title)}},'삭제');
+  lines(null);
   box.appendChild(h('div',{class:'dlg',role:'alertdialog','aria-modal':'true','aria-labelledby':'dlg-t','aria-describedby':'dlg-d'},
     h('h2',{id:'dlg-t'},'이 일을 삭제할까요?'),
-    h('div',{id:'dlg-d'},delLines(i).map(function(t){return h('p',null,t)})),
+    body,why.el,
     h('div',{class:'btns'},cancel,go)));
   setTimeout(function(){if(document.body.contains(cancel))cancel.focus()},0)}
 // 상세의 `원문` 절(Hermes 출처 항목만): 'Slack에서 열기' 링크 하나(상태 파일의 url), 인용, 받은 시각, 크론 이름, 정리 시점의 스레드 값
@@ -3184,6 +3678,7 @@ function render(){
   var oldDrop=document.querySelector('#view .pn-drop'), dropOpen=!!(oldDrop&&oldDrop.open);  // 좁은 화면의 프로젝트 목록이 열려 있으면 다시 그려도 연 채로 둔다
   var drawer=document.getElementById('drawer'), dTop=drawer.scrollTop, dId=drawer.getAttribute('data-item');
   var fa=document.activeElement, fRow=fa&&fa.classList&&fa.classList.contains('pn-mv')?fa.getAttribute('data-sub'):null, fBtn=fa&&fa.getAttribute&&fa.getAttribute('data-mv')&&fa.closest('[data-sub]')?[fa.closest('[data-sub]').getAttribute('data-sub'),fa.getAttribute('data-mv')]:null;  // 순서를 바꾸는 줄과 위, 아래 단추의 초점은 다시 그려도 지킨다(키보드로 이어서 옮길 수 있게)
+  var fKey=fa&&fa.getAttribute?fa.getAttribute('data-fk'):null;  // 확인 줄의 단추는 다시 그려도 초점을 지킨다
   nav.textContent='';
   TABS.forEach(function(t,k){nav.appendChild(h('button',{type:'button',role:'tab','data-label':t[1],'aria-selected':tab===t[0]?'true':'false','aria-keyshortcuts':String(k+1),title:t[1]+' ('+(k+1)+')',class:tab===t[0]?'on':'','on:click':function(){goTab(t[0])}},t[1]))});
   restoreScroll(nav,navLeft,nav.querySelector('button.on'));
@@ -3200,6 +3695,7 @@ function render(){
     :({works:vWorks,items:vItems,rem:vRem})[tab]());
   if(!wasOpen&&window.scrollY!==keepY)window.scrollTo({top:keepY,left:0,behavior:'instant'});
   if(dropOpen){var dd=view.querySelector('.pn-drop');if(dd)dd.open=true}
+  if(fKey){var fb=view.querySelector('[data-fk="'+fKey+'"]');if(fb)fb.focus({preventScroll:true})}
   if(fRow){var rb=view.querySelector('.pn-side .pn-it.pn-mv[data-sub="'+fRow+'"]');if(rb)rb.focus()}
   if(fBtn){var bs=view.querySelectorAll('.pn-list [data-sub="'+fBtn[0]+'"] [data-mv]'),pk=null;[].forEach.call(bs,function(x){if(x.getAttribute('data-mv')===fBtn[1]&&!x.disabled)pk=x});if(!pk)[].forEach.call(bs,function(x){if(!x.disabled)pk=x});if(pk)pk.focus()}
   if(openId&&IT[openId]){
@@ -3240,7 +3736,7 @@ document.addEventListener('keydown',function(e){
 document.addEventListener('keydown',function(e){
   if(delAsk){
     if(e.key==='Escape'){e.preventDefault();closeConfirm()}
-    else if(e.key==='Tab'){var f=[].slice.call(document.querySelectorAll('#confirm button:not(:disabled)'));if(!f.length)return;var at=f.indexOf(document.activeElement);
+    else if(e.key==='Tab'){var f=[].slice.call(document.querySelectorAll('#confirm button:not(:disabled),#confirm select:not([hidden])'));if(!f.length)return;var at=f.indexOf(document.activeElement);
       if(e.shiftKey&&at<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&at===f.length-1){e.preventDefault();f[0].focus()}}
     return}
   if(e.key!=='Escape')return;
@@ -3334,7 +3830,7 @@ function pollDelay(){
   if(age<=WAIT_FAST_MS)return THREAD_MS;
   return age<=FAST_MAX_MS?FAST_MS:POLL_MS}
 function pollTick(){
-  if(document.visibilityState!=='visible')return;
+  if(document.visibilityState!=='visible'||askRun)return;  // 확인 줄을 보내는 동안은 끝에 한 번만 읽는다
   var d=pollDelay();
   if(Date.now()-lastPoll<d-500)return;
   refresh(d<POLL_MS)}

@@ -223,7 +223,13 @@ sources 는 --pin 없이는 아무것도 쓰지 않는다. 문서를 넣기 전�
 거절된다.
 
 선언이 낼 수 있는 연산은 add, update_ai, set_owner, set_work, set_due,
-add_relation, propose 이다. 일이 끝났거나 멈춘 것으로 읽히면 propose 로
+add_relation, propose 이다. 문서에 시기만 있고 날짜를 특정할 수 없으면 due
+대신 add 나 update_ai 의 due_guess 에 {"date","reason","basis"}로 적는다.
+basis 는 text(글에 적힌 시기) 또는 size(일의 크기)이고 reason 은 40자까지다.
+pin list 의 다른 일이 먼저 끝나야 하면 add 의 similar 에 {"other":"P0001",
+"kind":"before","reason":"..."}를 싣는다. kind 는 before 또는 related 다.
+추정 기한도 비슷한 일도 사람이 화면에서 선택해야 반영된다.
+일이 끝났거나 멈춘 것으로 읽히면 propose 로
 상태 변경을 제안한다. 선언으로는 상태를 바꾸거나 지울 수 없다. 새 일은
 제안 표시가 붙은 채 들어가고 확정은 사람이 serve 의 /pin 화면에서 한다.
 

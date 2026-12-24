@@ -202,6 +202,10 @@ func diffTrees(a, b map[string]string) []string {
 //   - page_url, items[].url: upstream 은 운영 화면 주소, engram 은 /pin
 //   - evidence[].url, mentions[].url: upstream 은 Obsidian 링크, engram 은 context 문서에만 /doc/ 링크
 //
+// 마무리 확인 질문(asks 의 kind closing)과 그 건수도 뺀다. upstream 은 결과 찾기 회차가 ask 로
+// 표시한 일만 묻고, engram 은 그 회차가 없어 확인한 적 없는 끝난 일을 바로 묻는다(ADR 0113).
+// engram 의 질문은 internal/pin 의 시험이 본다.
+//
 // 제목(title)은 지우지 않는다. 문서 제목을 읽는 규칙은 같아야 한다.
 func normalizeState(v any) any {
 	st, _ := v.(map[string]any)
@@ -209,6 +213,18 @@ func normalizeState(v any) any {
 		return v
 	}
 	delete(st, "page_url")
+	if asks, ok := st["asks"].([]any); ok {
+		kept := []any{}
+		for _, a := range asks {
+			if a.(map[string]any)["kind"] != "closing" {
+				kept = append(kept, a)
+			}
+		}
+		st["asks"] = kept
+		if counts, ok := st["counts"].(map[string]any); ok {
+			counts["asks"] = json.Number(fmt.Sprint(len(kept)))
+		}
+	}
 	items, _ := st["items"].([]any)
 	for _, it := range items {
 		io := it.(map[string]any)

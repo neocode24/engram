@@ -45,7 +45,10 @@ func init() {
 시킨 상태 변경, 수락, 삭제를 합니다. 사람이 시키지 않은 수락과 변경과 삭제는 하지 마세요.
 
 요청 파일은 {"requests":[{"op":"set_status","item":"P0001","args":{"status":"done"}}]} 모양입니다.
-id 와 at 은 생략하면 채웁니다. 거절된 요청이 있으면 종료 코드 1 입니다.`,
+id 와 at 은 생략하면 채웁니다. 거절된 요청이 있으면 종료 코드 1 입니다.
+
+끝난 일에 어떻게 끝났는지 묻게 하려면 한 번 켭니다. 켜지 않으면 묻지 않습니다.
+{"requests":[{"op":"set_close_check","args":{"since":"2026-01-01"}}]}`,
 		"cli.pin.apply.flag_requests": "변경 요청 JSON 파일(- 는 표준 입력)",
 		"cli.pin.apply.no_requests":   "--requests 가 필요합니다",
 		"cli.pin.apply.line":          "%-9s %s %s %s",
@@ -106,7 +109,10 @@ projects and items people discarded, plus the number of evidence quotes that van
 for status changes, acceptances and deletions a person asked for. Do not accept, change or delete on your own.
 
 A request file looks like {"requests":[{"op":"set_status","item":"P0001","args":{"status":"done"}}]}.
-id and at are filled in when omitted. The exit code is 1 when any request is rejected.`,
+id and at are filled in when omitted. The exit code is 1 when any request is rejected.
+
+To have the page ask how finished items ended, turn it on once. It is off by default.
+{"requests":[{"op":"set_close_check","args":{"since":"2026-01-01"}}]}`,
 		"cli.pin.apply.flag_requests": "change request JSON file (- for stdin)",
 		"cli.pin.apply.no_requests":   "--requests is required",
 		"cli.pin.apply.line":          "%-9s %s %s %s",

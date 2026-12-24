@@ -1,0 +1,218 @@
+{
+ "now": "2027-01-12T09:00:00+09:00",
+ "requests": [
+  {
+   "id": "gs-001",
+   "at": "2027-01-12T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "리허설 일정 정하기",
+    "evidence": [
+     {
+      "path": "sources/2027-01-12-sync.md",
+      "stage": "sources",
+      "section": "",
+      "date": "2027-01-12",
+      "quote": "데모 리허설 일정을 다음 달에 정한다."
+     }
+    ],
+    "work": "alpha",
+    "due_guess": {
+     "date": "2027-02-01",
+     "reason": "  글에는   다음 달이라고만 적혀 있다. 아주 긴 이유는 마흔 자에서 잘라 낸다 그리고 더 이어진다",
+     "basis": "text"
+    }
+   }
+  },
+  {
+   "id": "gs-002",
+   "at": "2027-01-12T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "로그 수집 방법 공유",
+    "evidence": [
+     {
+      "path": "sources/2027-01-12-sync.md",
+      "stage": "sources",
+      "section": "",
+      "date": "2027-01-12",
+      "quote": "최대리가 설치 로그 수집 방법을 정리해 공유한다."
+     }
+    ],
+    "similar": {
+     "other": "gs-001",
+     "kind": "before",
+     "reason": "리허설에 필요"
+    }
+   }
+  },
+  {
+   "id": "gs-003",
+   "at": "2027-01-12T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "로그 수집 정리",
+    "evidence": [
+     {
+      "path": "sources/2027-01-12-sync.md",
+      "stage": "sources",
+      "section": "",
+      "date": "2027-01-12",
+      "quote": "설치 로그 수집 방법을 정리해"
+     }
+    ],
+    "similar": {
+     "other": "gs-001",
+     "kind": "related",
+     "reason": "같은 리허설"
+    }
+   }
+  },
+  {
+   "id": "gs-004",
+   "at": "2027-01-12T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "인증서 갱신",
+    "evidence": [
+     {
+      "path": "sources/2027-01-12-sync.md",
+      "stage": "sources",
+      "section": "",
+      "date": "2027-01-12",
+      "quote": "서명 인증서를 갱신한다."
+     }
+    ],
+    "due_guess": {
+     "date": "내일",
+     "reason": "x",
+     "basis": "text"
+    },
+    "similar": {
+     "other": "gs-001",
+     "kind": "related",
+     "reason": "같은 데모"
+    }
+   }
+  },
+  {
+   "id": "gs-005",
+   "at": "2027-01-12T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "안내문 작성",
+    "evidence": [
+     {
+      "path": "sources/2027-01-12-sync.md",
+      "stage": "sources",
+      "section": "",
+      "date": "2027-01-12",
+      "quote": "배포 안내문을 작성한다."
+     }
+    ],
+    "similar": {
+     "other": "P0099",
+     "kind": "related",
+     "reason": "x"
+    }
+   }
+  },
+  {
+   "id": "gs-006",
+   "at": "2027-01-12T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "안내문 검토",
+    "evidence": [
+     {
+      "path": "sources/2027-01-12-sync.md",
+      "stage": "sources",
+      "section": "",
+      "date": "2027-01-12",
+      "quote": "데모 리허설 일정을 다음 달에 정한다."
+     }
+    ],
+    "similar": {
+     "other": "gs-002",
+     "kind": "duplicate",
+     "reason": "x"
+    }
+   }
+  },
+  {
+   "id": "gs-007",
+   "at": "2027-01-12T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "안내문 배포",
+    "evidence": [
+     {
+      "path": "sources/2027-01-12-sync.md",
+      "stage": "sources",
+      "section": "",
+      "date": "2027-01-12",
+      "quote": "최대리가 설치 로그 수집 방법을 정리해 공유한다."
+     }
+    ],
+    "similar": {
+     "other": "gs-002",
+     "kind": "related",
+     "reason": " "
+    }
+   }
+  },
+  {
+   "id": "gs-008",
+   "at": "2027-01-12T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "안내문 회람",
+    "evidence": [
+     {
+      "path": "sources/2027-01-12-sync.md",
+      "stage": "sources",
+      "section": "",
+      "date": "2027-01-12",
+      "quote": "서명 인증서를 갱신한다."
+     }
+    ],
+    "similar": "gs-002"
+   }
+  },
+  {
+   "id": "gs-009",
+   "at": "2027-01-12T09:00:00+09:00",
+   "via": "extract",
+   "op": "add",
+   "args": {
+    "title": "기한이 있는 새 일",
+    "evidence": [
+     {
+      "path": "sources/2027-01-12-sync.md",
+      "stage": "sources",
+      "section": "",
+      "date": "2027-01-12",
+      "quote": "배포 안내문을 작성한다."
+     }
+    ],
+    "due": {
+     "date": "2027-01-20",
+     "basis": "문서"
+    },
+    "due_guess": {
+     "date": "2027-02-01",
+     "reason": "  글에는   다음 달이라고만 적혀 있다. 아주 긴 이유는 마흔 자에서 잘라 낸다 그리고 더 이어진다",
+     "basis": "text"
+    }
+   }
+  }
+ ]
+}

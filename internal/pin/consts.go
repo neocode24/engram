@@ -76,7 +76,7 @@ var (
 		"id", "rev", "source", "title", "work", "owner", "status", "wait", "since", "due", "parent",
 		"reminder", "evidence", "mentions", "context", "last_record", "locked", "created", "closed_at",
 	}
-	optionalItemKeys = []string{"rev_by", "changes", "origin", "guess", "unseen", "start", "freed_by", "importance"}
+	optionalItemKeys = []string{"rev_by", "changes", "origin", "guess", "unseen", "start", "freed_by", "importance", "due_guess", "close"}
 	changeKeys       = []string{"date", "field", "from", "to", "note", "via"}
 	changeFields     = []string{"status", "due", "owner", "work", "title", "start", "importance"}
 	evidenceKeys     = []string{"path", "section", "date", "stage", "quote"}
@@ -90,17 +90,17 @@ var (
 var (
 	humanOps = []string{
 		"add", "set_status", "touch", "set_owner", "set_work", "set_due", "set_start", "set_parent", "set_title", "accept", "reject",
-		"add_relation", "remove_relation", "confirm_relation", "delete", "cancel_delete", "set_work_order", "mark_seen", "set_importance",
+		"add_relation", "remove_relation", "confirm_relation", "delete", "cancel_delete", "set_work_order", "mark_seen", "set_importance", "close_check",
 	}
 	// opsByVia는 요청 경로마다 허용된 연산이다. upstream 의 세 경로(web, command,
 	// extract)를 글자 그대로 옮겼다. engram 에서 쓸 일이 없는 연산도 표에 두고
 	// 변화 없음으로 답한다. 표를 줄이면 하네스가 견줄 때마다 예외를 적어야 한다.
 	opsByVia = map[string]map[string]bool{
 		"web":     setOf(humanOps...),
-		"command": setOf(append(append([]string{}, humanOps...), "set_work_desc", "set_work_importance")...),
+		"command": setOf(append(append([]string{}, humanOps...), "set_work_desc", "set_work_importance", "set_close_check")...),
 		"extract": setOf("add", "update_ai", "set_owner", "set_work", "set_due", "add_relation", "propose", "move_path"),
 	}
-	itemRequiredOps = setOf("set_status", "touch", "set_owner", "set_work", "set_due", "set_start", "set_importance", "set_parent", "update_ai", "set_title", "cancel_delete")
+	itemRequiredOps = setOf("set_status", "touch", "set_owner", "set_work", "set_due", "set_start", "set_importance", "set_parent", "update_ai", "set_title", "cancel_delete", "close_check")
 	baseRevOps      = setOf("set_status", "touch", "set_owner", "set_work", "set_due", "set_start", "set_importance", "set_parent", "set_title", "delete")
 )
 
