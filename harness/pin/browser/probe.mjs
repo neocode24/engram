@@ -2,7 +2,7 @@
 //
 // 확인하는 것은 probe6(archie 설계 2.3절)과 같다.
 //   탭이 넷이다(미리알림 탭이 없다)
-//   담당자를 고르고 `맞음`을 누르면 반영되어 제안 카드가 줄어든다
+//   새 일 줄에서 담당자를 고르고 `보내기`를 누르면 반영되어 확인할 줄이 줄어든다
 //   콘솔의 오류와 경고가 0건이다
 //   127.0.0.1 밖으로 나가는 요청이 0건이다
 //   서버를 내린 뒤 일정 시간 동안 페이지 이동이 0번이다(연결 실패를 로그인 만료로 읽고 다시 불러오지 않는다)
@@ -26,15 +26,15 @@ page.on('pageerror', (e) => problems.push('pageerror: ' + e.message));
 page.on('framenavigated', (f) => { if (f === page.mainFrame()) navs++; });
 
 await page.goto(`${base}/pin`);
-await page.waitForSelector('#view .card');
+await page.waitForSelector('#view .ask');
 const tabs = await page.$$eval('nav [role=tab]', (e) => e.map((x) => x.textContent.trim()));
 const cardsBefore = await page.locator('#view .ask').count();
 const itemsInView = await page.locator('#view').innerText();
-// 새 일 제안 카드는 담당자(추정일 때), 상태, 기한을 고른 뒤 맞음을 누른다. 담당자를 고르지 않고 맞음을 누르면
-// 제안이 닫힌 뒤 담당자 확인 카드가 따로 생겨 카드 수가 줄지 않는다(meta/pin-rules.md 의 담당자 확인 행).
-const firstAsk = page.locator('#view .ask').first();
-await firstAsk.locator('[data-prop=owner] button', { hasText: '나' }).click();
-await firstAsk.locator('button', { hasText: '맞음' }).click();
+// 새 일 줄은 `담당자, 중요도, 제목`을 펼쳐 담당자(추정일 때)를 고르면 답이 할 일로 잡히고, 아래 `보내기`로 보낸다.
+// 담당자를 고르지 않고 수락하면 제안이 닫힌 뒤 담당자 확인 줄이 따로 생겨 줄 수가 줄지 않는다(meta/pin-rules.md 의 담당자 확인 행).
+await page.locator('#view .ask').first().locator('[data-more]').click();
+await page.locator('#view .ask').first().locator('[data-prop=owner] button', { hasText: '나' }).click();
+await page.locator('#view [data-bar=send]').click();
 await page.waitForFunction((n) => document.querySelectorAll('#view .ask').length < n, cardsBefore, { timeout: 30000 });
 const cardsAfter = await page.locator('#view .ask').count();
 for (const t of tabs) { await page.locator('nav [role=tab]', { hasText: t }).first().click(); await page.waitForTimeout(250); }

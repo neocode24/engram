@@ -71,12 +71,42 @@ func checkConfig(cfg obj) []string {
 			}
 		}
 	}
+	if v, ok := cfg["close_check"]; ok && v != nil && !validCloseConfig(v, ids) {
+		errs = append(errs, "config.close_check 형식 오류(since YYYY-MM-DD, ask_days 1 이상의 정수, works 프로젝트 id 목록, wiki_mark on 또는 off)")
+	}
 	for _, key := range []string{"confirm_stale_days", "archive_after_days"} {
 		if !isInt(cfg[key]) {
 			errs = append(errs, fmt.Sprintf("config.%s가 정수가 아닙니다", key))
 		}
 	}
 	return errs
+}
+
+func validCloseConfig(v any, ids map[string]bool) bool {
+	c := asObj(v)
+	if c == nil || !keysSubset(c, []string{"since", "ask_days", "works", "wiki_mark"}) || !isDate(c["since"]) {
+		return false
+	}
+	if m, ok := c["wiki_mark"]; ok && m != wikiMarkOn && m != wikiMarkOff {
+		return false
+	}
+	if d, ok := c["ask_days"]; ok {
+		if n, isI := toInt(d); !isI || !isInt(d) || n < 1 {
+			return false
+		}
+	}
+	if w, ok := c["works"]; ok {
+		list, isList := w.([]any)
+		if !isList {
+			return false
+		}
+		for _, e := range list {
+			if s, isS := e.(string); !isS || !ids[s] {
+				return false
+			}
+		}
+	}
+	return true
 }
 
 func isBool(v any) bool { _, ok := v.(bool); return ok }
@@ -128,6 +158,20 @@ func checkItem(item obj, allIDs, works map[string]bool, filenameID string) []str
 		if !(rbo != nil && keysEqual(rbo, []string{"via", "client", "from_rev"}) && contains(knownVias, str(rbo["via"])) &&
 			(client == nil || isStr(client)) && fromOK && from >= 0 && from < rev) {
 			errf("rev_by 형식 오류")
+		}
+	}
+	if c, ok := item["close"]; ok {
+		if str(item["status"]) != "done" {
+			errf("close는 완료인 항목에만 씁니다")
+		} else if !checkClose(c) {
+			errf("close 형식 오류")
+		}
+	}
+	if g, ok := item["due_guess"]; ok {
+		if clean := cleanDueGuess(g); clean == nil || !jsonEqual(clean, g) {
+			errf("due_guess 형식 오류")
+		} else if item["due"] != nil {
+			errf("due_guess는 기한이 없을 때만 씁니다")
 		}
 	}
 	if u, ok := item["unseen"]; ok && u != true {
@@ -330,7 +374,7 @@ func checkItem(item obj, allIDs, works map[string]bool, filenameID string) []str
 
 // knownVias는 원장에 이미 적혀 있을 수 있는 요청 경로 이름이다. upstream 원장을
 // 그대로 읽을 수 있도록 이 패키지가 받지 않는 경로 이름도 저장된 값으로는 인정한다.
-var knownVias = []string{"web", "command", "reminders", "extract", "reaction", "judge"}
+var knownVias = []string{"web", "command", "reminders", "extract", "reaction", "judge", "close"}
 
 func hasAll(o obj, keys []string) bool {
 	for _, k := range keys {

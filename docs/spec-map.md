@@ -292,6 +292,10 @@ upstream은 지식 계층 옆에 할 일 원장 `pin/`을 운영한다. 이 규�
 | 쓰기 잠금이 `pin/.lock`이다. 30초가 지난 잠금은 버린다 | 세 요청 경로가 한 프로세스(`serve`)와 CLI로 나뉘어 같은 원장을 쓴다 |
 | Pin 대화 회수 문서의 재추출 거절(`pin_thread_session`, `pin_thread_mixed`, `pin_thread_unknown`)을 옮기지 않는다 | 운영자 기계의 `threads.json`과 Hermes 세션 DB가 있어야 판정할 수 있다. 둘 다 engram에 없다([0110](decisions/0110-pin-follows-upstream-open-todo-and-closed-evidence-checks.md)) |
 | 미리알림 우선순위와 중요도의 양방향 연동(`reminders` 경로의 `set_importance`, `config.reminder_write.priority`)을 옮기지 않는다. 항목 중요도 두 연산은 옮긴다 | 미리알림을 다루지 않으므로 `reminders` 경로가 없다([0111](decisions/0111-pin-follows-upstream-importance.md)) |
+| 마무리 확인의 결과 찾기 회차(`close` 경로의 `close_mark`)를 옮기지 않고, 확인한 적 없고 완료 기록도 없는 끝난 일을 바로 묻는다. 마무리 확인 질문(`kind: closing`)은 하네스가 견주지 않는다 | 결과 찾기는 운영자 기계의 예약 작업이다. 회차가 없는데 `ask`만 기다리면 질문이 뜨지 않는다([0113](decisions/0113-pin-follows-upstream-close-check-due-guess-similar-and-delete-reason.md)) |
+| 끝난 일의 위키 초안 완료 표시(`wiki_mark`)를 옮기지 않는다. `set_close_check`는 `off`만 받고 `pin_marked` 거절도 없다 | engram의 Pin은 `pin/` 밖의 문서를 고치지 않는다([0113](decisions/0113-pin-follows-upstream-close-check-due-guess-similar-and-delete-reason.md)) |
+| 마무리 확인이 묻는 프로젝트의 기본값이 그 위키의 모든 프로젝트다 | upstream 기본값은 운영자의 프로젝트 셋이다 |
+| 상태의 `off_days`가 늘 비어 있다 | 평일 공휴일 원천이 없다 |
 
 **코드가 강제하는 것과 사람에게 남긴 것.** 선언이 없으면 쓰지 않고, `pin/`이 없는 위키(아직 갱신하지 않음)에서는 쓰지 않고 `init` 재실행을 안내하며, 선언의 요청이 하나라도 거절되면 문서도 쓰지 않는다. 선언은 수락, 상태 변경, 삭제를 낼 수 없다. 할 일인지의 판단은 에이전트가 하고 확정은 사람이 화면에서 한다. 에이전트가 `pin apply`로 제 제안을 수락하는 것은 코드로 막지 못한다.
 

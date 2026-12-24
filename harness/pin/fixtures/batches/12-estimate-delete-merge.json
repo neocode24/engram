@@ -1,0 +1,250 @@
+{
+ "now": "2027-01-13T09:00:00+09:00",
+ "requests": [
+  {
+   "id": "dm-001",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "extract",
+   "op": "update_ai",
+   "item": "P0101",
+   "args": {
+    "due_guess": {
+     "date": "2027-01-25",
+     "reason": "작은 일",
+     "basis": "size"
+    }
+   }
+  },
+  {
+   "id": "dm-002",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "extract",
+   "op": "update_ai",
+   "item": "P0101",
+   "args": {
+    "due_guess": {
+     "date": "2027-01-25",
+     "reason": "작은 일",
+     "basis": "size"
+    }
+   }
+  },
+  {
+   "id": "dm-003",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "extract",
+   "op": "update_ai",
+   "item": "P0101",
+   "args": {
+    "due_guess": {
+     "date": "2027-01-25",
+     "reason": "",
+     "basis": "size"
+    }
+   }
+  },
+  {
+   "id": "dm-004",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "extract",
+   "op": "update_ai",
+   "item": "P0004",
+   "args": {
+    "due_guess": {
+     "date": "2027-01-25",
+     "reason": "작은 일",
+     "basis": "size"
+    }
+   }
+  },
+  {
+   "id": "dm-005",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "extract",
+   "op": "update_ai",
+   "item": "P0101",
+   "args": {
+    "foo": 1
+   }
+  },
+  {
+   "id": "dm-006",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "command",
+   "op": "update_ai",
+   "item": "P0101",
+   "args": {
+    "due_guess": {
+     "date": "2027-01-25",
+     "reason": "작은 일",
+     "basis": "size"
+    }
+   }
+  },
+  {
+   "id": "dm-007",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "command",
+   "op": "set_due",
+   "item": "P0101",
+   "args": {
+    "due": {
+     "date": "2027-01-28",
+     "basis": "직접"
+    }
+   }
+  },
+  {
+   "id": "dm-008",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "command",
+   "op": "delete",
+   "item": "P0103",
+   "args": {
+    "why": "later"
+   }
+  },
+  {
+   "id": "dm-009",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "command",
+   "op": "delete",
+   "item": "P0103",
+   "args": {
+    "why": "dropped",
+    "keep": "P0101"
+   }
+  },
+  {
+   "id": "dm-010",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "command",
+   "op": "delete",
+   "item": "P0103",
+   "args": {
+    "keep": "P0101"
+   }
+  },
+  {
+   "id": "dm-011",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "command",
+   "op": "delete",
+   "item": "P0103",
+   "args": {
+    "why": "dup",
+    "keep": "P0103"
+   }
+  },
+  {
+   "id": "dm-012",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "command",
+   "op": "delete",
+   "item": "P0103",
+   "args": {
+    "why": "dup",
+    "keep": "P0099"
+   }
+  },
+  {
+   "id": "dm-013",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "extract",
+   "op": "delete",
+   "item": "P0103",
+   "args": {
+    "why": "dup"
+   }
+  },
+  {
+   "id": "dm-014",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "command",
+   "op": "add_relation",
+   "args": {
+    "from": "P0103",
+    "to": "P0008",
+    "kind": "related",
+    "reason": "같은 인증서",
+    "basis": "stated"
+   }
+  },
+  {
+   "id": "dm-015",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "command",
+   "op": "add_relation",
+   "args": {
+    "from": "P0101",
+    "to": "P0103",
+    "kind": "before",
+    "reason": "",
+    "basis": "stated"
+   }
+  },
+  {
+   "id": "dm-016",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "command",
+   "op": "set_parent",
+   "item": "P0007",
+   "args": {
+    "parent": "P0103"
+   }
+  },
+  {
+   "id": "dm-017",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "command",
+   "op": "set_status",
+   "item": "P0102",
+   "args": {
+    "status": "waiting",
+    "wait": {
+     "reason": "prior",
+     "on": "P0103"
+    }
+   }
+  },
+  {
+   "id": "dm-018",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "command",
+   "op": "delete",
+   "item": "P0103",
+   "args": {
+    "why": "dup",
+    "keep": "P0101"
+   }
+  },
+  {
+   "id": "dm-019",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "command",
+   "op": "delete",
+   "item": "P0101",
+   "args": {
+    "why": "dropped"
+   }
+  },
+  {
+   "id": "dm-020",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "command",
+   "op": "delete",
+   "item": "P0105",
+   "args": {
+    "why": "other_owner"
+   }
+  },
+  {
+   "id": "dm-021",
+   "at": "2027-01-13T09:00:00+09:00",
+   "via": "command",
+   "op": "delete",
+   "item": "P0106",
+   "args": {}
+  }
+ ]
+}

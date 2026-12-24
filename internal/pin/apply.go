@@ -521,6 +521,12 @@ func cleanNote(req obj) (any, *Reject) {
 }
 
 func addNote(item, req obj, note string) {
+	addNoteLine(item, req, note)
+	bumpRecord(item, dayOf(req), "pin")
+}
+
+// addNoteLine은 메모를 언급된 곳에만 덧붙이고 마지막 기록은 옮기지 않는다.
+func addNoteLine(item, req obj, note string) {
 	day := dayOf(req)
 	line := obj{"date": day, "path": NotePathPrefix + str(req["via"]), "quote": note}
 	found := false
@@ -533,7 +539,6 @@ func addNote(item, req obj, note string) {
 		item["mentions"] = append(asList(item["mentions"]), line)
 		sortMentions(item)
 	}
-	bumpRecord(item, day, "pin")
 }
 
 func (l *Ledger) findOpenTitle(title, exclude string) string {
@@ -851,6 +856,14 @@ func (l *Ledger) opAdd(req obj) (outcome, *Reject) {
 		}
 		item["parent"] = p
 	}
+	guessNote := ""
+	if via == "extract" && args["due_guess"] != nil && item["due"] == nil { // 추정 기한은 AI 추출만 낸다. 기한이 적힌 일에는 두지 않는다
+		if guess := cleanDueGuess(args["due_guess"]); guess == nil {
+			guessNote = " (due_guess 형식 오류라 뺌)"
+		} else {
+			item["due_guess"] = guess
+		}
+	}
 	if human {
 		for _, f := range []string{"owner", "work", "due"} {
 			if has(args, f) {
@@ -896,10 +909,15 @@ func (l *Ledger) opAdd(req obj) (outcome, *Reject) {
 		if len(evidence) > 0 {
 			where = str(evidence[0]["path"])
 		}
-		l.newProposal(req, "new_item", id, "「"+str(item["title"])+"」을 새 일로 둘까요?", "위키에서 찾았습니다: "+where, obj{})
-		msg += " (제안 표시)"
+		similar, similarNote := l.similarOfNewItem(req, item)
+		args := obj{}
+		if similar != nil {
+			args["similar"] = similar
+		}
+		l.newProposal(req, "new_item", id, "「"+str(item["title"])+"」을 새 일로 둘까요?", "위키에서 찾았습니다: "+where, args)
+		msg += " (제안 표시)" + similarNote
 	}
-	return outcome{item: id, msg: msg}, nil
+	return outcome{item: id, msg: msg + guessNote}, nil
 }
 
 func (l *Ledger) opSetStatus(req obj) (outcome, *Reject) {
@@ -922,6 +940,7 @@ func (l *Ledger) opSetStatus(req obj) (outcome, *Reject) {
 			return outcome{item: id, msg: "이미 완료입니다", noop: true}, nil
 		}
 		addNote(item, req, note.(string))
+		setNoted(item, req, note.(string))
 		l.changed(item)
 		return outcome{item: id, msg: "이미 완료입니다. 메모만 남김"}, nil
 	}
@@ -957,6 +976,11 @@ func (l *Ledger) opSetStatus(req obj) (outcome, *Reject) {
 	bumpRecord(item, day, "pin")
 	if note != nil {
 		addNote(item, req, note.(string))
+	}
+	if status != "done" {
+		delete(item, "close") // 다시 완료하면 처음부터 확인한다
+	} else if note != nil {
+		setNoted(item, req, note.(string))
 	}
 	l.changed(item)
 	msg := "상태 " + status
@@ -1465,6 +1489,9 @@ func (l *Ledger) opSetDue(req obj) (outcome, *Reject) {
 	}
 	recordChange(item, req, "due", before, after, nil)
 	item["due"] = due
+	if due != nil {
+		delete(item, "due_guess") // 기한이 정해지면 추정은 버린다
+	}
 	if st := str(item["start"]); has(item, "start") && (due == nil || st > str(asObj(due)["date"])) { // 시작은 기한이 있을 때만, 기한보다 늦지 않게. 어긋나면 자동 시작으로 돌아간다
 		recordChange(item, req, "start", st, nil, nil)
 		delete(item, "start")
@@ -1698,15 +1725,19 @@ func (l *Ledger) opUpdateAI(req obj) (outcome, *Reject) {
 		return outcome{}, rj
 	}
 	args := asObj(req["args"])
-	if !keysSubset(args, []string{"context", "mentions", "evidence"}) {
+	allowed := []string{"context", "evidence", "mentions"}
+	if str(req["via"]) == "extract" {
+		allowed = []string{"context", "due_guess", "evidence", "mentions"}
+	}
+	if !keysSubset(args, allowed) {
 		var bad []string
 		for k := range args {
-			if k != "context" && k != "mentions" && k != "evidence" {
+			if !contains(allowed, k) {
 				bad = append(bad, k)
 			}
 		}
 		sort.Strings(bad)
-		return outcome{}, reject("bad_args", "update_ai는 context, mentions, evidence만 바꿉니다: %s", pyList(bad))
+		return outcome{}, reject("bad_args", "update_ai는 %s만 바꿉니다: %s", strings.Join(allowed, ", "), pyList(bad))
 	}
 	rawEv, rawMn := args["evidence"], args["mentions"]
 	if !has(args, "evidence") {
@@ -1751,15 +1782,26 @@ func (l *Ledger) opUpdateAI(req obj) (outcome, *Reject) {
 		}
 	}
 	l.mergeEvidenceAndMentions(item, evidence, mentions)
+	guessNote := ""
+	if args["due_guess"] != nil {
+		switch guess := cleanDueGuess(args["due_guess"]); {
+		case guess == nil:
+			guessNote = " (due_guess 형식 오류라 뺌)"
+		case item["due"] != nil || contains(strList(item["locked"]), "due") || str(item["status"]) == "done":
+			guessNote = " (due_guess 건너뜀: 기한이 있거나 사람이 정했거나 완료)"
+		default:
+			item["due_guess"] = guess
+		}
+	}
 	if dump(item, false) == before {
-		return outcome{item: id, msg: "바뀐 것이 없습니다", noop: true}, nil
+		return outcome{item: id, msg: "바뀐 것이 없습니다" + guessNote, noop: true}, nil
 	}
 	l.changed(item)
 	msg := "맥락, 언급된 곳, 근거 갱신"
 	if len(skipped) > 0 {
 		msg += " (잠긴 칸 건너뜀: " + strings.Join(skipped, ",") + ")"
 	}
-	return outcome{item: id, msg: msg}, nil
+	return outcome{item: id, msg: msg + guessNote}, nil
 }
 
 func stageOfPath(path string) string {
@@ -2180,11 +2222,26 @@ func (l *Ledger) resolveChoice(args obj, defaultName string, words []string) (st
 	return l.addWork(name, words, desc)
 }
 
-func (l *Ledger) removeItem(req, item obj, why, kind string) string {
+// removeItem은 원장에서 항목을 빼는 유일한 함수다. deletion 은 사람이 낸 삭제의 이유 {why, keep}이고
+// 그 밖의 경로는 nil 이다. keep 이 있으면 먼저 그 일에 합치고 rejections.jsonl 에 reason merged 로 적는다.
+func (l *Ledger) removeItem(req, item obj, why, kind string, deletion obj) string {
 	iid := str(item["id"])
 	day := dayOf(req)
 	detail := obj{"title": item["title"], "source": item["source"], "reminder": nil, "relations": 0,
 		"unwaited": []any{}, "unparented": []any{}, "proposals": []any{}}
+	human := humanVia(str(req["via"])) || deletion != nil
+	if v, ok := deletion["why"]; ok {
+		detail["why"] = v
+	}
+	keep := l.items[str(deletion["keep"])]
+	if keep != nil && (str(keep["id"]) == iid || isDeletingItem(keep)) {
+		keep = nil
+	}
+	if keep != nil {
+		detail["merged_into"], detail["item"] = keep["id"], cloneObj(item) // item: 되돌릴 때 쓸 없어진 항목의 전체
+		detail["moved"] = l.absorb(req, item, keep)
+		why = str(keep["id"]) + "에 합침"
+	}
 	var kept []obj
 	for _, rel := range l.relations {
 		if str(rel["from"]) == iid || str(rel["to"]) == iid {
@@ -2216,6 +2273,9 @@ func (l *Ledger) removeItem(req, item obj, why, kind string) string {
 	}
 	for _, prop := range append([]obj(nil), l.proposals...) {
 		args := asObj(prop["args"])
+		if str(asObj(args["similar"])["other"]) == iid {
+			delete(args, "similar")
+		}
 		if str(prop["kind"]) == "work" && containsAny(asList(args["items"]), iid) {
 			var left []any
 			for _, x := range asList(args["items"]) {
@@ -2240,16 +2300,19 @@ func (l *Ledger) removeItem(req, item obj, why, kind string) string {
 	delete(l.items, iid)
 	delete(l.dirtyItems, iid)
 	l.deletedItems[iid] = true
-	if kind == "rejected" || (len(asList(item["evidence"])) > 0 && humanVia(str(req["via"]))) {
-		var evidence []any
-		for _, e := range asList(item["evidence"]) {
-			eo := asObj(e)
-			evidence = append(evidence, obj{"path": eo["path"], "quote": normalizeSpace(str(eo["quote"]))})
+	evidence := []any{}
+	for _, e := range asList(item["evidence"]) {
+		eo := asObj(e)
+		evidence = append(evidence, obj{"path": eo["path"], "quote": normalizeSpace(str(eo["quote"]))})
+	}
+	if keep != nil {
+		l.rememberRejection(req, obj{"kind": "item", "reason": rejectReasonMerged, "item": iid, "into": keep["id"], "title": normalizeSpace(str(item["title"])), "evidence": evidence})
+	} else if kind == "rejected" || (len(evidence) > 0 && human) {
+		rec := obj{"kind": "item", "reason": kind, "item": iid, "title": normalizeSpace(str(item["title"])), "evidence": evidence}
+		if v, ok := deletion["why"]; ok {
+			rec["why"] = v
 		}
-		if evidence == nil {
-			evidence = []any{}
-		}
-		l.rememberRejection(req, obj{"kind": "item", "reason": kind, "item": iid, "title": normalizeSpace(str(item["title"])), "evidence": evidence})
+		l.rememberRejection(req, rec)
 	}
 	l.detail = detail
 	return "삭제 '" + str(item["title"]) + "': " + why
@@ -2269,13 +2332,20 @@ func (l *Ledger) opDelete(req obj) (outcome, *Reject) {
 	if rj != nil {
 		return outcome{}, rj
 	}
+	choice, rj := l.deleteChoice(req, item)
+	if rj != nil {
+		return outcome{}, rj
+	}
 	if rj := checkRev(item, req); rj != nil {
 		return outcome{}, rj
 	}
 	if item["reminder"] != nil {
 		return outcome{}, reject("reminder_item", "미리알림과 이어진 일은 이 위키에서 지울 수 없습니다")
 	}
-	return outcome{item: str(item["id"]), msg: l.removeItem(req, item, "Pin에서 지움", "deleted")}, nil
+	if !humanVia(str(req["via"])) {
+		choice = nil
+	}
+	return outcome{item: str(item["id"]), msg: l.removeItem(req, item, "Pin에서 지움", "deleted", choice)}, nil
 }
 
 func (l *Ledger) opCancelDelete(req obj) (outcome, *Reject) {
@@ -2304,7 +2374,7 @@ func (l *Ledger) opAccept(req obj) (outcome, *Reject) {
 		if !ok {
 			return outcome{item: str(prop["item"]), msg: "이미 없습니다", noop: true}, nil
 		}
-		return outcome{item: str(target["id"]), msg: l.removeItem(req, target, "미리알림에서 지워진 것을 Pin에서도 지움", "deleted")}, nil
+		return outcome{item: str(target["id"]), msg: l.removeItem(req, target, "미리알림에서 지워진 것을 Pin에서도 지움", "deleted", nil)}, nil
 	case "new_item":
 		if it, ok := l.items[str(prop["item"])]; ok {
 			l.changed(it) // 제안 표시만 뗀다. 일이 움직인 기록이 아니라 마지막 기록은 그대로다
@@ -2364,7 +2434,7 @@ func (l *Ledger) opReject(req obj) (outcome, *Reject) {
 		if !ok {
 			return outcome{item: str(prop["item"]), msg: "이미 없습니다", noop: true}, nil
 		}
-		l.removeItem(req, item, "아님으로 버림", "rejected")
+		l.removeItem(req, item, "아님으로 버림", "rejected", nil)
 		return outcome{item: str(item["id"]), msg: "아님: 항목을 지우고 다시 제안하지 않습니다"}, nil
 	case "relation":
 		l.rememberRejection(req, obj{"kind": "relation", "frm": inner["from"], "to": inner["to"], "rel": inner["kind"]})
@@ -2382,6 +2452,7 @@ func (l *Ledger) handler(op string) func(obj) (outcome, *Reject) {
 		"add_relation": l.opAddRelation, "remove_relation": l.opRemoveRelation, "confirm_relation": l.opConfirmRelation, "propose": l.opPropose,
 		"accept": l.opAccept, "reject": l.opReject, "move_path": l.opMovePath,
 		"delete": l.opDelete, "cancel_delete": l.opCancelDelete,
+		"close_check": l.opCloseCheck, "set_close_check": l.opSetCloseCheck,
 	}[op]
 }
 

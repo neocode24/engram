@@ -1,0 +1,310 @@
+{
+ "now": "2027-01-11T09:00:00+09:00",
+ "requests": [
+  {
+   "id": "k-001",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "set_close_check",
+   "args": {
+    "ask_days": 7
+   }
+  },
+  {
+   "id": "k-002",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "set_close_check",
+   "args": {
+    "since": "어제"
+   }
+  },
+  {
+   "id": "k-003",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "set_close_check",
+   "args": {
+    "since": "2027-01-01",
+    "ask_days": 0
+   }
+  },
+  {
+   "id": "k-004",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "set_close_check",
+   "args": {
+    "since": "2027-01-01",
+    "works": [
+     "gamma"
+    ]
+   }
+  },
+  {
+   "id": "k-005",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "set_close_check",
+   "args": {
+    "since": "2027-01-01",
+    "works": [
+     "alpha",
+     "alpha"
+    ]
+   }
+  },
+  {
+   "id": "k-006",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "set_close_check",
+   "args": {
+    "since": "2027-01-01",
+    "wiki_mark": "yes"
+   }
+  },
+  {
+   "id": "k-007",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "set_close_check",
+   "args": {
+    "since": "2027-01-01",
+    "foo": 1
+   }
+  },
+  {
+   "id": "k-008",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "set_close_check",
+   "args": {
+    "since": "2027-01-01",
+    "works": [
+     "alpha",
+     "beta"
+    ]
+   }
+  },
+  {
+   "id": "k-009",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "set_close_check",
+   "args": {
+    "since": "2027-01-01",
+    "works": [
+     "alpha",
+     "beta"
+    ]
+   }
+  },
+  {
+   "id": "k-010",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "web",
+   "op": "set_close_check",
+   "args": {
+    "since": "2027-01-01"
+   },
+   "client": "abcd1234efgh"
+  },
+  {
+   "id": "k-011",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "close_check",
+   "item": "P0008",
+   "args": {
+    "answer": "none"
+   }
+  },
+  {
+   "id": "k-012",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "set_status",
+   "item": "P0008",
+   "args": {
+    "status": "done"
+   }
+  },
+  {
+   "id": "k-013",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "set_work",
+   "item": "P0009",
+   "args": {
+    "work": "alpha"
+   }
+  },
+  {
+   "id": "k-014",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "set_status",
+   "item": "P0009",
+   "args": {
+    "status": "done",
+    "note": "보안팀 회신을 받아 반영했다"
+   }
+  },
+  {
+   "id": "k-015",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "set_status",
+   "item": "P0009",
+   "args": {
+    "status": "done",
+    "note": "회신 메일을 보관함에 넣었다"
+   }
+  },
+  {
+   "id": "k-016",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "close_check",
+   "item": "P0009",
+   "args": {
+    "answer": "note",
+    "note": "회신 메일을 보관함에 넣었다"
+   }
+  },
+  {
+   "id": "k-017",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "close_check",
+   "item": "P0009",
+   "args": {
+    "answer": "note",
+    "note": "   "
+   }
+  },
+  {
+   "id": "k-018",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "close_check",
+   "item": "P0009",
+   "args": {
+    "answer": "note"
+   }
+  },
+  {
+   "id": "k-019",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "close_check",
+   "item": "P0009",
+   "args": {
+    "answer": "maybe"
+   }
+  },
+  {
+   "id": "k-020",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "close_check",
+   "item": "P0009",
+   "args": {
+    "answer": "none",
+    "note": "x"
+   }
+  },
+  {
+   "id": "k-021",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "close_check",
+   "item": "P0009",
+   "args": {
+    "answer": "not_found"
+   }
+  },
+  {
+   "id": "k-022",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "web",
+   "op": "close_check",
+   "item": "P0009",
+   "args": {
+    "answer": "none"
+   },
+   "client": "abcd1234efgh"
+  },
+  {
+   "id": "k-023",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "close_check",
+   "item": "P0009",
+   "args": {
+    "answer": "none"
+   }
+  },
+  {
+   "id": "k-024",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "close_check",
+   "item": "P0009",
+   "args": {
+    "answer": "note",
+    "note": "다시 적는 완료 기록"
+   }
+  },
+  {
+   "id": "k-025",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "close_check",
+   "args": {
+    "answer": "none"
+   }
+  },
+  {
+   "id": "k-026",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "close_check",
+   "item": "P0099",
+   "args": {
+    "answer": "none"
+   }
+  },
+  {
+   "id": "k-027",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "extract",
+   "op": "close_check",
+   "item": "P0009",
+   "args": {
+    "answer": "none"
+   }
+  },
+  {
+   "id": "k-028",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "set_status",
+   "item": "P0009",
+   "args": {
+    "status": "doing"
+   }
+  },
+  {
+   "id": "k-029",
+   "at": "2027-01-11T09:00:00+09:00",
+   "via": "command",
+   "op": "set_status",
+   "item": "P0009",
+   "args": {
+    "status": "done"
+   }
+  }
+ ]
+}
