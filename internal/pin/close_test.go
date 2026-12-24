@@ -88,6 +88,20 @@ func TestCloseCheckSkipsRecordedAndOffByDefault(t *testing.T) {
 	}
 }
 
+// 한 주는 일요일에 시작해 토요일에 끝난다. 화면의 이번 주와 upstream derive.week_end 가 같은 범위다.
+func TestWeekEndsOnSaturday(t *testing.T) {
+	for today, want := range map[string]string{
+		"2026-12-20": "2026-12-26", // 일요일: 새 주의 첫날
+		"2026-12-24": "2026-12-26",
+		"2026-12-26": "2026-12-26", // 토요일: 그날이 끝
+		"2026-12-27": "2027-01-02",
+	} {
+		if got := weekEnd(parseDate(today)).Format("2006-01-02"); got != want {
+			t.Errorf("%s 의 주 끝이 %s 입니다(%s 이어야 합니다)", today, got, want)
+		}
+	}
+}
+
 func TestWikiMarkCannotBeTurnedOn(t *testing.T) {
 	wiki := newTestWiki(t)
 	r := applyOK(t, wiki, obj{"op": "set_close_check", "args": obj{"since": "2026-11-01", "wiki_mark": "on"}})

@@ -1779,7 +1779,7 @@ function closeGroup(list){
       return h('div',{class:'clf'},h('div',{class:'clft'},h('b',null,pinLink(it.id,true)),' '+it.title,h('p',null,'"'+x.quote+'"'),h('span',{class:'clfs'},x.from)),h('div',{class:'btns'},no))}));
     more.addEventListener('toggle',function(){foundOpen=more.open})}
   return h('section',{class:'askgrp','data-askgrp':'closing'},
-    h('h3',{class:'askgh'},h('span',{class:'gt'},'마무리 확인'),h('span',{class:'gn'},list.length+'건'),h('span',{class:'gd'},'완료 기록이 없는 일, 월수금')),
+    h('h3',{class:'askgh'},h('span',{class:'gt'},'마무리 확인'),h('span',{class:'gn'},list.length+'건'),h('span',{class:'gd'},'완료 기록이 없는 일'+(SOURCES.indexOf('hermes')>=0?', 월수금':''))),
     list.map(closeLine),more)}
 function askBoard(asks){
   askPaint=[];

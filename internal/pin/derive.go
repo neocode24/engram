@@ -170,9 +170,9 @@ func sigInt(sig obj, key string) int {
 	return n
 }
 
-// weekEnd는 이번 주의 끝(일요일)이다. 오늘 탭의 '이번 주 해야 할 일'과 같은 범위다.
+// weekEnd는 이번 주의 끝(토요일, 주는 일요일에 시작)이다. 오늘 탭의 '이번 주 해야 할 일'과 같은 범위다.
 func weekEnd(today time.Time) time.Time {
-	return today.AddDate(0, 0, 6-(int(today.Weekday())+6)%7)
+	return today.AddDate(0, 0, 6-int(today.Weekday()))
 }
 
 // laterFrom은 예정(upstream derive.later_from)이다. 할 일의 시작일이 오늘 뒤면 그
