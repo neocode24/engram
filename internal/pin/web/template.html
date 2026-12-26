@@ -2084,9 +2084,15 @@ function sigHelp(){
 // 목록 숫자: 열린 일(할 일+진행 중) / 중단 일(대기+보류)
 function moveN(c){return c.todo+c.doing}
 function stopN(c){return c.waiting+c.hold}
+// 상태를 선택했는데 그 묶음(open, stop)의 상태가 하나도 없으면 참. 0건과 구분해 `-`로 적는다(2026-12-24 사용자).
+// 이번 주, 기한 지남 카드는 상태가 아니라 기한 조건이라 두 묶음을 모두 센다
+function navOff(g){
+  var p=(tab==='items'||tab==='rem')?stPick:tab==='today'?todayPick.filter(function(k){return PICK_SOLO.indexOf(k)<0}):[];
+  return p.length>0&&!ST_GRP[g].some(function(s){return p.indexOf(s)>=0})}
 function numOf(c){
   if(navDoneOnly())return h('span',{class:'pn-n','aria-label':'완료 '+c.done+'건'},h('b',null,c.done));
-  return h('span',{class:'pn-n','aria-label':'열린 일 '+moveN(c)+'건, 중단 일 '+stopN(c)+'건'},h('b',null,moveN(c)),'/',h('span',{class:'pn-stop'},stopN(c)))}
+  var a=navOff('open'),b=navOff('stop');
+  return h('span',{class:'pn-n','aria-label':'열린 일 '+(a?'선택 안 함':moveN(c)+'건')+', 중단 일 '+(b?'선택 안 함':stopN(c)+'건')},h('b',null,a?'-':moveN(c)),'/',h('span',{class:'pn-stop'},b?'-':stopN(c)))}
 function sigRows(){
   var r=S.signal_rules;if(!r)return null;
   return [['위험','기한이 지난 일이 있거나, 기한이 '+r.due_risk_days+'일 안인데 아직 할 일이거나 대기인 일이 있다'],
